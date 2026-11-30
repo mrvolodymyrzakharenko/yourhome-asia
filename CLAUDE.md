@@ -225,6 +225,12 @@ never touch the Study tables. When a new standing rule is agreed with the owner,
   SMALLER (owner, 2026-11-27 08:24: "lehetne kisebb, az any nem kell… sok a fehér hely… kategóriák pirososak, mint a close menü… 20%-kal
   szűkíteni"): box 70vw (was 88vw), tight rows (12.5px), group names = pale-pink strip + red text like "Close menu", NO "Any" row –
   tapping the picked type again clears it (picker.js); last block of styles.css.
+- EVERY FILTER LIST = THE CITY LIST (owner, 2026-11-30: "Lenyiló menük a filterből – ez a design mind ilyen legyen", screenshot of the
+  City list): on phones/tablets every picker.js list (I want, City, District, Property type, Budget, the Filters panel lists, Newest…) is
+  the SAME box – 20vh from the top, 25% free left/right, header + round X, one column of centred 13px rows, picked = pink patch / red
+  text. Short lists end under their last row (no empty white part); long ones scroll inside, ending at most 25vh above the bottom.
+  This REPLACES the two-column Property type list (.ypk-all) above – it is now one column like City (group names stay the pale-pink
+  strip). Last block of styles.css.
 - PROPERTY TYPES IN GROUPS (owner, 2026-11-26 07:43: "land, shop, territory, wood, mi lehet még?… elválasztva, alsó csíkkal, szépen,
   kategória név fent középen, alatta az alkategóriák"): TYPE_GROUPS in app.js, drawn as <optgroup>s by typeOpts() in the search card and
   the post form; picker.js shows each group name centred (royal-blue spaced capitals, .ypk-g) with a thin line under it, its types below.

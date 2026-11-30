@@ -1730,3 +1730,21 @@ html:lang(km) .fadm .fadm-h,html:lang(zh) .fadm .fadm-h,html:lang(th) .fadm .fad
 .yft-folt span{color:#475569;font-size:13px}
 .yft-folrow .yft-fol{margin:0!important;flex-wrap:nowrap!important;max-width:none!important;flex:none}
 @media (max-width:720px){.yft-folrow{flex-direction:column;align-items:stretch;gap:12px;padding:16px}.yft-folrow .yft-fol{flex-wrap:wrap!important}.yft-folrow .yft-fl{flex:1 1 0!important;justify-content:flex-start}}
+/* EVERY FILTER LIST = THE CITY LIST (owner, 2026-11-30: "Lenyiló menük a filterből – ez a design mind ilyen legyen", screenshot of
+   the City list): phones/tablets – every picker.js list (I want, City, District, Property type, Budget, the Filters panel lists,
+   Newest…) is the SAME box: same place (20vh from the top), same width, CITY / X header, one column of centred 13px rows, picked =
+   pink patch with red text. A short list ends under its last row (no empty white part); a long one scrolls inside, max down to 25vh
+   from the bottom. The Property type list is no longer two columns – one column like City, group names as the pale-pink strip. */
+.ypk-l{min-height:0}
+@media (max-width:900px){
+  .ypk:not(#_) .ypk-w{top:20vh!important;bottom:auto!important;left:25vw!important;right:25vw!important;min-width:0!important;max-height:55vh;transform:scale(.96)}
+  .ypk.in:not(#_) .ypk-w{transform:none}
+  .ypk .ypk-l{flex:0 1 auto}
+  .ypk.ypk-all .ypk-h{min-height:52px;padding:10px 46px 8px 40px;letter-spacing:.03em;white-space:nowrap}
+  .ypk.ypk-all .ypk-x{top:8px;right:8px;width:36px;height:36px}
+  .ypk.ypk-all .ypk-x svg{width:18px;height:18px}
+  .ypk.ypk-all .ypk-l{display:block;padding:0 8px 8px}
+  .ypk.ypk-all .ypk-l button{padding:11px 10px;font-size:13px;line-height:inherit}
+  .ypk.ypk-all .ypk-g,.ypk.ypk-all .ypk-l .ypk-g:first-child,.ypk.ypk-all .ypk-l button+.ypk-g{margin:8px 0 4px;padding:7px 8px}
+  .ypk.ypk-all .ypk-l .ypk-g:first-child{margin-top:0}
+}

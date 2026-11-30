@@ -614,10 +614,24 @@ function searchBox(p = {}, deal = p.deal || 'rent', cat = '') {
     <div class="f addr"><label><span class="mf-l">📍 </span>${t('district')}</label><select name="q" id="distSel" aria-label="${esc(t('district'))}">${districtOpts(p.city || 'Phnom Penh', p.q)}</select></div>
     <div class="f"><label><span class="mf-l">${t('type')}</span><span class="mf-s">${t('typeShort')}</span></label><select name="type" data-all><option value="">${t('any')}</option>${typeOpts(p.type, true)}</select></div>
     <div class="f"><label>${t('budget')}</label><select name="max" id="maxSel">${budgetOpts(deal || 'rent', p.max)}</select></div>
-    <div class="sbtns"><a href="#/post" class="btn red sb-post">+ ${t('post')}</a><button class="btn blue">${t('search')} →</button></div>
+    <div class="sbtns">${sbMoreBtn(p, deal)}<button type="button" class="btn sb-reset" data-sbreset>${t('sbReset')}</button><button class="btn blue">${t('search')} →</button></div>
   </form>
   <div class="chipbox home" id="chipBox">${chipRow(p, deal)}</div>`;
 }
+// MORE · RESET · SEARCH (owner, 2026-11-30: "More filters kiírás hosszú, nem kell, legyen egy reset gomb pluszban More - Reset - Search"):
+// the search card ends with More (opens / closes the filters panel – the old "More filters" word in the row below is hidden, its
+// button stays as the panel's switch) · Reset (every field and filter back to the start) · Search. The card's "+ Post listing" is gone
+// (posting stays in the header, the bottom menu and the strips). (n) = active filters inside the panel.
+const sbMoreBtn = (p = {}, deal = 'rent') => { const q = QUICK[deal] || QUICK.rent; const n = MORE_KEYS.filter(k => p[k]).length + String(p.amen || '').split(',').filter(a => a && !q.includes(a)).length;
+  return `<button type="button" class="btn sb-more${panelOpen ? ' open' : ''}${n ? ' on' : ''}" data-sbmore aria-expanded="${panelOpen}">${t('sbMore')}${n ? ` (${n})` : ''}</button>`; };
+document.addEventListener('click', e => {
+  const m = e.target.closest('[data-sbmore]');
+  if (m) { e.preventDefault(); const c = document.querySelector('#chipBox [data-more]'); if (c) c.click(); m.classList.toggle('open', panelOpen); m.setAttribute('aria-expanded', panelOpen); return; }
+  const r = e.target.closest('[data-sbreset]');
+  if (r) { e.preventDefault(); panelOpen = false; const h = YH.h();
+    if (h.startsWith('#/search')) { const v = new URLSearchParams(h.split('?')[1] || '').get('view'); go('#/search' + (v === 'map' ? '?view=map' : '')); }
+    else viewHome(); }   // homepage: redraw in place (a navigation to Home would open the free-listing card)
+});
 const budgetOpts = (deal, cur) => `<option value="">${t('any')}</option>` + BUDGET[deal].map(v => `<option value="${v}" ${String(cur) === String(v) ? 'selected' : ''}>≤ ${money(v)}</option>`).join('');
 // Sell in the search card → post form for a sale listing, with the picked type and city
 const goSell = form => { const f = new FormData(form), p = new URLSearchParams({ deal: 'sale' }); if (TYPES.includes(f.get('type'))) p.set('type', f.get('type')); go('#/post?' + p); };

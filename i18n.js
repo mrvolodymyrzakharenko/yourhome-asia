@@ -486,3 +486,17 @@ ko: {"moreOpt": "추가 옵션", "descShort": "짧은 설명", "titleAuto": "비
 th: {"moreOpt": "ตัวเลือกเพิ่มเติม", "descShort": "คำอธิบายสั้นๆ", "titleAuto": "เว้นว่างไว้ – เราเขียนให้"}
 };
 for (const k of Object.keys(SF)) T[k] = Object.assign(T[k] || {}, SF[k]); }
+
+/* MORE · RESET · SEARCH buttons of the search card (owner, 2026-11-30): sbMore / sbReset */
+{ const SB = {
+en: {"sbMore": "More", "sbReset": "Reset"},
+km: {"sbMore": "បន្ថែម", "sbReset": "សម្អាត"},
+zh: {"sbMore": "更多", "sbReset": "重置"},
+fr: {"sbMore": "Plus", "sbReset": "Effacer"},
+ja: {"sbMore": "詳細", "sbReset": "リセット"},
+ru: {"sbMore": "Ещё", "sbReset": "Сброс"},
+vi: {"sbMore": "Thêm", "sbReset": "Đặt lại"},
+ko: {"sbMore": "더보기", "sbReset": "초기화"},
+th: {"sbMore": "เพิ่มเติม", "sbReset": "ล้าง"}
+};
+for (const k of Object.keys(SB)) T[k] = Object.assign(T[k] || {}, SB[k]); }

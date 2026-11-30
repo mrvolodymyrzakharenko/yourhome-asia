@@ -1748,3 +1748,15 @@ html:lang(km) .fadm .fadm-h,html:lang(zh) .fadm .fadm-h,html:lang(th) .fadm .fad
   .ypk.ypk-all .ypk-g,.ypk.ypk-all .ypk-l .ypk-g:first-child,.ypk.ypk-all .ypk-l button+.ypk-g{margin:8px 0 4px;padding:7px 8px}
   .ypk.ypk-all .ypk-l .ypk-g:first-child{margin-top:0}
 }
+/* MORE · RESET · SEARCH (owner, 2026-11-30: "More filters kiírás hosszú, nem kell… More - Reset - Search"): the search card ends with
+   white More + Reset (red text, like the old white Post button) and the blue Search; More is pink while the panel is open. The
+   "More filters" word in the filter row is hidden (its button stays as the panel switch). Phones/tablets: three buttons in one row. */
+.sbtns .sb-more,.sbtns .sb-reset{background:#fff!important;color:#E00025!important;box-shadow:0 6px 18px rgba(15,23,42,.10),0 1px 4px rgba(15,23,42,.06)!important}
+.sbtns .sb-more:hover,.sbtns .sb-reset:hover{background:#fff0f2!important}
+.sbtns .sb-more.open{background:#FDE4E7!important}
+#chipBox .frow>.chip.more{display:none!important}
+@media (min-width:901px){#chipBox .frow .vsw a:first-child::before{display:block!important}#chipBox .frow .vsw a.on:first-child::before{display:none!important}}
+@media (max-width:900px){
+  .sbtns{grid-template-columns:1fr 1fr 1.25fr!important}
+  #chipBox .frow .vsw a:first-child::before{display:none!important}
+}

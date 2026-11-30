@@ -175,6 +175,13 @@ never touch the Study tables. When a new standing rule is agreed with the owner,
   i18n.js WANT), default Rent (Buy when the page's deal is sale). Buy = sale search, Rent = rent (Daily / Rooms tabs stay), Sell + Search
   → #/post?deal=sale&type=<type> (goSell(); viewPost presets deal + type). Synced with the deal tabs. EVERY screen (owner 07:10 "mobilon???"): PC five
   equal fields; tablets the field spans the row above City | District; phones FIVE fields in the one row, short label "I want" (wantShort).
+- MORE · RESET · SEARCH (owner, 2026-11-30: "More filters kiírás hosszú, nem kell, legyen egy reset gomb pluszban More - Reset - Search";
+  picked "in the card, without Post"): the search card ends with white More (opens / closes the filters panel, "(n)" = active panel
+  filters, pink while open) · white Reset (every field and filter back to the start – /search keeps only view=map; the homepage redraws
+  in place so the free-listing card does not open) · blue Search. The card's "+ Post listing" button is GONE (replaces the old
+  "Post listing before Search" rule; posting stays in the header, bottom menu and strips). The "More filters" / "Filters" word in the
+  filter row is hidden – its button stays in the DOM as the panel switch (sbMoreBtn() + document click handler in app.js; sbMore /
+  sbReset in i18n.js SB, 8 languages; styles "MORE · RESET · SEARCH" at the end of styles.css). Phones/tablets: three buttons in one row.
 - PHONE SEARCH CARD (owner, 2026-11-24 20:08): City · District · Type · Budget in ONE row (City a little wider, short labels),
   then Post listing + Search in the row below.
 - POST LISTING RIPPLE (owner, 2026-11-27: "mint a study portálon vibráljon, hullámozzon, de ne nagyon, kellemesen"): the header and

@@ -6,8 +6,45 @@
   var mq = window.matchMedia('(max-width:900px)');
   var box = null, cur = null;
   function close() { if (box) { box.classList.remove('in'); var b = box; setTimeout(function () { b.remove(); }, 180); box = null; cur = null; } }
+  // BUDGET BOX (owner, 2026-12-09 10:30: "sáv, amiben tud gépelni, és alatta csúszka… $0 – 50 millió… úgy nyíljon meg, mint a város"):
+  // a select with data-range (search-card Budget) opens a box with a typed amount and a slider 0 … data-rmax of its first option.
+  // The slider is cubic so small amounts stay easy to pick; Done writes the value into the select (own option if needed).
+  function nice(v) { if (v <= 0) return 0; var m = Math.pow(10, Math.max(1, Math.floor(Math.log10(v)) - 1)); return Math.round(v / m) * m; }
+  function fmt(v) { return '$' + Math.round(v).toLocaleString('en-US'); }
+  function openRange(sel) {
+    var rmax = +(sel.options[0] && sel.options[0].getAttribute('data-rmax')) || 50000000;
+    var v0 = +sel.value || 0, anyTxt = (sel.options[0] && sel.options[0].textContent) || 'Any';
+    var lab = (sel.getAttribute('data-maxlab') || sel.getAttribute('aria-label') || '').replace(/</g, '&lt;');
+    box = document.createElement('div'); box.className = 'ypk ypk-rg';
+    box.innerHTML = '<div class="ypk-bg"></div><div class="ypk-w" role="dialog" aria-label="' + lab.replace(/"/g, '&quot;') + '"><div class="ypk-h"><span>' + lab + '</span><button type="button" class="ypk-x" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>' +
+      '<div class="yrg"><label class="yrg-in"><span>$</span><input type="text" inputmode="numeric" autocomplete="off" placeholder="' + anyTxt.replace(/"/g, '&quot;') + '"></label>' +
+      '<input class="yrg-sl" type="range" min="0" max="1000" step="1" aria-label="' + lab.replace(/"/g, '&quot;') + '"><div class="yrg-sc"><span>$0</span><span>' + fmt(rmax) + '</span></div>' +
+      '<div class="yrg-b"><button type="button" class="yrg-any">' + anyTxt.replace(/</g, '&lt;') + '</button><button type="button" class="yrg-ok">' + (sel.getAttribute('data-done') || 'Done').replace(/</g, '&lt;') + '</button></div></div></div>';
+    document.body.appendChild(box);
+    var inp = box.querySelector('.yrg-in input'), sl = box.querySelector('.yrg-sl'), val = v0;
+    var toPos = function (v) { return Math.round(1000 * Math.cbrt(Math.min(v, rmax) / rmax)); }, toVal = function (p) { return nice(rmax * Math.pow(p / 1000, 3)); };
+    var paint = function () { sl.style.setProperty('--p', (sl.value / 10) + '%'); };
+    var show = function () { inp.value = val ? Math.round(val).toLocaleString('en-US') : ''; sl.value = toPos(val); paint(); };
+    show();
+    sl.addEventListener('input', function () { val = toVal(+sl.value); inp.value = val ? Math.round(val).toLocaleString('en-US') : ''; paint(); });
+    inp.addEventListener('input', function () { var d = inp.value.replace(/[^0-9]/g, ''); val = d ? Math.min(+d, 999999999) : 0; sl.value = toPos(val); paint(); });
+    inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); box.querySelector('.yrg-ok').click(); } });
+    var set = function (v) {
+      if (!v) { sel.value = ''; } else { var o = null; for (var k = 0; k < sel.options.length; k++) if (+sel.options[k].value === v) o = sel.options[k];
+        if (!o) { [].slice.call(sel.querySelectorAll('option[data-own]')).forEach(function (x) { x.remove(); }); o = document.createElement('option'); o.value = String(v); o.setAttribute('data-own', ''); o.textContent = '≤ ' + fmt(v); sel.insertBefore(o, sel.options[1] || null); }
+        sel.value = String(v); }
+      sel.dispatchEvent(new Event('change', { bubbles: true })); sel.dispatchEvent(new Event('input', { bubbles: true }));
+    };
+    requestAnimationFrame(function () { box && box.classList.add('in'); });
+    box.addEventListener('click', function (e) {
+      if (e.target.closest('.yrg-ok')) { set(Math.round(val)); return close(); }
+      if (e.target.closest('.yrg-any')) { set(0); return close(); }
+      if (e.target.classList.contains('ypk-bg') || e.target.closest('.ypk-x')) close();
+    });
+  }
   function open(sel) {
     close(); cur = sel;
+    if (sel.hasAttribute('data-range')) return openRange(sel);
     box = document.createElement('div'); box.className = 'ypk' + (sel.hasAttribute('data-all') ? ' ypk-all' : '');
     var lab = sel.getAttribute('aria-label') || '';
     if (!lab) { var lw = sel.closest('.f') || sel.closest('label') || (sel.id && document.querySelector('label[for="' + sel.id + '"]')); var ln = lw ? (lw.querySelector('label') || lw) : null; var fc = ln && ln.firstChild; lab = ((fc && fc.textContent) || (ln && ln.textContent) || '').replace(/^\W+/, '').trim().slice(0, 40); }

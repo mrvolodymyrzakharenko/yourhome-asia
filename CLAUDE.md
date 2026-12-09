@@ -204,6 +204,14 @@ never touch the Study tables. When a new standing rule is agreed with the owner,
   filters 1+ / 2+ / 3+ beds · Furnished (Buy: Foreigners) · Pool · Gym are the first row of the Filters panel (.mp-qk in chipRow), and
   every amenity + Owner shows in the panel on every screen; the Filters "(n)" counts every active filter. Replaces "Row 1 on EVERY
   screen" in FILTERS = TWO ROWS below (.qrow stays in the DOM, hidden).
+- FILTERS + BUDGET = BOXES LIKE THE CITY LIST (owner, 2026-12-09 10:30: "a filters új ablakban nyíljon meg… mindent bepipálni… a
+  büdzsét… új ablak… sáv, amiben tud gépelni… alatta csúszka… $0 – 50 millió… ne alá nyíljon le tartalom… mint a város… close gomb"):
+  NOTHING opens below the card any more. Filters (search-card button) = the .more-panel drawn as a centred box over a dim backdrop
+  (chipRow in app.js: .mp-bg / .mp-box / .mp-head with "Filters" + drawn × / .mp-body / .mp-foot Reset · Done – on the homepage the
+  button reads Search and runs it): the four lists 2 per row, then every filter as a tick pill (beds, furnished/foreigners, pool, gym,
+  every amenity, owner, photos, agent; picked = pink + ✓); ×, backdrop and Escape close it. Budget (#maxSel data-range) opens picker.js
+  openRange(): typed amount ($ field) + cubic slider 0 … RMAX (rent 20,000 · daily 2,000 · room 3,000 · sale 50,000,000 – RMAX in app.js),
+  Any · Done; a typed amount becomes its own option. New keys done / maxPrice (i18n.js SB, 8 languages). Styles: end of styles.css.
 - PHONE SEARCH CARD (owner, 2026-11-24 20:08): City · District · Type · Budget in ONE row (City a little wider, short labels),
   then Post listing + Search in the row below.
 - POST LISTING RIPPLE (owner, 2026-11-27: "mint a study portálon vibráljon, hullámozzon, de ne nagyon, kellemesen"): the header and

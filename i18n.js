@@ -489,14 +489,14 @@ for (const k of Object.keys(SF)) T[k] = Object.assign(T[k] || {}, SF[k]); }
 
 /* MORE · RESET · SEARCH buttons of the search card (owner, 2026-11-30): sbMore / sbReset – sbMore reads "Filters" since 2026-12-09 */
 { const SB = {
-en: {"sbMore": "Filters", "sbReset": "Reset"},
-km: {"sbMore": "តម្រង", "sbReset": "សម្អាត"},
-zh: {"sbMore": "筛选", "sbReset": "重置"},
-fr: {"sbMore": "Filtres", "sbReset": "Effacer"},
-ja: {"sbMore": "絞り込み", "sbReset": "リセット"},
-ru: {"sbMore": "Фильтры", "sbReset": "Сброс"},
-vi: {"sbMore": "Bộ lọc", "sbReset": "Đặt lại"},
-ko: {"sbMore": "필터", "sbReset": "초기화"},
-th: {"sbMore": "ตัวกรอง", "sbReset": "ล้าง"}
+en: {"sbMore": "Filters", "sbReset": "Reset", "done": "Done", "maxPrice": "Max. price"},
+km: {"sbMore": "តម្រង", "sbReset": "សម្អាត", "done": "រួចរាល់", "maxPrice": "តម្លៃអតិបរមា"},
+zh: {"sbMore": "筛选", "sbReset": "重置", "done": "完成", "maxPrice": "最高价格"},
+fr: {"sbMore": "Filtres", "sbReset": "Effacer", "done": "OK", "maxPrice": "Prix max."},
+ja: {"sbMore": "絞り込み", "sbReset": "リセット", "done": "完了", "maxPrice": "上限価格"},
+ru: {"sbMore": "Фильтры", "sbReset": "Сброс", "done": "Готово", "maxPrice": "Макс. цена"},
+vi: {"sbMore": "Bộ lọc", "sbReset": "Đặt lại", "done": "Xong", "maxPrice": "Giá tối đa"},
+ko: {"sbMore": "필터", "sbReset": "초기화", "done": "완료", "maxPrice": "최대 가격"},
+th: {"sbMore": "ตัวกรอง", "sbReset": "ล้าง", "done": "เสร็จ", "maxPrice": "ราคาสูงสุด"}
 };
 for (const k of Object.keys(SB)) T[k] = Object.assign(T[k] || {}, SB[k]); }

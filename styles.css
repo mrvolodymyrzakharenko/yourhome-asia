@@ -1857,3 +1857,50 @@ html:lang(km) .fadm .fadm-h,html:lang(zh) .fadm .fadm-h,html:lang(th) .fadm .fad
   a.card[href="#/post"] .loc{font-size:11px!important}
 }
 @media (max-width:359px){.yab{width:27px!important;height:27px!important}.yav{width:24px!important;height:24px!important}}
+
+/* FILTERS = A BOX LIKE THE CITY LIST (owner, 2026-12-09 10:30: "a filters új ablakban nyíljon meg… lehessen ott mindent bepipálni…
+   ne alá nyíljon le tartalom… úgy nyíljon meg, mint a város… close gomb"): the Filters panel is a centred white box over a dim
+   backdrop – header "Filters" + round drawn ×, the four lists (2 per row), every filter as a tick pill (picked = pink + ✓), footer
+   Reset · Done (homepage: Search). The picker lists (z 3000) open above it. Phones: 8% free at the sides, 12vh top. */
+#chipBox .more-panel:not([hidden]),.more-panel:not([hidden]){position:fixed!important;inset:0!important;z-index:2600;margin:0!important;padding:0!important;background:none!important;display:block}
+.more-panel[hidden]{display:none!important}
+.more-panel .mp-bg{position:absolute;inset:0;background:rgba(15,23,42,.30);animation:mpIn .18s ease}
+.more-panel .mp-box{position:absolute;top:12vh;left:50%;transform:translateX(-50%);width:min(560px,calc(100vw - 32px));max-height:76vh;display:flex;flex-direction:column;background:#fff;border-radius:18px;box-shadow:0 20px 50px rgba(15,23,42,.22),0 4px 12px rgba(15,23,42,.08);overflow:hidden;animation:mpUp .2s ease}
+@keyframes mpIn{from{opacity:0}}@keyframes mpUp{from{opacity:0;transform:translateX(-50%) scale(.96)}}
+.more-panel .mp-head{position:relative;flex:none;display:flex;align-items:center;justify-content:center;min-height:52px;padding:10px 52px 8px;font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#94a3b8}
+.more-panel .mp-close{position:absolute;top:8px;right:8px;width:36px;height:36px;border:0;border-radius:50%;background:#F2F4F8;color:#0b1d51;display:grid;place-items:center;cursor:pointer;padding:0}
+.more-panel .mp-close svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;display:block}
+.more-panel .mp-close:hover{background:#FDE4E7;color:#E00025}
+.more-panel .mp-body{flex:1 1 auto;overflow-y:auto;overscroll-behavior:contain;padding:2px 16px 14px}
+.more-panel .mp-box .mp-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;margin-bottom:12px}
+.more-panel .mp-box .mp-grid label{background:#F7F8FB;border-radius:12px;padding:8px 6px!important}
+.more-panel .mp-box .mp-grid label+label::before{display:none!important}
+.more-panel .mp-box .chips{justify-content:center;gap:6px!important;row-gap:6px!important;padding:12px 0 0;border-top:1px solid #EEF1F6;margin-top:12px}
+.more-panel .mp-box .chips.mp-qk{border-top:0;margin-top:0;padding-top:0}
+.more-panel .mp-box .chips .chip{background:#F2F4F8!important;color:#2A3550!important;border-radius:99px!important;padding:7px 12px!important;font-weight:500!important}
+.more-panel .mp-box .chips .chip::before{content:none!important;display:none!important}
+.more-panel .mp-box .chips .chip.on{background:#FDE4E7!important;color:#E00025!important;font-weight:600!important;box-shadow:none!important}
+.more-panel .mp-box .chips .chip.on::after{content:"✓";margin-left:5px;font-weight:700}
+.more-panel .mp-box .chips .chip.ln1::before{display:none!important}
+.more-panel .mp-foot{flex:none;display:grid;grid-template-columns:1fr 1.4fr;gap:8px;padding:10px 16px 14px;border-top:1px solid #EEF1F6}
+.more-panel .mp-foot .btn{width:100%;padding:12px 10px!important;border-radius:14px}
+.more-panel .mp-foot .sb-reset{background:#fff!important;color:#E00025!important;box-shadow:0 6px 18px rgba(15,23,42,.10),0 1px 4px rgba(15,23,42,.06)!important}
+body:has(.more-panel:not([hidden])){overflow:hidden}
+@media (max-width:720px){.more-panel .mp-box{top:10vh;width:84vw;max-height:78vh}.more-panel .mp-body{padding:2px 12px 12px}.more-panel .mp-box .chips .chip{padding:7px 10px!important}}
+
+/* BUDGET BOX (picker.js openRange): typed amount + slider, Any · Done */
+.ypk-rg .ypk-w{bottom:auto!important}
+@media (min-width:901px){.ypk.ypk-rg .ypk-w{width:340px}}
+@media (max-width:900px){.ypk.ypk-rg:not(#_) .ypk-w{left:12vw!important;right:12vw!important}}
+.yrg{padding:4px 16px 16px}
+.yrg-in{display:flex;align-items:center;gap:6px;background:#F7F8FB;border-radius:12px;padding:10px 14px;margin-bottom:16px}
+.yrg-in span{color:#94a3b8;font-weight:600}
+.yrg-in input{flex:1;min-width:0;border:0;background:none;outline:none;font:inherit;font-size:16px;font-weight:600;color:var(--ink);text-align:center}
+.yrg-sl{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:99px;background:linear-gradient(90deg,#E00025 var(--p,0%),#E5E9F2 var(--p,0%));outline:none;margin:4px 0 8px}
+.yrg-sl::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;border:0;box-shadow:0 2px 8px rgba(15,23,42,.25),0 0 0 4px #E00025 inset;cursor:pointer}
+.yrg-sl::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:0;box-shadow:0 2px 8px rgba(15,23,42,.25),0 0 0 4px #E00025 inset;cursor:pointer}
+.yrg-sc{display:flex;justify-content:space-between;font-size:11px;color:#94a3b8;margin-bottom:14px}
+.yrg-b{display:grid;grid-template-columns:1fr 1.4fr;gap:8px}
+.yrg-b button{border:0;border-radius:14px;padding:11px 10px;font:inherit;font-size:13px;font-weight:600;letter-spacing:-.025em;cursor:pointer}
+.yrg-any{background:#fff;color:#E00025;box-shadow:0 6px 18px rgba(15,23,42,.10),0 1px 4px rgba(15,23,42,.06)}
+.yrg-ok{background:#E00025;color:#fff;box-shadow:0 6px 18px rgba(224,0,37,.25)}

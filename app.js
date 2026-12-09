@@ -624,7 +624,7 @@ function searchBox(p = {}, deal = p.deal || 'rent', cat = '') {
     <div class="f"><label>${t('city')}</label><select name="city" id="citySel" aria-label="${esc(t('city'))}"><option value="">${t('any')}</option>${CITY_NAMES.map(c => `<option value="${esc(c)}"${c === p.city ? ' selected' : ''}>${esc(cityLabel(c))}</option>`).join('')}</select></div>
     <div class="f addr"><label><span class="mf-l">📍 </span>${t('district')}</label><select name="q" id="distSel" aria-label="${esc(t('district'))}">${districtOpts(p.city || 'Phnom Penh', p.q)}</select></div>
     <input type="hidden" name="type" value="${esc(p.type || '')}"><!-- no Type field (owner, 2026-12-09 10:26: "a type az már meg van adva fönt képekkel") – the photo tiles set it; kept hidden so Search keeps the picked type -->
-    <div class="f"><label>${t('budget')}</label><select name="max" id="maxSel">${budgetOpts(deal || 'rent', p.max)}</select></div>
+    <div class="f"><label>${t('budget')}</label><select name="max" id="maxSel" data-range data-done="${esc(t('done'))}" data-maxlab="${esc(t('maxPrice'))}">${budgetOpts(deal || 'rent', p.max)}</select></div>
     <div class="sbtns">${sbMoreBtn(p, deal)}<button type="button" class="btn sb-reset" data-sbreset>${t('sbReset')}</button><button class="btn blue">${t('search')} →</button></div>
   </form>
   <div class="chipbox home" id="chipBox">${chipRow(p, deal)}</div>`;
@@ -643,7 +643,10 @@ document.addEventListener('click', e => {
     if (h.startsWith('#/search')) { const v = new URLSearchParams(h.split('?')[1] || '').get('view'); go('#/search' + (v === 'map' ? '?view=map' : '')); }
     else viewHome(); }   // homepage: redraw in place (a navigation to Home would open the free-listing card)
 });
-const budgetOpts = (deal, cur) => `<option value="">${t('any')}</option>` + BUDGET[deal].map(v => `<option value="${v}" ${String(cur) === String(v) ? 'selected' : ''}>≤ ${money(v)}</option>`).join('');
+// BUDGET BOX (owner, 2026-12-09 10:30: "a büdzsét… új ablak… sáv, amiben tud gépelni… alatta csúszka… $0 – 50 millió"): picker.js opens
+// #maxSel (data-range) as a box with a typed amount + slider (0 … RMAX of the deal); a typed amount not in BUDGET stays as its own option.
+const RMAX = { rent: 20000, daily: 2000, room: 3000, sale: 50000000 };
+const budgetOpts = (deal, cur) => `<option value="" data-rmax="${RMAX[deal] || RMAX.rent}">${t('any')}</option>` + (cur && !BUDGET[deal].map(String).includes(String(cur)) ? `<option value="${esc(cur)}" selected>≤ ${money(+cur)}</option>` : '') + BUDGET[deal].map(v => `<option value="${v}" ${String(cur) === String(v) ? 'selected' : ''}>≤ ${money(v)}</option>`).join('');
 // Sell in the search card → post form for a sale listing, with the picked type and city
 const goSell = form => { const f = new FormData(form), p = new URLSearchParams({ deal: 'sale' }); if (TYPES.includes(f.get('type'))) p.set('type', f.get('type')); go('#/post?' + p); };
 function wireSearchBox(onSubmit) {
@@ -660,6 +663,7 @@ function wireSearchBox(onSubmit) {
   return () => deal;
 }
 let panelOpen = false;
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && panelOpen && !document.querySelector('.ypk')) { const x = document.querySelector('.more-panel [data-mpclose]'); if (x) x.click(); } });
 function chipRow(st, deal) {
   const amen = String(st.amen || '').split(',').filter(Boolean);
   const quick = QUICK[deal || ''];
@@ -676,7 +680,10 @@ function chipRow(st, deal) {
     ${chip('by', 'owner', t('f_owner')).replace('class="chip', 'class="chip q-x')}
   </div>
   <div class="frow"><button type="button" class="chip more ${nMore ? 'on' : ''}" data-more aria-expanded="${panelOpen}">${ICON.sliders}<span class="mf-l">${t('moreFilters')}</span><span class="mf-s">${t('filters')}</span>${nMore ? ` (${nMore})` : ''}</button>${viewSwitch(st)}</div>
-  <div class="more-panel" ${panelOpen ? '' : 'hidden'}>
+  <div class="more-panel" ${panelOpen ? '' : 'hidden'}><div class="mp-bg" data-mpclose></div>
+  <div class="mp-box" role="dialog" aria-modal="true" aria-label="${esc(t('filters'))}">
+    <div class="mp-head"><span>${t('filters')}</span><button type="button" class="mp-close" data-mpclose aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="mp-body">
     <div class="mp-grid">
       ${sel('baths', [1, 2, 3].map(n => [n, n + '+']), t('bathrooms'))}
       ${sel('area', [30, 50, 80, 120, 200].map(n => [n, n + '+ m²']), t('minArea'))}
@@ -685,11 +692,17 @@ function chipRow(st, deal) {
     </div>
     <div class="chips mp-qk">${chip('beds', '1', t('bed1'))}${['2', '3'].map(n => chip('beds', n, t('bedN', { n }))).join('')}${deal === 'sale' ? chip('foreign', '1', t('f_foreign')) : chip('furn', '1', t('furnished'))}${quick.slice(0, 2).map(a => chip('amen', a, t('am_' + a))).join('')}</div>
     <div class="chips mp-am">${quick.slice(2).map(a => chip('amen', a, sl('am_' + a)).replace('class="chip', 'class="chip mp-q')).join('')}${chip('by', 'owner', sl('f_owner')).replace('class="chip', 'class="chip mp-q')}${AMEN.filter(a => !quick.includes(a) && (deal === 'room' || !['private_bath', 'female_only'].includes(a))).map(a => chip('amen', a, sl('am_' + a))).join('')}${chip('photos', '1', sl('withPhotos'))}${deal === 'sale' ? '' : chip('by', 'agent', t('by_agent'))}</div>
-
-  </div>`;
+    </div>
+    <div class="mp-foot"><button type="button" class="btn sb-reset" data-reset>${t('sbReset')}</button><button type="button" class="btn blue" data-mpdone>${YH.h().startsWith('#/search') ? t('done') : t('search')}</button></div>
+  </div></div>`;
 }
 function wireChips(root, st, onChange) {
   root.onclick = e => {
+    // FILTERS = A BOX (owner, 2026-12-09 10:30: "a filters új ablakban nyíljon meg… mint a város… close gomb"): × / backdrop close it,
+    // Done closes it (homepage: Search runs too, so the picked filters show at once)
+    const mc = e.target.closest('[data-mpclose], [data-mpdone]');
+    if (mc) { panelOpen = false; const pn = root.querySelector('.more-panel'); if (pn) pn.hidden = true; const sb = document.querySelector('[data-sbmore]'); if (sb) { sb.classList.remove('open'); sb.setAttribute('aria-expanded', 'false'); }
+      if (mc.hasAttribute('data-mpdone') && !YH.h().startsWith('#/search')) { const f = document.getElementById('sbox'); if (f) f.requestSubmit(); } return; }
     if (e.target.closest('[data-more]')) { panelOpen = !panelOpen; const pn = root.querySelector('.more-panel'); pn.hidden = !panelOpen; requestAnimationFrame(markLineStarts); root.querySelector('.chip.more').setAttribute('aria-expanded', panelOpen); return; }
     if (e.target.closest('[data-reset]')) { FKEYS.forEach(k => delete st[k]); return onChange(st); }
     const c = e.target.closest('.chip[data-k]'); if (!c) return;

@@ -2324,3 +2324,12 @@ html.tbx-open{overflow:hidden}
 /* CARD ICONS 5% BIGGER (owner, 2026-12-09 12:39: "az ikonok lehetnének nagyobbak 5%"): every icon of the card's top icon row. */
 .card .specs-row svg{transform:scale(1.05)}
 /* CARD CORNERS ROUNDED ALL ROUND (owner, 2026-12-09 16:48: "a hírdetés kártya megint éles, a teteje, miért?") – the 12:38 sharp-top rule is gone. */
+
+/* BOTTOM SEARCH = RED TAB (owner, 2026-12-09 17:34: "a gomb színe legyen piros – csak a search gomb változik – lehet szélesebb 20%"):
+   the round floating magnifier became a tab on top of the bar's middle – word "Search" + magnifier, red, ~20% wider than the
+   reference picture (156px), rounded top corners, flat bottom sitting on the bar. Rest of the bottom menu unchanged. */
+.bnav .bnav-search{bottom:calc(100% - 1px)}
+.bnav .bs{width:156px;height:40px;border-radius:16px 16px 0 0;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;gap:7px;box-shadow:0 -6px 16px rgba(224,0,37,.22);padding:0 12px}
+.bnav .bs b{font-size:14px;font-weight:600;letter-spacing:-.01em;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bnav .bs svg{width:18px;height:18px;stroke-width:2.4;flex:none}
+.bnav-search:hover .bs{transform:translateY(-2px)}.bnav-search:active .bs{transform:translateY(1px)}

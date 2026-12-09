@@ -2126,3 +2126,12 @@ body:has(.more-panel:not([hidden])){overflow:hidden}
 #res.res-in{animation:yhResIn .28s ease both}
 @keyframes yhResIn{from{opacity:.55}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){#res.res-in{animation:none}#res.res-wait{transition:none}}
+/* HEADING ROW WITH THE TOOLS 2px AIRIER (owner, 2026-12-09 screenshot of "Recommended for you | Listing · Map view · Subscribe ·
+   Newest | See all": "ezt a részt 2px-el tedd szellősebbre"): homepage PC + tablets – 2px more above and below the row, the tools
+   follow it, and 2px more between them. */
+@media (min-width:901px){
+  #blocks>section.block:first-child,#blocks>.block:first-of-type{margin-top:18px!important}
+  #blocks>section.block:first-child>.bh,#blocks>.block:first-of-type>.bh{margin-bottom:18px}
+  .wrap:has(> #blocks) > .hero #chipBox{top:calc(100% + 18px + var(--bhc,10px) - 16px)}
+  .wrap:has(> #blocks) > .hero #chipBox .frow > *{margin-left:1px;margin-right:1px}
+}

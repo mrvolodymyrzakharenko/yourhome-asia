@@ -361,6 +361,9 @@ never touch the Study tables. When a new standing rule is agreed with the owner,
   styles.css: square photo, small pills (type/beds pills hidden), price 14px bottom-left on the photo (no date), name 13px/700 and
   address 11px one line each (fitCards() no longer sizes them on phones), icon row bed · bath · one amenity, agent bar = photo + three
   30px round buttons (no name). Skeleton shows 2 cards; both Post filler cards show; CTA strips only after a full row, every 4 or 6 cards.
+  PHOTO BOTTOM ROW (owner, 2026-12-09 10:34: "a stúdió legyen kiírva bal oldalra, a pontok középen, az ár jobbra"): left the bedrooms
+  (.ydate now holds "Studio" / "1 bed" / "2 beds" = bed1 / bedN without "+"), dots in the middle (placeDots), price right with "/month"
+  under it. The icon row shows ONLY the bed icon for a studio (no "Studio" word – em.sp-st hidden on phones).
   (Older one-per-row rules below still describe the card's content.)
 
 - PHONES = STUDY PORTAL MOBILE CARDS (owner, 2026-11-24: "vedd ki a mobilos nézetet a Study and Work portáról… nem lehet

@@ -1826,10 +1826,7 @@ html:lang(km) .fadm .fadm-h,html:lang(zh) .fadm .fadm-h,html:lang(th) .fadm .fad
   .ybadges .yb,.prj-badges .yb{padding:4px 7px!important;font-size:10px!important;border-radius:8px!important}
   .ybadges .yb-type,.ybadges .yb-beds{display:none!important}
   .card .heart{top:8px!important;right:8px!important;width:26px!important;height:26px!important}
-  .ydate{display:none!important}
-  .yprice{left:10px!important;right:auto!important;bottom:22px!important;text-align:left!important;font-size:14px!important}
-  .yprice small{display:block;margin:2px 0 0!important;font-size:9.5px!important}
-  .prj-price{left:8px!important;bottom:22px!important;padding:3px 8px!important;font-size:11px!important}
+  .prj-price{left:8px!important;bottom:7px!important;padding:3px 8px!important;font-size:11px!important}
   .prj-count{display:none!important}
   .ydots{bottom:8px!important;gap:3px!important}
   .ydots button,.ydots.many button{width:4px!important;height:4px!important}
@@ -1904,3 +1901,14 @@ body:has(.more-panel:not([hidden])){overflow:hidden}
 .yrg-b button{border:0;border-radius:14px;padding:11px 10px;font:inherit;font-size:13px;font-weight:600;letter-spacing:-.025em;cursor:pointer}
 .yrg-any{background:#fff;color:#E00025;box-shadow:0 6px 18px rgba(15,23,42,.10),0 1px 4px rgba(15,23,42,.06)}
 .yrg-ok{background:#E00025;color:#fff;box-shadow:0 6px 18px rgba(224,0,37,.25)}
+/* PHONE PHOTO BOTTOM ROW (owner, 2026-12-09: "a stúdió legyen kiírva bal oldalra, a képváltogatós pontok középen, az ár jobbra… szét van
+   csúszva"; "ne írjuk ki az aljára, hogy stúdió, ott csak ikonok"): on the photo, one line at the bottom – left the bedrooms ("Studio" /
+   "2 bedrooms", .ydate), dots in the middle (placeDots), price right; the icon row under the name shows only the bed icon for a studio. */
+@media (max-width:720px){
+  .card .ydate{display:block!important;left:10px!important;bottom:10px!important;font-size:11px!important;font-weight:600!important;letter-spacing:0!important;line-height:1!important;max-width:38%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .card .yprice{left:auto!important;right:10px!important;bottom:8px!important;text-align:right!important;font-size:14px!important;line-height:1!important;white-space:nowrap}
+  .card .yprice small{display:block!important;margin:2px 0 0!important;font-size:9.5px!important;line-height:1!important}
+  .card .ydots{bottom:13px!important}
+  .specs-row .sp-st{display:none}
+}
+.sp-st{font-style:normal}

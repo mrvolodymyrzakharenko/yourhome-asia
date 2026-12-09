@@ -2081,20 +2081,14 @@ body:has(.more-panel:not([hidden])){overflow:hidden}
   .card .ycount,.card .prj-count{top:46px!important;bottom:auto!important;right:9px!important;padding:3px 7px!important;font-size:10.5px!important;font-weight:700!important;gap:4px!important;line-height:1.15!important;background:rgba(15,23,42,.72)!important;box-shadow:0 2px 6px rgba(15,23,42,.14)}
   .card .ycount svg,.card .prj-count svg,.card .prj-count .pi{width:12px!important;height:12px!important}
 }
-/* TOOLS INSIDE THE SEARCH CARD (owner, 2026-12-09 06:55 Chisinau, screenshot of Listing · Map view · Subscribe · Newest: "ez nem fér el a
-   felette lévő boxon – jobb oldalt? és akkor kiszélesíted a boxot… lehet 2 egy sorban"): on PC (≥1101px) the search card is as wide as
-   the content (1200px) and the tools sit at its RIGHT end, inside the white card, two per row – Listing | Map view over Subscribe | Newest.
-   The tools stay #chipBox (placed over the card's reserved right part with position:absolute); tablets and phones keep the row under it. */
-@media (min-width:1101px){
-  .hero{position:relative}
-  .hero .sbox{max-width:none!important;padding-right:268px!important}
-  #chipBox,.chipbox.home{position:absolute!important;right:12px;bottom:10px;width:250px;padding-left:10px!important;border-left:1px solid #E5E9F2;margin:0!important;max-width:none!important;z-index:3}
-  #chipBox .frow{display:grid!important;grid-template-columns:1fr 1fr!important;gap:0 4px!important;row-gap:0!important;margin:0!important;width:100%;align-items:center}
-  #chipBox .frow>*{margin:0!important;justify-content:center!important;min-width:0}
-  #chipBox .frow>*::before,#chipBox .frow .vsw a::before{display:none!important}
-  #chipBox .frow .vsw{grid-column:1/-1;display:grid!important;grid-template-columns:1fr 1fr;gap:4px;margin:0!important;padding:0!important}
-  #chipBox .frow select{padding-top:0!important;padding-bottom:0!important;height:auto!important;line-height:1.3!important;font-size:12px!important}
-  #chipBox .frow .vsw a,#chipBox .frow>button,#chipBox .frow>label,#chipBox .frow>a{display:flex!important;align-items:center;justify-content:center;gap:5px;padding:3px 6px!important;font-size:12px!important;line-height:1.3!important;min-height:0!important;height:auto!important;white-space:nowrap}
-  #chipBox .frow .chip.more{display:none!important}
-  #chipBox .frow svg{width:15px;height:15px}
+/* TOOLS IN THE FIRST HEADING ROW (owner, 2026-12-09 06:58 Chisinau, screenshot of "Recommended for you … See all →": "csináld vissza és
+   inkább ide rakd be, középre"): the search card is 972px again (the tools-inside-the-card version was undone) and on the HOMEPAGE
+   (PC + tablets ≥901px) the Listing · Map view · Subscribe · Newest row sits centred in the first block's heading row, between
+   "Recommended for you" and "See all". #chipBox is taken out of the flow (absolute, full width, no transform so the Filters box stays
+   fixed to the screen); only its buttons catch clicks. The results page keeps the row under the card. */
+@media (min-width:901px){
+  .wrap:has(> #blocks) > .hero{position:relative}
+  .wrap:has(> #blocks) > .hero #chipBox{position:absolute!important;left:0;right:0;top:calc(100% + 16px + var(--bhc,10px) - 16px);margin:0!important;max-width:none!important;z-index:3;pointer-events:none;display:flex;justify-content:center}
+  .wrap:has(> #blocks) > .hero #chipBox .frow{pointer-events:auto;margin:0!important;width:auto!important}
+  .wrap:has(> #blocks) > .hero #chipBox .more-panel{pointer-events:auto}
 }

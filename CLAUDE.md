@@ -256,6 +256,8 @@ never touch the Study tables. When a new standing rule is agreed with the owner,
   the strip tile (and the More box tiles) grows 15% in place over its neighbours with a deep soft blue shadow (.25s); not on touch (end of styles.css).
   11:50 "sok a 35%, legyen 15%… a more box legyen nagyobb… férjen el az effekt": zoom 15%; More box PC 780px / tablets 680px with 14–26px room
   around the grid and 16px gaps, so a zoomed tile is never clipped (end of styles.css).
+  NO SCROLLING (owner 11:51: "nincs görgő, görgetés"): the More box has no inner scrollbar – sized to its content, photos shrink with the
+  screen height (clamp), phones 4 per row with smaller photos (replaces "phones 3 per row, scrolls inside" in MORE = PHOTO BOX).
 - PHONE CARD CONTACT ICONS SMALLER (owner, 2026-12-09 11:34: "az alsó 4 ikon kicsúszik, legyenek kisebbek"): on phones the card's
   Call · WhatsApp · Telegram · 📷 N are 26px (≤359px 24px) with 5px gaps – the four always fit in a half-width card (end of styles.css).
 - FADE OUT, THEN IN (owner, 2026-12-09 07:38: "fade out… letűnik, nincs áttetsző effekt… kijön a no listing"): on a category / filter

@@ -726,7 +726,7 @@ function block(title, list, more) {
 const hero = (p = {}, deal, cat) => `<section class="hero"><h1 style="white-space:nowrap;font-size:clamp(26px,3.7vw,46px)">${t('heroTitle')}</h1><p>${t('heroSub')}</p>${searchBox(p, deal, cat)}</section>`;
 // List / Map switch under the search card on the homepage and the results page (owner, 2026-11-24: "hiányzik a térképes
 // nézetgomb és a listing… legyen kiírva map… nagyon fontos")
-const viewSwitch = (p = {}) => { const m = p.view === 'map'; return `<div class="vsw" role="group" aria-label="View"><a href="#/search" data-v="grid" class="${m ? '' : 'on'}">${ICON.grid}<span>${t('listing1')}</span></a><a href="#/search?view=map" data-v="map" class="${m ? 'on' : ''}">${ICON.map}<span>${t('mapNav')}</span></a></div>`; };
+const viewSwitch = (p = {}) => { const m = p.view === 'map'; return `<div class="vsw" role="group" aria-label="View"><a href="#/search" data-v="grid" class="${m ? '' : 'on'}">${ICON.grid}<span>${t('listing1')}</span></a><a href="#/search?view=map" data-v="map" class="${m ? 'on' : ''}">${ICON.map}<span>${t('mapView')}</span></a></div>`; };
 // LOADING = SKELETON CARDS (owner, 2026-11-25: "betöltésnél ilyen megjelenés van, szerintem ez hiba" – no big white "Loading…" box):
 // pale shimmering cards in the exact place and size of the real ones (4 in a row on PC, 1 on phones), so nothing jumps
 const SKC = '<div class="card sk-card" aria-hidden="true"><div class="ph sk"></div><div class="cb"><span class="sk sk-l"></span><span class="sk sk-s"></span><span class="sk sk-s2"></span></div></div>';

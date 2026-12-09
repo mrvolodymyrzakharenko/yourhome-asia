@@ -364,6 +364,10 @@ never touch the Study tables. When a new standing rule is agreed with the owner,
   PHOTO BOTTOM ROW (owner, 2026-12-09 10:34: "a stúdió legyen kiírva bal oldalra, a pontok középen, az ár jobbra"): left the bedrooms
   (.ydate now holds "Studio" / "1 bed" / "2 beds" = bed1 / bedN without "+"), dots in the middle (placeDots), price right with "/month"
   under it. The icon row shows ONLY the bed icon for a studio (no "Studio" word – em.sp-st hidden on phones).
+  TIGHTER TOP ON PHONES (owner, 2026-12-09 10:38: "minden legyen közelebb… ne pakold egymásra… az árnyékok ne érjék egymást"): title +
+  slogan higher and closer, category tiles ~16px above the search card, the row Listing | Map view | Subscribe | Newest as wide as the
+  search card (items spread, thin dividers, one line from 360px), first listing block 14px under it (styles.css "TIGHTER HOMEPAGE TOP").
+  The Map switch reads "Map view" (mapView in i18n.js, all 13 languages).
   (Older one-per-row rules below still describe the card's content.)
 
 - PHONES = STUDY PORTAL MOBILE CARDS (owner, 2026-11-24: "vedd ki a mobilos nézetet a Study and Work portáról… nem lehet

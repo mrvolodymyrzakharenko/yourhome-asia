@@ -500,3 +500,7 @@ ko: {"sbMore": "필터", "sbReset": "초기화", "done": "완료", "maxPrice": "
 th: {"sbMore": "ตัวกรอง", "sbReset": "ล้าง", "done": "เสร็จ", "maxPrice": "ราคาสูงสุด"}
 };
 for (const k of Object.keys(SB)) T[k] = Object.assign(T[k] || {}, SB[k]); }
+/* MAP VIEW (owner, 2026-12-09: "a maphez írd ki, hogy map view") – the Listing | Map view switch under the search card */
+{ const MV = { en: 'Map view', km: 'មើលលើផែនទី', zh: '地图视图', fr: 'Vue carte', th: 'ดูบนแผนที่', ru: 'На карте', de: 'Kartenansicht',
+  cs: 'Na mapě', pl: 'Widok mapy', hu: 'Térkép nézet', ko: '지도 보기', ja: '地図表示', vi: 'Xem bản đồ' };
+  for (const k of Object.keys(MV)) T[k] = Object.assign(T[k] || {}, { mapView: MV[k] }); }

@@ -2177,3 +2177,6 @@ html.tbx-open{overflow:hidden}
 @media (hover:hover){.tbx .ct-c:hover{box-shadow:0 14px 28px -14px rgba(16,32,72,.38),0 3px 10px rgba(16,32,72,.08)}.tbx .ct-c:hover span{color:#032EA1}.tbx .ct-c.on:hover span{color:#E00025}}
 @media (max-width:1100px){.tbx-box{width:min(760px,calc(100vw - 28px))}.tbx-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
 @media (max-width:720px){.tbx-box{width:calc(100vw - 24px);max-height:calc(100dvh - 120px);top:calc(50% - 20px)}.tbx-body{padding:0 12px 14px}.tbx-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.tbx .ct-c img,.tbx .tb-noimg{height:58px}}
+/* SAME SPACE BELOW AS ABOVE (owner, 2026-12-09 07:30 screenshot of the results page: "legyen ugyanannyi a hely lent mint fent"): the
+   Listing · Map view · Subscribe · Newest row had ~17px above it (search card) but only ~8px below (cards) – the results now start 9px lower. */
+@media (min-width:721px){.wrap > .hero + #res{margin-top:9px}}

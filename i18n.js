@@ -537,3 +537,16 @@ for (const k of Object.keys(SB)) T[k] = Object.assign(T[k] || {}, SB[k]); }
   ko:{fg_beds:'침실',fg_feat:'시설 및 편의',fg_serv:'서비스 및 공과금',fg_who:'매물 정보'},
   th:{fg_beds:'ห้องนอน',fg_feat:'สิ่งอำนวยความสะดวก',fg_serv:'บริการและสาธารณูปโภค',fg_who:'ประกาศ'} };
   for (const k of Object.keys(FG)) T[k] = Object.assign(T[k] || {}, FG[k]); }
+
+// CHOOSE COUNTRY (owner, 2026-12-09) – header country drop-down
+{ const CY = {
+  en:{ctyChoose:'Choose country',ctySoon:'Soon',cty_kh:'Cambodia',cty_la:'Laos',cty_id:'Indonesia',cty_vn:'Vietnam'},
+  km:{ctyChoose:'ជ្រើសរើសប្រទេស',ctySoon:'ឆាប់ៗ',cty_kh:'កម្ពុជា',cty_la:'ឡាវ',cty_id:'ឥណ្ឌូណេស៊ី',cty_vn:'វៀតណាម'},
+  zh:{ctyChoose:'选择国家',ctySoon:'即将推出',cty_kh:'柬埔寨',cty_la:'老挝',cty_id:'印度尼西亚',cty_vn:'越南'},
+  fr:{ctyChoose:'Choisir le pays',ctySoon:'Bientôt',cty_kh:'Cambodge',cty_la:'Laos',cty_id:'Indonésie',cty_vn:'Viêt Nam'},
+  ja:{ctyChoose:'国を選択',ctySoon:'近日公開',cty_kh:'カンボジア',cty_la:'ラオス',cty_id:'インドネシア',cty_vn:'ベトナム'},
+  ru:{ctyChoose:'Выберите страну',ctySoon:'Скоро',cty_kh:'Камбоджа',cty_la:'Лаос',cty_id:'Индонезия',cty_vn:'Вьетнам'},
+  vi:{ctyChoose:'Chọn quốc gia',ctySoon:'Sắp có',cty_kh:'Campuchia',cty_la:'Lào',cty_id:'Indonesia',cty_vn:'Việt Nam'},
+  ko:{ctyChoose:'국가 선택',ctySoon:'곧 출시',cty_kh:'캄보디아',cty_la:'라오스',cty_id:'인도네시아',cty_vn:'베트남'},
+  th:{ctyChoose:'เลือกประเทศ',ctySoon:'เร็วๆ นี้',cty_kh:'กัมพูชา',cty_la:'ลาว',cty_id:'อินโดนีเซีย',cty_vn:'เวียดนาม'} };
+  for (const k of Object.keys(CY)) T[k] = Object.assign(T[k] || {}, CY[k]); }

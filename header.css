@@ -157,3 +157,19 @@ a.card[href="#/post"] .ph{background:#fff0f2!important}
   body.hfit4 .hdr-post .hp-pf{display:none}
   body.hfit4 .hdr-post .hp-short{display:inline!important}
 }
+
+/* CHOOSE COUNTRY (owner, 2026-12-09): header pill "Cambodia" between currency and Telegram (replaces the Become a partner pill), drop-down
+   Cambodia · Laos · Indonesia · Vietnam – only Cambodia clickable. Shown where the partner pill was (>980px). */
+.cty{position:relative;flex:none}
+.hdr .cty-btn{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;font-size:13px;font-weight:600}
+.cty-f{display:inline-block;width:20px;height:14px;border-radius:3px;overflow:hidden;flex:none;box-shadow:0 0 0 1px rgba(15,23,42,.08)}
+.cty-f svg{width:100%;height:100%;display:block}
+.cty-l{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);min-width:190px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 40px rgba(15,23,42,.14);padding:6px;z-index:1200;display:grid;gap:2px}
+.cty-l[hidden]{display:none}
+.cty-h{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted,#64748b);padding:6px 10px 4px}
+.cty-o{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:10px;font-size:13px;font-weight:500;color:var(--ink);text-decoration:none}
+.cty-o.on{background:#fff3f5;color:var(--red);font-weight:600}
+.cty-o.off{color:#94a3b8;cursor:default}
+.cty-o.off .cty-f{filter:grayscale(1);opacity:.55}
+.cty-o em{margin-left:auto;font-style:normal;font-size:11px;color:#94a3b8;font-weight:500}
+@media (max-width:980px){.cty{display:none}}

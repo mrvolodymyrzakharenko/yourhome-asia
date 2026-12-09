@@ -252,6 +252,21 @@ function openLangs() {
   const on = p.querySelector('.lpk-c.on'); if (on) on.focus({ preventScroll: true });
 }
 document.getElementById('langBtn')?.addEventListener('click', openLangs);
+// CHOOSE COUNTRY (owner, 2026-12-09: "Become a partner helyett lenyíló Cambodia gomb – alatta Laos, Indonesia, Vietnam – a többi ne
+// legyen kattintható"): header pill between currency and Telegram; only Cambodia is a link, the others are greyed "Soon".
+{ const CF = {
+    kh: '<rect width="30" height="20" fill="#032EA1"/><rect y="5" width="30" height="10" fill="#E00025"/><path d="M11 13.6h8v-1h-.8v-2.2h-.7V9.2h-.6V8h-.5V6.8h-.8V8h-.5v1.2h-.6v1.2h-.7v2.2H11z" fill="#fff"/>',
+    la: '<rect width="30" height="20" fill="#CE1126"/><rect y="5" width="30" height="10" fill="#002868"/><circle cx="15" cy="10" r="4" fill="#fff"/>',
+    id: '<rect width="30" height="10" fill="#CE1126"/><rect y="10" width="30" height="10" fill="#fff"/><rect width="30" height="20" fill="none" stroke="#e2e8f0" stroke-width=".8"/>',
+    vn: '<rect width="30" height="20" fill="#DA251D"/><path d="M15 4.6l1.27 3.9h4.1l-3.32 2.41 1.27 3.9L15 12.4l-3.32 2.41 1.27-3.9-3.32-2.41h4.1z" fill="#FFFF00"/>' };
+  document.querySelectorAll('[data-flag]').forEach(el => el.innerHTML = '<svg viewBox="0 0 30 20" aria-hidden="true">' + (CF[el.dataset.flag] || '') + '</svg>');
+  const bt = document.getElementById('ctyBtn'), ls = document.getElementById('ctyList');
+  const close = () => { if (!ls || ls.hidden) return; ls.hidden = true; bt.setAttribute('aria-expanded', 'false'); };
+  bt?.addEventListener('click', e => { e.stopPropagation(); const o = ls.hidden; ls.hidden = !o; bt.setAttribute('aria-expanded', String(o)); });
+  ls?.addEventListener('click', e => { if (e.target.closest('.off')) { e.preventDefault(); e.stopPropagation(); return; } if (e.target.closest('a')) close(); });
+  document.addEventListener('click', e => { if (!e.target.closest('#cty')) close(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+}
 // TELEGRAM CHANNEL (owner, 2026-11-24: "kellene egy telegram gomb – amivel fel tud iratkozni a yourhome.asia csatornára"):
 // the bottom menu's first button and the footer Telegram icon ([data-tgch]) open a small card "Join our Telegram channel"
 // + "Join on Telegram". TG_CHANNEL = the channel's public username without @ – until it is filled in, the card says

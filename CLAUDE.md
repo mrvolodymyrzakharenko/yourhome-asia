@@ -241,7 +241,7 @@ never touch the Study tables. When a new standing rule is agreed with the owner,
   "See all" (#chipBox absolute under .hero, no transform, only its buttons catch clicks). Phones and the results page keep the row
   under the card. End of styles.css.
 - CATEGORY TILE PHOTOS 5% BIGGER (owner, 2026-12-09 11:30: "a kép nagyobb, mert túl nagy a hely a szövegnek – kezdjünk 5% nagyobb
-  képpel"): 11:32 "még 10% nagyobb": strip tile photos PC 72px (was 62), phones/tablets 65px (was 56); the More tile box the same (end of styles.css).
+  képpel"): 11:32 "még 10% nagyobb": 11:33 "még 10%": strip tile photos PC 79px (was 62), phones/tablets 72px (was 56); the More tile box the same (end of styles.css).
 - FADE OUT, THEN IN (owner, 2026-12-09 07:38: "fade out… letűnik, nincs áttetsző effekt… kijön a no listing"): on a category / filter
   change the old cards fade out completely (.2s, never a dimmed see-through state), then the new cards or "No listings" fade in (.3s)
   (viewSearch res-wait / res-in; replaces the .55 dimming of the no-flicker rule; end of styles.css).

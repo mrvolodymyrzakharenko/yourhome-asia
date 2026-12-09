@@ -220,6 +220,11 @@ never touch the Study tables. When a new standing rule is agreed with the owner,
   every amenity, owner, photos, agent; picked = pink + ✓); ×, backdrop and Escape close it. Budget (#maxSel data-range) opens picker.js
   openRange(): typed amount ($ field) + cubic slider 0 … RMAX (rent 20,000 · daily 2,000 · room 3,000 · sale 50,000,000 – RMAX in app.js),
   Any · Done; a typed amount becomes its own option. New keys done / maxPrice (i18n.js SB, 8 languages). Styles: end of styles.css.
+- FILTERS BOX IN GROUPS (owner, 2026-12-09 07:59: "összevissza van, legyen rendezettebb, nehéz bármit megtalálni"): under the four lists
+  the pills are in titled sections, fixed order, left-aligned: Bedrooms (1+ · 2+ · 3+) · Features & facilities (Furnished / Foreigners,
+  AC, Kitchen, Washer, Balcony, Elevator, Pool, Gym, Parking, Pets OK; Rooms: + private bath, women only) · Services & utilities (EDC power,
+  Generator, Wi-Fi, Utilities, Cleaning, Security) · Listing (Owner, Agent, Photos). Keys fg_* (end of i18n.js), styles "FILTERS IN GROUPS"
+  at the end of styles.css (replaces the one mixed pill cloud .mp-qk / .mp-am).
 - HERO TITLE OFF (owner, 2026-12-09 07:14 Chisinau: "Vedd le a nagy betűs szlogent"): the big "Find your home in Cambodia" H1 is
   visually hidden on every screen (still in the HTML for SEO / screen readers – end of styles.css); the small heroSub line stays.
   Replaces the visible-title parts of "Hero Cambodia", HERO TITLE = ONE LINE / WEIGHT and "higher title" above.

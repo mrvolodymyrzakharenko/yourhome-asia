@@ -225,6 +225,13 @@ never touch the Study tables. When a new standing rule is agreed with the owner,
   néz ki jól"); don't widen it again without the owner's OK.
 - FIRST BLOCK CLOSE UNDER THE SEARCH AREA (owner, 2026-12-09 06:46 Chisinau: "hatalmas a hely a kártyák és a felette lévő tartalom
   közt"): PC/tablets – .hero padding-bottom 6px + the first #blocks block margin-top 16px (~22px gap under Listing · Map instead of ~56px).
+- TOOLS INSIDE THE SEARCH CARD ON PC (owner, 2026-12-09 06:55 Chisinau: "nem fér el a felette lévő boxon – jobb oldalt? és akkor
+  kiszélesíted a boxot… lehet 2 egy sorban"): from 1101px the search card is as wide as the content (overrides the 972px rule above –
+  this time the owner asked for it) and Listing | Map view over Subscribe | Newest sit inside it at the right end (2 per row, thin line
+  before them; #chipBox absolute over the card's padding-right 268px). Tablets/phones keep the row under the card. End of styles.css.
+- PHOTO COUNT UNDER THE HEART (owner, 2026-12-09 06:54: "a photo ikon jobbra van… fel kéne rakni a tetejébe"): on PC (≥1101px) the dark
+  camera pill with the photo count sits top-right UNDER the white heart (next to the heart it pushed TOP + Demo onto two lines); the
+  photo's bottom keeps the price · dots · type. Tablets hide it.
 - PHONE SEARCH CARD (owner, 2026-11-24 20:08): City · District · Type · Budget in ONE row (City a little wider, short labels),
   then Post listing + Search in the row below.
 - POST LISTING RIPPLE (owner, 2026-11-27: "mint a study portálon vibráljon, hullámozzon, de ne nagyon, kellemesen"): the header and

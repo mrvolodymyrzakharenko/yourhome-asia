@@ -2201,11 +2201,9 @@ html.tbx-open{overflow:hidden}
 #res.res-in{animation:yhResIn2 .3s ease both!important}
 @keyframes yhResIn2{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){#res.res-in{animation:none!important}#res.res-wait{transition:none!important}}
-/* SEARCH CARD BALANCED SIDES (owner, 2026-12-09 07:55 Chisinau, screenshot: "a jobb oldali gomb beleér majdnem a végébe, bal oldalt
-   meg nagy hely van"): the centred "I want to" sat in a wide equal column (≈55px empty on the left) while Search touched the right
-   edge (7px). PC: the I-want column is only as wide as its text, the card's right padding = the free space above/below the buttons,
-   so both ends have the same ≈16px; the three other fields share the freed width. */
+/* SEARCH CARD WIDER EDGES (owner, 2026-12-09 07:55 + 07:57 Chisinau: "a jobb oldali gomb beleér majdnem a végébe… inkább szélesítsd
+   ki jobban a széleket"): PC keeps the four EQUAL fields (a narrow I-want column was tried and rejected), the card gets 24px
+   inner space on both sides so Search no longer touches the right end. */
 @media (min-width:901px){
-  .sbox{grid-template-columns:auto repeat(3,minmax(0,1fr)) auto!important;padding-left:7px!important;padding-right:16px!important}
-  .sbox .f.f-want{padding-left:9px!important;padding-right:18px!important}
+  .sbox{padding-left:24px!important;padding-right:24px!important}
 }

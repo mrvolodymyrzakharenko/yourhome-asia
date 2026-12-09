@@ -2320,3 +2320,7 @@ html.tbx-open{overflow:hidden}
 /* SHARP TOP, ROUNDED BOTTOM (owner, 2026-12-09 12:38: "a kártyák teteje legyen éles, ne lekerekített csak az alja legyen lekerekített"):
    every card (listing, project, skeleton) has square top corners on every screen; the bottom corners keep their radius. */
 .card,.card:not([href="#/post"]),.row4 .card,.grid .card,.row-scroll .card,.sk-card{border-top-left-radius:0!important;border-top-right-radius:0!important}
+/* BED ICON BIGGER (owner, 2026-12-09 12:39: "az ágy ikon túl pici a kártyán, alig látható… változtasd meg"): a fuller bed drawing
+   (tall headboard, mattress, pillow – ICON.bed in app.js) shown ~20% larger with a thicker line in the card's icon row. */
+.card .specs-row svg.ic-bed{width:19px!important;height:19px!important;stroke-width:2.1!important}
+@media (max-width:1100px){.card .specs-row svg.ic-bed{width:17px!important;height:17px!important}}

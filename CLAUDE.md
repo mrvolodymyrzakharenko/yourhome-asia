@@ -272,6 +272,8 @@ never touch the Study tables. When a new standing rule is agreed with the owner,
   (PC 20px, phones 16px – 12:13 + 12:15 "+2px"), no divider lines (end of styles.css).
 - CARD CORNERS (owner, 2026-12-09 12:38: "a kártyák teteje legyen éles… csak az alja legyen lekerekített"): every card has SQUARE top
   corners on every screen, only the bottom corners stay rounded (end of styles.css).
+- BED ICON BIGGER (owner, 2026-12-09 12:39: "az ágy ikon túl pici… alig látható"): ICON.bed is a fuller drawing (headboard, mattress,
+  pillow; svg.ic-bed) shown 19px (≤1100px 17px) with a 2.1 line in the card icon row (end of styles.css).
 - MORE TILE = PHOTO COLLAGE (owner, 2026-12-09 11:45: "a more gomb képkollázs, három kép, forgatva, egymáson"): the More tile shows three
   small photos (land · warehouse · resort from PX_PH) fanned out and stacked (rotated ±12°, white frame, shadow) instead of the grid icon –
   MORE_IC() in app.js, styles "MORE = PHOTO COLLAGE" at the end of styles.css.

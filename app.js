@@ -155,7 +155,7 @@ const digits = s => String(s || '').replace(/[^\d+]/g, '');
 // Wide heart (owner, 2026-11-24: "ne ilyen magas, hanem szélesebb… legyen piros, ha megnyomják")
 const HEART = '<svg viewBox="0 0 26 22" aria-hidden="true"><path d="M13 20.5S2 14.2 2 7.3A5.3 5.3 0 0 1 13 4.6a5.3 5.3 0 0 1 11 2.7C24 14.2 13 20.5 13 20.5z"/></svg>';
 const ICON = {
-  bed: '<svg viewBox="0 0 24 24"><path d="M3 18V7m0 7h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5M7 11.5a1.5 1.5 0 1 0 0-.01"/></svg>',
+  bed: '<svg class="ic-bed" viewBox="0 0 24 24"><path d="M2 20V5M2 14h20v6M22 14v-2.5A3.5 3.5 0 0 0 18.5 8H10v6"/><rect x="4" y="9.5" width="4" height="3.5" rx="1.2"/></svg>',
   bath: '<svg viewBox="0 0 24 24"><path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM6 12V5a2 2 0 0 1 4 0M7 19l-1 2M17 19l1 2"/></svg>',
   area: '<svg viewBox="0 0 24 24"><path d="M4 20 20 4M4 14v6h6M20 10V4h-6"/></svg>',
   grid: '<svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>',

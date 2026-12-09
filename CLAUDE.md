@@ -227,6 +227,14 @@ never touch the Study tables. When a new standing rule is agreed with the owner,
   AC, Kitchen, Washer, Balcony, Elevator, Pool, Gym, Parking, Pets OK; Rooms: + private bath, women only) · Services & utilities (EDC power,
   Generator, Wi-Fi, Utilities, Cleaning, Security) · Listing (Owner, Agent, Photos). Keys fg_* (end of i18n.js), styles "FILTERS IN GROUPS"
   at the end of styles.css (replaces the one mixed pill cloud .mp-qk / .mp-am).
+- FILTERS BOX = MAXIMUM OPTIONS, COMPACT LISTS (owner, 2026-12-09 11:42: "miért az első 4 gomb böszme nagy? … bedrooms 4, 5, 5+ … maximum
+  legyen mindenhol! profi"): the four lists are small grey fields (PC/tablets one row of four, phones 2 × 2, box 620px on PC). Bedrooms =
+  Studio · 1+ · 2+ · 3+ · 4+ · 5+ (no Studio for Rooms; the database stores 5 = "5 or more", so 5+ is the top); Bathrooms 1+ … 5+; Min. size
+  20 … 1,000 m² (13 steps); Rental term Daily · 1 week · 1 month · 3 months · 6 months · 1 year (FLEASE in app.js – the post form keeps LEASE);
+  Listed within 24 h · 3 · 7 · 14 · 30 · 90 days; Furnished + Unfurnished (furn=0; Buy: Foreigners + Furnished). Keys unfurnished / l_week /
+  l_3m / d_3 / d_14 / d_90 (end of i18n.js). Styles "FILTERS BOX – COMPACT LISTS" at the end of styles.css.
+- FILTERS BOX ON TOP (owner, 2026-12-09 11:40): while it is open #chipBox gets z-index 2600, so hovered cards, hearts and the bottom menu
+  never show through it (end of styles.css).
 - HERO TITLE OFF (owner, 2026-12-09 07:14 Chisinau: "Vedd le a nagy betűs szlogent"): the big "Find your home in Cambodia" H1 is
   visually hidden on every screen (still in the HTML for SEO / screen readers – end of styles.css); the small heroSub line stays.
   Replaces the visible-title parts of "Hero Cambodia", HERO TITLE = ONE LINE / WEIGHT and "higher title" above.

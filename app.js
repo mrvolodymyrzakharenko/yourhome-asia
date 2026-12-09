@@ -49,6 +49,7 @@ const CATS = [['hotel', 't_hotel'], ['hostel', 't_hostel'], ['office', 't_office
 const FKEYS = ['beds','furn','amen','by','foreign','baths','area','lease','days','photos','title'];
 const MORE_KEYS = ['baths','area','lease','days','photos','title'];
 const LEASE = ['day','month','6m','1y'];
+const FLEASE = ['day','week','month','3m','6m','1y'];   // filter list (owner, 2026-12-09 11:42: "maximum legyen mindenhol")
 const BUDGET = { rent: [200,400,700,1000,2000,5000], daily: [20,40,60,100,200], room: [100,200,300,500], sale: [50000,100000,200000,500000,1000000] };
 
 const sb = createClient(SB_URL, SB_KEY, { auth: { flowType: 'pkce', persistSession: true, detectSessionInUrl: true } });
@@ -599,7 +600,7 @@ async function fetchListings(f = {}) {
   if (f.type === 'studio') q = q.eq('bedrooms', 0); else if (f.type === 'commercial') q = q.in('property_type', COMMERCIAL); else if (f.type) q = q.eq('property_type', f.type);
   if (f.max) q = q.lte('price', Number(f.max));
   if (f.beds) q = f.beds === '0' ? q.eq('bedrooms', 0) : q.gte('bedrooms', Number(f.beds));
-  if (f.furn) q = q.eq('furnished', true);
+  if (f.furn) q = q.eq('furnished', f.furn !== '0');
   const amen = String(f.amen || '').split(',').filter(a => AMEN.includes(a));
   if (amen.length) q = q.contains('amenities', amen);
   if (f.by === 'owner' || f.by === 'agent') q = q.eq('posted_by', f.by);
@@ -610,7 +611,7 @@ async function fetchListings(f = {}) {
   if (f.photos) q = q.neq('photos', '{}');
   if (['hard','soft','strata'].includes(f.title)) q = q.eq('title_type', f.title);
   const ors = [];
-  if (LEASE.includes(f.lease)) ors.push(`min_lease.is.null,min_lease.in.(${LEASE.slice(0, LEASE.indexOf(f.lease) + 1).join(',')})`);
+  if (FLEASE.includes(f.lease)) ors.push(`min_lease.is.null,min_lease.in.(${FLEASE.slice(0, FLEASE.indexOf(f.lease) + 1).join(',')})`);
   if (f.owner) q = q.eq('owner_id', f.owner);
   if (f.q) { const s = f.q.replace(/[,()%*\\]/g, ' ').trim().slice(0, 60); if (s) ors.push(`district.ilike.%${s}%,title.ilike.%${s}%,address.ilike.%${s}%`); }
   if (ors.length === 1) q = q.or(ors[0]); else if (ors.length) q = q.or(`and(${ors.map(o => `or(${o})`).join(',')})`);
@@ -752,16 +753,16 @@ function chipRow(st, deal) {
     <div class="mp-head"><span>${t('filters')}</span><button type="button" class="mp-close" data-mpclose aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
     <div class="mp-body">
     <div class="mp-grid">
-      ${sel('baths', [1, 2, 3].map(n => [n, n + '+']), t('bathrooms'))}
-      ${sel('area', [30, 50, 80, 120, 200].map(n => [n, n + '+ m²']), t('minArea'))}
-      ${deal === 'sale' ? sel('title', ['hard', 'soft', 'strata'].map(x => [x, t('tt_' + x)]), t('titleType')) : sel('lease', LEASE.map(x => [x, t('l_' + x)]), t('lease'))}
-      ${sel('days', [1, 7, 30].map(n => [n, t('d_' + n)]), t('listedWithin'))}
+      ${sel('baths', [1, 2, 3, 4, 5].map(n => [n, n + '+']), t('bathrooms'))}
+      ${sel('area', [20, 30, 40, 50, 60, 80, 100, 120, 150, 200, 300, 500, 1000].map(n => [n, n.toLocaleString('en') + '+ m²']), t('minArea'))}
+      ${deal === 'sale' ? sel('title', ['hard', 'soft', 'strata'].map(x => [x, t('tt_' + x)]), t('titleType')) : sel('lease', FLEASE.map(x => [x, t('l_' + x)]), t('lease'))}
+      ${sel('days', [1, 3, 7, 14, 30, 90].map(n => [n, t('d_' + n)]), t('listedWithin'))}
     </div>
     ${(() => { // FILTERS IN GROUPS (owner, 2026-12-09: "összevissza van, legyen rendezettebb") – titled sections, fixed order
       const am = a => chip('amen', a, sl('am_' + a));
       const grp = (key, html) => `<div class="mp-grp"><div class="mp-gt">${t(key)}</div><div class="chips mp-g">${html}</div></div>`;
-      const feat = (deal === 'sale' ? chip('foreign', '1', t('f_foreign')) : chip('furn', '1', t('furnished'))) + ['aircon', 'kitchen', 'washer', 'balcony', 'elevator', 'pool', 'gym', 'parking', 'pets'].map(am).join('') + (deal === 'room' ? ['private_bath', 'female_only'].map(am).join('') : '');
-      return grp('fg_beds', chip('beds', '1', t('bed1')) + ['2', '3'].map(n => chip('beds', n, t('bedN', { n }))).join(''))
+      const feat = (deal === 'sale' ? chip('foreign', '1', t('f_foreign')) + chip('furn', '1', t('furnished')) : chip('furn', '1', t('furnished')) + chip('furn', '0', t('unfurnished'))) + ['aircon', 'kitchen', 'washer', 'balcony', 'elevator', 'pool', 'gym', 'parking', 'pets'].map(am).join('') + (deal === 'room' ? ['private_bath', 'female_only'].map(am).join('') : '');
+      return grp('fg_beds', (deal === 'room' ? '' : chip('beds', '0', t('studio'))) + chip('beds', '1', t('bed1')) + ['2', '3', '4', '5'].map(n => chip('beds', n, t('bedN', { n }))).join(''))
         + grp('fg_feat', feat)
         + grp('fg_serv', ['edc', 'generator', 'wifi', 'utilities', 'cleaning', 'security'].map(am).join(''))
         + grp('fg_who', chip('by', 'owner', sl('f_owner')) + (deal === 'sale' ? '' : chip('by', 'agent', t('by_agent'))) + chip('photos', '1', sl('withPhotos')));

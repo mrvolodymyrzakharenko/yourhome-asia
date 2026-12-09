@@ -550,3 +550,16 @@ for (const k of Object.keys(SB)) T[k] = Object.assign(T[k] || {}, SB[k]); }
   ko:{ctyChoose:'국가 선택',ctySoon:'곧 출시',cty_kh:'캄보디아',cty_la:'라오스',cty_id:'인도네시아',cty_vn:'베트남'},
   th:{ctyChoose:'เลือกประเทศ',ctySoon:'เร็วๆ นี้',cty_kh:'กัมพูชา',cty_la:'ลาว',cty_id:'อินโดนีเซีย',cty_vn:'เวียดนาม'} };
   for (const k of Object.keys(CY)) T[k] = Object.assign(T[k] || {}, CY[k]); }
+
+// FILTERS – MORE OPTIONS (owner, 2026-12-09 11:42: "egészítsd ki… maximum legyen mindenhol")
+{ const FM = {
+  en:{unfurnished:'Unfurnished',l_week:'1 week',l_3m:'3 months',d_3:'3 days',d_14:'14 days',d_90:'90 days'},
+  km:{unfurnished:'គ្មានគ្រឿងសង្ហារិម',l_week:'1 សប្តាហ៍',l_3m:'3 ខែ',d_3:'3 ថ្ងៃ',d_14:'14 ថ្ងៃ',d_90:'90 ថ្ងៃ'},
+  zh:{unfurnished:'不带家具',l_week:'1 周',l_3m:'3 个月',d_3:'3 天内',d_14:'14 天内',d_90:'90 天内'},
+  fr:{unfurnished:'Non meublé',l_week:'1 semaine',l_3m:'3 mois',d_3:'3 jours',d_14:'14 jours',d_90:'90 jours'},
+  ja:{unfurnished:'家具なし',l_week:'1週間',l_3m:'3か月',d_3:'3日以内',d_14:'14日以内',d_90:'90日以内'},
+  ru:{unfurnished:'Без мебели',l_week:'1 неделя',l_3m:'3 месяца',d_3:'3 дня',d_14:'14 дней',d_90:'90 дней'},
+  vi:{unfurnished:'Không nội thất',l_week:'1 tuần',l_3m:'3 tháng',d_3:'3 ngày',d_14:'14 ngày',d_90:'90 ngày'},
+  ko:{unfurnished:'가구 없음',l_week:'1주',l_3m:'3개월',d_3:'3일',d_14:'14일',d_90:'90일'},
+  th:{unfurnished:'ไม่มีเฟอร์นิเจอร์',l_week:'1 สัปดาห์',l_3m:'3 เดือน',d_3:'3 วัน',d_14:'14 วัน',d_90:'90 วัน'} };
+  for (const k of Object.keys(FM)) T[k] = Object.assign(T[k] || {}, FM[k]); }

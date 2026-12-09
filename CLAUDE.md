@@ -37,6 +37,8 @@ never touch the Study tables. When a new standing rule is agreed with the owner,
   Language pill: own small chevron close to the code with room after it (owner, 2026-11-24). "Become a partner" (white pill,
   → #/partners) sits right before Menu on screens over 980px; narrower screens have it in the Menu list (owner, 2026-11-24).
   "New projects" (white pill → #/projects) sits before it on screens over 1180px, and is the 2nd Menu item + a footer link.
+- HEADER SLOGAN = HOME LINK (owner, 2026-12-09: "szlogenre kattintva home oldal, mármint kambodzsai"): the .hdr-tag slogan next to the
+  logo (PC/tablet) is an <a href="/"> to the Cambodian homepage, same look (grey text, no underline).
 - FOOTER = STUDY PORTAL FOOTER (owner, 2026-11-24: "profi lábléc… Terms and Conditions… Facebook, Telegram, WhatsApp, Viber…
   mint a Study portálon"): index.html footer.yft – brand column (logo, one line, phone +855 96 306 8590, info@yourhome.asia,
   Phnom Penh, reply line) · Find a home (incl. New projects) · For advertisers (Become a partner → #/partners) · "Chat with us" (brand-coloured pills Telegram t.me/+855963068590,

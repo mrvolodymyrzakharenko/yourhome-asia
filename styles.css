@@ -2135,3 +2135,22 @@ body:has(.more-panel:not([hidden])){overflow:hidden}
   .wrap:has(> #blocks) > .hero #chipBox{top:calc(100% + 18px + var(--bhc,10px) - 16px)}
   .wrap:has(> #blocks) > .hero #chipBox .frow > *{margin-left:1px;margin-right:1px}
 }
+
+/* COMPACT FREE-LISTING CARD (owner, 2026-12-09: "szűkítsd le a szélét! sok a fehér hely… Post for free gomb"): the card is only as big as
+   its content – PC 400px, phones/tablets 64vw (max 340px), no min-height, tighter padding; the button reads "Post for free" (fa_go) in
+   bold like the title. */
+.fadm-card{width:min(400px,100%);min-height:0}
+.fadm-body{padding:16px 22px 22px;gap:8px}
+.fadm-ic{width:52px;height:52px}.fadm-ic svg{width:27px;height:27px}
+.fadm .fadm-h{font-size:24px;max-width:340px}
+.fadm-go{min-width:0;width:100%;height:48px;margin-top:8px;padding:0 20px;font-size:16px;font-weight:800;letter-spacing:-.03em}
+@media (max-width:900px){
+  .fadm-card{width:64vw;max-width:340px;min-height:0}
+  .fadm-body{padding:14px 14px 16px;gap:7px}
+  .fadm-ic{width:46px;height:46px}.fadm-ic svg{width:24px;height:24px}
+  .fadm .fadm-h{font-size:20px}
+  .fadm-go{height:44px;font-size:15px}
+  .fadm-close{height:38px}
+}
+@media (max-width:420px){.fadm-card{width:74vw}}
+html:lang(km) .fadm-go,html:lang(zh) .fadm-go,html:lang(th) .fadm-go,html:lang(ru) .fadm-go,html:lang(ko) .fadm-go,html:lang(ja) .fadm-go{font-weight:700}

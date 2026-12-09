@@ -311,7 +311,7 @@ if (TG_CHANNEL) {
 // after 12 s (a thin red bar shows the time left; hovering pauses it), never on /post /edit /account /admin, never over another
 // popup / picker / the Telegram card, at most once every 3 days per visitor (localStorage yh_freead). Texts fa_* (i18n.js FA).
 function faDue() { try { return Date.now() - (+localStorage.getItem('yh_freead') || 0) >= 3 * 864e5; } catch (_) { return false; } }   // hoisted: used by the Telegram card above
-const FA_KEY = 'yh_freead', FA_GAP = 3 * 864e5, FA_DELAY = 5000; let FA_LIFE = 12000, FA_ADV = false; const FA_ALWAYS = true;   // ad period: on every homepage visit (see faPlan)
+const FA_KEY = 'yh_freead', FA_GAP = 3 * 864e5, FA_DELAY = 5000; let FA_LIFE = 12000, FA_ADV = false; const FA_ALWAYS = false;   // ONCE PER VISIT now (owner, 2026-12-09) – true = every homepage visit (old ad-period rule, see faPlan)
 const faBlocked = () => /^#\/(post|edit|account|admin|login)/.test(YH.h()) || document.body.classList.contains('adm-mode');
 function faClose(c) { c = c || document.getElementById('fad'); if (!c || c.hidden) return; c.classList.remove('on'); clearTimeout(c._t); setTimeout(() => { c.hidden = true; }, 300); }
 // BIG VERSION FOR AD VISITORS (owner, 2026-11-27 13:45: "legyen nagyobb, az oldal 30%-át takarja be… egy nagyon picit blurozza be a többit…
@@ -327,7 +327,7 @@ function faBig() {
     <button type="button" class="fadm-close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>${esc(t('fa_closeW'))}</span></button>
     <div class="fadm-body"><span class="fadm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M12 12v5M9.5 14.5h5"/></svg></span>
     <div class="fadm-h">${big}</div><p class="fadm-l">${esc(t('fa_line'))}</p>
-    <a class="fadm-go" href="/post">${esc(t('fa_now'))}</a></div></div>`;
+    <a class="fadm-go" href="/post">${esc(t('fa_go'))}</a></div></div>`;
   const close = () => { o.classList.remove('on'); document.removeEventListener('keydown', key); setTimeout(() => { o.hidden = true; }, 250); };
   const key = e => { if (e.key === 'Escape') close(); };
   document.addEventListener('keydown', key);
@@ -382,13 +382,15 @@ window.addEventListener('hashchange', () => { if (faBlocked()) { faClose(); cons
     plan();
     return;
   }
-  const force = /[?&]fad=1/.test(location.search) || fromAd;   // test link: yourhome.asia/?fad=1 shows it every time (skips the 3-day lock)
-  if (force) { try { localStorage.removeItem(FA_KEY); } catch (_) {} }
-  if (!force && (Date.now() - last < FA_GAP || /[?&]nocount=1/.test(location.search))) return;
+  // ONCE PER VISIT (owner, 2026-12-09: "egyszer jöjjön be ha valaki belép az oldalra"): the card opens once when someone arrives
+  // (ad visitors included) and not again while they browse – a new visit (new tab / browser session) shows it again. sessionStorage yh_fadS.
+  const force = /[?&]fad=1/.test(location.search);   // test link: yourhome.asia/?fad=1 shows it every time
+  let seen = false; try { seen = !!sessionStorage.getItem('yh_fadS'); } catch (_) {}
+  if (!force && (seen || /[?&]nocount=1/.test(location.search))) return;
   let tries = 0;
   const tryOpen = () => {
     if (document.hidden || !faOpen()) { if (++tries < 60) setTimeout(tryOpen, 2000); return; }   // busy → try again in 2 s
-    try { localStorage.setItem(FA_KEY, String(Date.now())); } catch (_) {}
+    try { sessionStorage.setItem('yh_fadS', '1'); localStorage.setItem(FA_KEY, String(Date.now())); } catch (_) {}
   };
   if (FA_ADV) FA_LIFE = 20000;
   setTimeout(tryOpen, 1200);   // EVERYONE after 1.2 s (owner, 2026-11-27 13:50: "egy és másfél másodperc között, nem több")

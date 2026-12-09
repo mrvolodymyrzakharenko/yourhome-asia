@@ -795,6 +795,12 @@ never touch the Study tables. When a new standing rule is agreed with the owner,
   FA_ALWAYS = false (back to: ad visitors every visit, others once every 3 days). A click on the LOGO (header / footer) or any link to "/"
   opens it too, even when already on the homepage (owner 14:06: "akkor is működjön, hogyha valaki a logóra kattint").
 
+  ONCE PER VISIT + COMPACT (owner, 2026-12-09: "egyszer jöjjön be ha valaki belép az oldalra – szűkítsd le a szélét, sok a fehér hely – Post
+  for free gomb"): FA_ALWAYS = false; the card opens 1.2 s after arrival ONCE per visit (sessionStorage yh_fadS – ad visitors too; a new
+  tab / browser session shows it again; ?fad=1 = test, every time); no reopening on Home / logo clicks. Card only as big as its content:
+  PC 400px, phones/tablets 64vw (max 340px, ≤420px screens 74vw), no min-height, tighter padding. Button text = "Post for free" (fa_go,
+  8 languages) 800 bold like the title. Styles "COMPACT FREE-LISTING CARD" at the end of styles.css.
+
 ## Agent profiles + links to other sites (owner, 2026-11-24: "Agent külön oldalak… belinkelheti… Booking, trip.com, agoda…")
 - Every advertiser can create one or more public profiles (table yh_agents: name, agent/agency/owner, company, photo, bio,
   languages, areas, phone/Telegram/WhatsApp/email, links) in the dashboard tab "My agent profile" (#/account?tab=agent).

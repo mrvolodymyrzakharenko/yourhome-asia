@@ -2057,11 +2057,9 @@ body:has(.more-panel:not([hidden])){overflow:hidden}
 .card .yname,.card .yname span{font-weight:600!important}
 /* HOVER ZOOM 25% STRONGER (owner, 2026-12-09 06:39: "zoom effekt legyen nagyobb 25%-kal"): the photo zooms 6.25% instead of 5% */
 @media (hover:hover) and (pointer:fine){.card:hover .ph>img,.card:hover .ph .ygal{transform:scale(1.0625)!important}}
-/* SEARCH CARD = CONTENT WIDTH, 5% LOWER (owner, 2026-12-09 06:41 Chisinau: "lehet magasságra kisebb 5% és szintén széles, mint a
-   felette lévő és az alatta lévő tartalom"): PC – the card and the Listing · Map row under it are as wide as the category tiles above
-   and the listing blocks below (the page content, no 972px cap); every screen – the card ~5% lower. */
+/* SEARCH CARD 5% LOWER (owner, 2026-12-09 06:41 Chisinau). The full-content width tried at the same time was REVERTED (owner 06:44:
+   "állítsd vissza a szélességét, így nem néz ki jól") – the PC card stays 972px. */
 @media (min-width:901px){
-  .sbox,#chipBox,.chipbox.home,.hero .srow{max-width:none!important}
   .sbox{padding-top:8px!important;padding-bottom:8px!important}
   .sbox .btn{padding-top:11.5px!important;padding-bottom:11.5px!important}
 }

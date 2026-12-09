@@ -647,7 +647,7 @@ never touch the Study tables. When a new standing rule is agreed with the owner,
   under each icon, click zoom pop. Phones/tablets: bell + flag in the strip / column, "‹ Previous · 2 / 24 · Next ›" row on top of the details,
   sideways swipe on the details. Texts pa_* / rp_* (end of i18n.js, 8 languages). No invented view/save counts (phsar's are samples).
   POPUP FRAME + HEART (owner, 2026-12-09 12:41–12:44, about the popup: "kerekítsd vissza… szív ikon legyen kisebb 5% és full középen… 5% megint,
-  túl nagy… legyen 10%"): PC frame 36px rounded corners; ONLY the save heart is smaller – 18.8px (tablet column 15.4px) instead of 22px,
+  túl nagy… legyen 10%"): PC frame 36px rounded corners; ONLY the save heart is smaller – 16px (tablet column 13.1px) instead of 22px (13:00 "túl nagy, -15%" from 18.8px),
   its drawing centred (popup.js I.heart). The other bar icons keep their size (end of popup.css).
   Colours: red for the pin, section headings, Contact hover and Save; BLUE used sparingly (owner, 2026-11-24: "legyen benne
   kék is ritkán"): type tag, underline under the city, the Bedrooms/Bathrooms/Area icons, share-column hover.

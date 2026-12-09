@@ -736,13 +736,13 @@ function ctaStrip() {
 function placeCtas(root) {
   if (!root) return;
   root.querySelectorAll('.cta-x').forEach(x => x.remove());
-  const phone = innerWidth <= 720, gap = () => phone ? 4 + Math.floor(Math.random() * 3) : 8 + Math.floor(Math.random() * 5);
+  const phone = innerWidth <= 720, gap = () => phone ? (Math.random() < .5 ? 4 : 6) : 8 + Math.floor(Math.random() * 5);
   const cards = [...root.querySelectorAll('.row4 > .card, .grid > .card, .row-scroll > .card')].filter(c => c.offsetParent !== null);
   let n = 0, next = gap();
   cards.forEach((c, i) => {
     if (++n < next || i === cards.length - 1) return;
     const box = c.parentElement, blk = c.closest('section.block');
-    if (phone) c.after(ctaStrip());
+    if (phone) { if ([...box.querySelectorAll(':scope > .card')].filter(x => x.offsetParent !== null).indexOf(c) % 2 === 0) return; c.after(ctaStrip()); }   // two per row: only after a full row
     else if (blk && box.classList.contains('row4')) { if ([...box.querySelectorAll(':scope > .card')].pop() !== c) return; blk.after(ctaStrip()); }
     else { const nx = c.nextElementSibling; if (nx && nx.offsetTop === c.offsetTop) return; c.after(ctaStrip()); }
     n = 0; next = gap();
@@ -1783,6 +1783,7 @@ function placeDots() {
 function fitCards() {
   placeDots();
   markLineStarts(); fitRows();
+  if (innerWidth <= 720) { document.querySelectorAll('.yname,.ymeta .yaddr').forEach(e => e.style.removeProperty('font-size')); return; }   // phones: TWO cards per row (owner, 2026-12-09) – fixed small sizes in CSS
   if (innerWidth > 720) { document.querySelectorAll('.yname,.ymeta .yaddr').forEach(e => e.style.removeProperty('font-size')); return; }
   // ONE size on every card (owner, 2026-11-24 19:55: "egyfajta méretűek legyenek, minden kiírás mint a BKK1 nagyságú"): the size
   // that makes "Apartment for rent in BKK1" fill the card is used for every name (a longer name stays on ONE line and ends with …), and the

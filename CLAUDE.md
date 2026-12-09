@@ -348,6 +348,13 @@ never touch the Study tables. When a new standing rule is agreed with the owner,
   appears, the photo zooms ~5% inside its frame (.ph>img / .ygal), the title turns blue, the "View →" arrow slides 4px right
   (last block of styles.css). Touch screens and "reduce motion" unchanged.
 
+- PHONES = TWO CARDS PER ROW (owner, 2026-12-09: "legyen 2 ingatlanos kártya egy sorba, mobil nézetbe"): under 720px every listing /
+  project grid (.row4, .grid, .row-scroll) has TWO equal columns (gap 14/10px); the phone card below is made compact by the LAST block of
+  styles.css: square photo, small pills (type/beds pills hidden), price 14px bottom-left on the photo (no date), name 13px/700 and
+  address 11px one line each (fitCards() no longer sizes them on phones), icon row bed · bath · one amenity, agent bar = photo + three
+  30px round buttons (no name). Skeleton shows 2 cards; both Post filler cards show; CTA strips only after a full row, every 4 or 6 cards.
+  (Older one-per-row rules below still describe the card's content.)
+
 - PHONES = STUDY PORTAL MOBILE CARDS (owner, 2026-11-24: "vedd ki a mobilos nézetet a Study and Work portáról… nem lehet
   kettő egy sorba, tökre úgy nézzen ki"): under 720px every listing grid (.row4, .grid, .row-scroll) is ONE card per row, the
   Study .pcard look: light pills on the photo in CAMBODIAN COLOURS (owner, 2026-11-24; 10% taller since 20:41): price = faint red field + red text,

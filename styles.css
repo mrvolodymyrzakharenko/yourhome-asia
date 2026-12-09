@@ -1811,3 +1811,49 @@ html:lang(km) .fadm .fadm-h,html:lang(zh) .fadm .fadm-h,html:lang(th) .fadm .fad
 #chipBox .chips.qrow{display:none!important}
 /* PC: the remaining Listing · Map · Subscribe · Newest words sit centred under the card with even room, not spread over 972px */
 @media (min-width:901px){#chipBox{justify-content:center!important}#chipBox .frow>*,#chipBox .frow .vsw a{flex:0 0 auto!important;margin:0 10px}}
+/* PHONES = TWO CARDS PER ROW (owner, 2026-12-09: "legyen 2 ingatlanos kártya egy sorba, mobil nézetbe"): under 720px every listing /
+   project grid has two equal columns; the card is the same phone card made compact – smaller photo pills, price 14px on the photo
+   (no date), name 13px and address 11px on one line each (… if longer; fitCards() leaves them alone when the card is narrow),
+   icon row bed · bath · one amenity, agent bar = photo + the three round buttons (no name). CTA strips still span the full row. */
+@media (max-width:720px){
+  .row4,.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px 10px!important}
+  .row-scroll{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px 10px!important}
+  .row4 a.card[href="#/post"]~a.card[href="#/post"]{display:flex!important}
+  .skel-block .row4>.sk-card:nth-child(2){display:flex!important}
+  .card:not([href="#/post"]){border-radius:20px!important;box-shadow:0 8px 22px -8px rgba(15,23,42,.16),0 2px 6px rgba(15,23,42,.05)!important}
+  .card .ph{aspect-ratio:1/1!important}
+  .ybadges,.prj-badges{top:8px!important;left:8px!important;right:38px!important;gap:4px!important}
+  .ybadges .yb,.prj-badges .yb{padding:4px 7px!important;font-size:10px!important;border-radius:8px!important}
+  .ybadges .yb-type,.ybadges .yb-beds{display:none!important}
+  .card .heart{top:8px!important;right:8px!important;width:26px!important;height:26px!important}
+  .ydate{display:none!important}
+  .yprice{left:10px!important;right:auto!important;bottom:22px!important;text-align:left!important;font-size:14px!important}
+  .yprice small{display:block;margin:2px 0 0!important;font-size:9.5px!important}
+  .prj-price{left:8px!important;bottom:22px!important;padding:3px 8px!important;font-size:11px!important}
+  .prj-count{display:none!important}
+  .ydots{bottom:8px!important;gap:3px!important}
+  .ydots button,.ydots.many button{width:4px!important;height:4px!important}
+  .ydots button.on,.ydots.many button.on{width:10px!important}
+  .card:not([href="#/post"]) .cb{padding:10px 10px 11px!important;gap:5px!important}
+  .card .yname{font-size:13px!important;font-weight:700!important;letter-spacing:-.02em!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;text-align:center}
+  .yfoot .ymeta{font-size:11px!important;gap:3px!important}
+  .yfoot .ymeta svg{width:12px!important;height:12px!important}
+  .yfoot .ymeta .yaddr{font-size:11px!important}
+  .card:not([href="#/post"]) .specs-row{margin-top:2px!important;padding-top:8px!important;font-size:12px!important;gap:0!important}
+  .card:not([href="#/post"]) .specs-row span{gap:3px!important}
+  .card:not([href="#/post"]) .specs-row svg{width:14px!important;height:14px!important}
+  .card:not([href="#/post"]) .specs-row .sp-am+.sp-am{display:none!important}
+  .card:not([href="#/post"]) .specs-row span+span::before{top:20%!important;bottom:20%!important}
+  .yagent{margin-top:8px!important;padding-top:8px!important;gap:4px!important;justify-content:space-between}
+  .yan{display:none!important}
+  .yav{width:28px!important;height:28px!important}
+  .yav i{font-size:10px}
+  .yabs{gap:4px!important;margin-left:auto}
+  .yab{width:30px!important;height:30px!important;border-width:1.2px!important}
+  .yab svg{width:14px!important;height:14px!important}
+  a.card[href="#/post"] .ph{aspect-ratio:1/1!important}
+  a.card[href="#/post"] .ph span{width:46px!important;height:46px!important;font-size:28px!important}
+  a.card[href="#/post"] .cb{padding:10px!important;text-align:center}
+  a.card[href="#/post"] .loc{font-size:11px!important}
+}
+@media (max-width:359px){.yab{width:27px!important;height:27px!important}.yav{width:24px!important;height:24px!important}}

@@ -92,7 +92,7 @@ never touch the Study tables. When a new standing rule is agreed with the owner,
   /rent|buy/<city>/commercial "Commercial property", router TYPE_SLUGS).
 - Bottom menu = the Study portal's bottom bar (owner, 2026-11-24: "legyen olyan mint a study portálon + gomb a posztoláshoz
   akármikor"), EVERY screen (phone, tablet, PC), every page: centred, max 400px, rounded top, pale-blue bar, labels 11px / 600,
-  icons 21px; six equal columns Telegram · Home · Saved · Post (red plus, red label – always visible) · Map · Account
+  icons 21px; six equal columns Home · Saved · Telegram · Post (red plus, red label – always visible) · Map · Account (order since owner, 2026-12-09: "Home ikonnal kezdődjön… utána save, utána Tg")
   (owner, 2026-11-24 17:37: "kellene egy telegram gomb – amivel fel tud iratkozni a yourhome.asia csatornára" – Telegram replaced
   Experts, which stays in the menu/footer). Telegram (and the footer Telegram icon, [data-tgch]) opens the small card "Join our
   Telegram channel" + "Join on Telegram" (app.js TG_CHANNEL = the channel's username; empty = "coming soon"; once set, the card

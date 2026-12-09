@@ -269,7 +269,7 @@ never touch the Study tables. When a new standing rule is agreed with the owner,
 - PHONE CARD ICONS SPREAD EVENLY (owner, 2026-12-09: "az alsó 4 ikon… középen van nagyon, húzd szét, legyen egyenlő távolság… ugyanez a felső
   3 ikonra is"): on phones the card's Call · WhatsApp · Telegram · 📷 N row spans the card width with space-evenly (gap between icons = gap
   to the card edges). The bed · bath · area/amenity row (12:12 "kisebb távolságra, túl van húzva", phone AND PC): centred, fixed gaps
-  (PC 16px, phones 12px), no divider lines (end of styles.css).
+  (PC 18px, phones 14px – 12:13 "+2px"), no divider lines (end of styles.css).
 - MORE TILE = PHOTO COLLAGE (owner, 2026-12-09 11:45: "a more gomb képkollázs, három kép, forgatva, egymáson"): the More tile shows three
   small photos (land · warehouse · resort from PX_PH) fanned out and stacked (rotated ±12°, white frame, shadow) instead of the grid icon –
   MORE_IC() in app.js, styles "MORE = PHOTO COLLAGE" at the end of styles.css.

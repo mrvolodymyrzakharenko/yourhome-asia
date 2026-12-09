@@ -253,7 +253,9 @@ never touch the Study tables. When a new standing rule is agreed with the owner,
 - TILE NAME AREA (owner, 2026-12-09 11:37: "alsó része, ahol a szöveg van 2px nagyobb, ne mozdítsd el, csak a szöveget rakd középre"): photo
   fixed (PC 79px, phones 73px), box 6px taller in all ("még 2px… és ennyi" – final: PC 114px, phones 108px), the name centred both ways in the 31px white area (end of styles.css).
 - CATEGORY TILE HOVER (owner, 2026-12-09 11:48: "on hover effekt a kategóriákra pl: zoom in 35% és árnyék jöjjön elő"): mouse screens ≥901px –
-  the strip tile (and the More box tiles) grows 35% in place over its neighbours with a deep soft blue shadow (.25s); not on touch (end of styles.css).
+  the strip tile (and the More box tiles) grows 15% in place over its neighbours with a deep soft blue shadow (.25s); not on touch (end of styles.css).
+  11:50 "sok a 35%, legyen 15%… a more box legyen nagyobb… férjen el az effekt": zoom 15%; More box PC 780px / tablets 680px with 14–26px room
+  around the grid and 16px gaps, so a zoomed tile is never clipped (end of styles.css).
 - PHONE CARD CONTACT ICONS SMALLER (owner, 2026-12-09 11:34: "az alsó 4 ikon kicsúszik, legyenek kisebbek"): on phones the card's
   Call · WhatsApp · Telegram · 📷 N are 26px (≤359px 24px) with 5px gaps – the four always fit in a half-width card (end of styles.css).
 - FADE OUT, THEN IN (owner, 2026-12-09 07:38: "fade out… letűnik, nincs áttetsző effekt… kijön a no listing"): on a category / filter

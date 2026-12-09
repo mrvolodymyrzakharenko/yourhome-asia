@@ -2239,3 +2239,10 @@ html.tbx-open{overflow:hidden}
   .card .ypc svg{width:12px!important;height:12px!important}
 }
 @media (max-width:359px){.card .yab,.card .ypc{height:24px!important}.card .yab{width:24px!important}.card .yagent .yabs{gap:4px!important}}
+/* TILE NAME AREA 2px TALLER, NAME CENTRED (owner, 2026-12-09 11:37: "a kategória alsó része, ahol a szöveg van 2px nagyobb, ne mozdítsd el,
+   csak a szöveget rakd középre mindenhogyan"): photo stays where it is (PC 79px, phones 73px); the box is 2px taller (PC 110px, phones
+   104px) and the name sits exactly in the middle of the white area under the photo, both ways. */
+.cat-tiles .ct-c{height:110px!important;gap:0!important;padding:4px 4px 0!important}
+.cat-tiles .ct-c img,.cat-tiles .ct-more{flex:none!important;height:79px!important}
+.cat-tiles .ct-c > span:last-child{flex:1 1 auto!important;min-height:0!important;display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;width:100%}
+@media (max-width:900px){.cat-tiles .ct-c{height:104px!important}.cat-tiles .ct-c img,.cat-tiles .ct-more{height:73px!important}}

@@ -215,3 +215,72 @@ html.apm-on{overflow:hidden}
   .apm-stats>div{padding:13px 4px 11px}
 }
 @media (prefers-reduced-motion:reduce){.apm-tools svg{transition:none!important}}
+
+/* FULL PHSAR TOP BAR (owner, 2026-12-09 12:37: "nem teljes a másolás – a léptetés hiányzik, meg a többi ikon is"): share · Telegram ·
+   Facebook · WhatsApp · copy · save · price alert (bell → Telegram alert form preset with this listing) · report (flag → reason box →
+   yh_reports, admin inbox "Reports") | previous · next listing (the cards of the page below, slides in from the side). PC: all in the
+   white bar, hover = label under the icon, click = small zoom pop. Phones/tablets: bell + flag in the strip / column, previous · 3 / 24 ·
+   next as a row on top of the details (+ sideways swipe on the details). */
+.apm-tools .pt-d{display:none}
+.apm-tools button:disabled{opacity:.3;cursor:default}
+.apm-lnav{display:none;align-items:center;justify-content:space-between;gap:8px;margin:0 0 14px}
+.apm-lnav button{display:inline-flex;align-items:center;gap:4px;height:34px;padding:0 12px;border:0;border-radius:12px;background:#F2F5FB;color:#0b1d51;font:inherit;font-size:13px;font-weight:600;letter-spacing:-.025em;cursor:pointer}
+.apm-lnav button svg{width:16px;height:16px}
+.apm-lnav button:disabled{opacity:.35;cursor:default}
+.apm-lnav small{font-size:12px;font-weight:600;color:#7a8394}
+@media (max-width:900px){.apm-lnav{display:flex}}
+@media (min-width:901px){
+  .apm-tools{gap:0;padding-left:14px;padding-right:80px}
+  .apm-tools button{width:42px}
+  .apm-tools:not(.no-ln) .pt-d{display:flex}
+  .apm-tools:not(.no-ln) i.pt-sep{display:block;flex:0 0 1px;width:1px;height:26px;margin:0 5px;background:rgba(224,0,37,.25)}
+  .apm-tools button:disabled:hover{background:transparent;color:#F06B66}
+  .apm-tools button:disabled svg{transform:none!important}
+}
+@media (min-width:901px) and (max-width:1200px){
+  .apm-tools{padding-left:8px;padding-right:72px}
+  .apm-tools button{width:36px}
+  .apm-tools:not(.no-ln) i.pt-sep{margin:0 2px}
+}
+@media (max-width:380px){.apm-side>.apm-tools button{width:36px}}
+.apm-tools button.zoom svg{animation:apmZoom .38s cubic-bezier(.34,1.56,.64,1)}
+@keyframes apmZoom{0%{transform:scale(.85)}55%{transform:scale(1.35)}100%{transform:scale(1)}}
+.apm-tools [data-apm=alert]:hover,.apm-tools [data-apm=report]:hover{color:#E00025}
+/* hover labels (aria-label) – PC under the icon, tablet column to the left */
+@media (hover:hover) and (min-width:601px){
+  .apm-tools button{position:relative}
+  .apm-tools button::after{content:attr(aria-label);position:absolute;z-index:20;pointer-events:none;white-space:nowrap;padding:6px 11px;border-radius:9px;
+    background:#0b1d51;color:#fff;font:600 12px/1.2 inherit;font-family:inherit;letter-spacing:-.01em;box-shadow:0 6px 18px rgba(15,23,42,.22);opacity:0;
+    right:calc(100% + 10px);top:50%;transform:translate(4px,-50%);transition:opacity .15s ease,transform .15s ease}
+  .apm-tools button:hover:not(:disabled)::after{opacity:1;transform:translate(0,-50%)}
+}
+@media (hover:hover) and (min-width:901px){
+  .apm-tools button::after{right:auto;left:50%;top:calc(100% + 8px);transform:translate(-50%,-4px)}
+  .apm-tools button:hover:not(:disabled)::after{transform:translate(-50%,0)}
+  .apm-tools button:first-child::after{left:0;transform:translate(0,-4px)}
+  .apm-tools button:first-child:hover::after{transform:none}
+}
+/* previous / next listing slides in */
+.apm-gal.sl-r,.apm-scroll.sl-r{animation:apmSlR .42s cubic-bezier(.22,.61,.36,1)}
+.apm-gal.sl-l,.apm-scroll.sl-l{animation:apmSlL .42s cubic-bezier(.22,.61,.36,1)}
+@keyframes apmSlR{from{transform:translateX(100%);opacity:.3}to{transform:none;opacity:1}}
+@keyframes apmSlL{from{transform:translateX(-100%);opacity:.3}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.apm-gal.sl-r,.apm-scroll.sl-r,.apm-gal.sl-l,.apm-scroll.sl-l,.apm-tools button.zoom svg{animation:none}}
+/* report box – centred over the listing */
+.apm-rep{position:absolute;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(15,23,42,.45);opacity:0;transition:opacity .15s ease}
+.apm-rep[hidden]{display:none}
+.apm-rep.open{opacity:1}
+.apm-repbox{width:min(400px,100%);box-sizing:border-box;margin:0;padding:20px 18px 16px;border-radius:20px;background:#fff;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.apm-repbox h3{margin:0 0 8px 4px;font-size:13px;font-weight:600;letter-spacing:-.025em;color:#0b1d51}
+.apm-repbox label{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;cursor:pointer;font-size:13px;color:#1b2a4a}
+.apm-repbox label:hover{background:#F6F8FC}
+.apm-repbox input{accent-color:#E00025;width:16px;height:16px;margin:0}
+.apm-repbox textarea{width:100%;box-sizing:border-box;margin:8px 0 0;padding:9px 12px;border:1px solid #DCE2EE;border-radius:12px;font:inherit;font-size:13px;resize:vertical;min-height:58px}
+.apm-repbtn{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
+.apm-repbtn button{height:40px;padding:0 18px;border:1.5px solid #DCE2EE;border-radius:999px;background:#fff;color:#0b1d51;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.apm-repbtn .send{border:0;background:#E00025;color:#fff}
+/* owner, 2026-12-09 12:41: "kerekítsd vissza a kártyák tetejét" – the PC frame gets its rounded corners back (36px, like phsar's first build);
+   "szív ikon legyen kisebb 5% és legyen a szív full középen" – the save heart is 5% smaller than the other icons (path centred in popup.js) */
+@media (min-width:901px){.apm-box{border-radius:36px}}
+.apm-tools [data-apm=save] svg{width:20.9px;height:20.9px}
+@media (min-width:601px) and (max-width:900px){.apm-tools [data-apm=save] svg{width:17.1px;height:17.1px}}

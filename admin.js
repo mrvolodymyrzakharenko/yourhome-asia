@@ -40,9 +40,10 @@ const SECTIONS = [
   ['accounts', 'Accounts'], ['agents', 'Verification'], ['partners', 'Partners'], ['telegram', 'Telegram'],
 ];
 const PERIODS = [[1, 'Today'], [7, '7 days'], [30, '30 days'], [90, '90 days']];
-const KIND = { inquiry: 'Listing message', lead: 'Project question', partner: 'Partner request', verify: 'Verification' };
-const KCOL = { inquiry: 'blue', lead: 'red', partner: 'blue', verify: 'red' };
+const KIND = { inquiry: 'Listing message', lead: 'Project question', partner: 'Partner request', verify: 'Verification', report: 'Reported listing' };
+const KCOL = { inquiry: 'blue', lead: 'red', partner: 'blue', verify: 'red', report: 'red' };
 const DEAL = l => l.deal_type === 'sale' ? 'Sale' : l.deal_type === 'room' ? 'Room' : l.price_period === 'day' ? 'Daily rent' : 'Rent';
+const REP = { scam: 'Scam or fraud', gone: 'Already rented or sold', wrong: 'Wrong price or details', photos: 'Fake or stolen photos', offensive: 'Offensive content', other: 'Something else' };
 const fmt = n => Number(n || 0).toLocaleString('en-US');
 const pct = (a, b) => b ? Math.round(a * 100 / b) + '%' : '–';
 const when = d => { const x = new Date(d), now = Date.now(), s = (now - x) / 1000; if (s < 60) return 'just now'; if (s < 3600) return Math.floor(s / 60) + ' min ago'; if (s < 86400) return Math.floor(s / 3600) + ' h ago'; if (s < 7 * 86400) return Math.floor(s / 86400) + ' d ago'; return x.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: x.getFullYear() !== new Date().getFullYear() ? 'numeric' : undefined }); };
@@ -77,7 +78,7 @@ async function load() {
   S.loading = true;
   const sb = C.sb, from = since(S.days), f90 = since(90);
   const q = (p) => p.then(r => r.error ? (console.warn(r.error), []) : (r.data || []));
-  let [listings, events, inq, leads, partners, verify, agents, alerts, projects, users, vis, imports] = await Promise.all([
+  let [listings, events, inq, leads, partners, verify, agents, alerts, projects, users, vis, imports, reports] = await Promise.all([
     q(sb.from('yh_listings').select('id,owner_id,title,deal_type,property_type,price,price_period,period_note,city,district,photos,status,is_featured,is_demo,created_at,updated_at,contact_name,contact_phone,contact_telegram,agent_id,source').order('created_at', { ascending: false }).limit(2000)),
     q(sb.from('yh_events').select('listing_id,kind,visitor,source,device,lang,created_at').gte('created_at', f90).order('created_at', { ascending: false }).limit(20000)),
     q(sb.from('yh_inquiries').select('*').order('created_at', { ascending: false }).limit(1000)),
@@ -90,6 +91,7 @@ async function load() {
     q(sb.rpc('yh_admin_users')),
     sb.rpc('yh_admin_visitors', { p_days: S.days, p_tz: Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Phnom_Penh' }).then(r => r.data || null),
     q(sb.rpc('yh_admin_tg_imports')),   // posts taken from agents' own channels (api/tg-bot.js) – 2026-11-27
+    q(sb.from('yh_reports').select('*').order('created_at', { ascending: false }).limit(1000)),   // flag in the listing popup – 2026-12-09
   ]);
   // OWNER'S OWN TELEGRAM SUBSCRIPTIONS NEVER COUNT (owner, 2026-11-27: "a Telegram feliratkozóknál én vagyok az egyetlen")
   const OWN_TG = /^@?(mrvolodymyrzakharenko)$/i;
@@ -101,6 +103,7 @@ async function load() {
     ...leads.map(x => ({ kind: 'lead', id: x.id, at: x.created_at, name: x.name, contact: [x.phone, x.email].filter(Boolean).join(' · '), phone: x.phone, email: x.email, text: x.message, proj: P[x.project_id], read: !!x.admin_read_at, star: x.admin_star, note: x.admin_note, raw: x })),
     ...partners.map(x => ({ kind: 'partner', id: x.id, at: x.created_at, name: x.name + (x.company ? ' · ' + x.company : ''), contact: [x.phone, x.telegram, x.email].filter(Boolean).join(' · '), phone: x.phone, telegram: x.telegram, email: x.email, text: x.message, status: x.status, read: !!x.admin_read_at, star: x.admin_star, note: x.admin_note, raw: x })),
     ...verify.map(x => ({ kind: 'verify', id: x.id, at: x.created_at, name: x.email || 'Advertiser', contact: x.contact, email: x.email, text: [x.method ? 'Method: ' + x.method : '', x.preferred_time ? 'Best time: ' + x.preferred_time : '', x.note || ''].filter(Boolean).join('\n'), status: x.status, read: !!x.admin_read_at, star: x.admin_star, note: x.admin_note, raw: x })),
+    ...reports.map(x => ({ kind: 'report', id: x.id, at: x.created_at, name: 'Report: ' + (REP[x.reason] || x.reason), contact: '', text: x.note || '', ref: L[x.listing_id], refId: x.listing_id, read: !!x.admin_read_at, star: x.admin_star, note: x.admin_note, raw: x })),
   ].sort((a, b) => b.at.localeCompare(a.at));
   S.data = { listings, L, events, ev, msgs, inq, leads, partners, verify, agents, alerts, projects, P, users, vis, imports, from, at: new Date() };
   S.loading = false;
@@ -281,17 +284,17 @@ SEC.inbox = () => {
     <div class="ailist">
       <div class="aitools"><input id="aiq" type="search" placeholder="Search name, phone, text…" value="${esc(st.q)}">
       <div class="apills">${pill(f === 'all', 'all', 'All', all.length)}${pill(f === 'unread', 'unread', 'Unread', all.filter(m => !m.read).length)}${pill(f === 'starred', 'starred', '★ Starred', all.filter(m => m.star).length)}
-        ${pill(f === 'inquiry', 'inquiry', 'Listings', n('inquiry'))}${pill(f === 'lead', 'lead', 'Projects', n('lead'))}${pill(f === 'partner', 'partner', 'Partners', n('partner'))}${pill(f === 'verify', 'verify', 'Verification', n('verify'))}</div></div>
+        ${pill(f === 'inquiry', 'inquiry', 'Listings', n('inquiry'))}${pill(f === 'lead', 'lead', 'Projects', n('lead'))}${pill(f === 'partner', 'partner', 'Partners', n('partner'))}${pill(f === 'verify', 'verify', 'Verification', n('verify'))}${pill(f === 'report', 'report', 'Reports', n('report'))}</div></div>
       <div class="aimsgs">${list.length ? list.map(m => msgRow(m, open && open.id === m.id)).join('') : empty(all.length ? 'Nothing matches' : 'No messages yet – listing messages, project questions, partner requests and verification requests all arrive here.')}</div>
     </div>
     <div class="airead">${open ? reader(open) : `<div class="aipick">${I.inbox}<b>Pick a message</b><small>Everything visitors send on YourHome.asia lands here.</small></div>`}</div>
   </div>`;
 };
 function reader(m) {
-  const extra = m.kind === 'inquiry' && m.ref ? `<a class="arow aref" href="${C.listingHref(m.ref)}"><span class="ath">${thumb(m.ref)}</span><div><b>${esc(m.ref.title)}</b><small>${C.money(m.ref.price)}${C.priceSuffix(m.ref)} · ${esc(m.ref.district || m.ref.city || '')}</small></div><em>${I.open}</em></a>`
+  const extra = (m.kind === 'inquiry' || m.kind === 'report') && m.ref ? `<a class="arow aref" href="${C.listingHref(m.ref)}"><span class="ath">${thumb(m.ref)}</span><div><b>${esc(m.ref.title)}</b><small>${C.money(m.ref.price)}${C.priceSuffix(m.ref)} · ${esc(m.ref.district || m.ref.city || '')}</small></div><em>${I.open}</em></a>`
     : m.kind === 'lead' && m.proj ? `<a class="arow aref" href="#/project/${esc(m.proj.slug)}"><span class="ath">${thumb(m.proj)}</span><div><b>${esc(m.proj.name)}</b><small>${esc(m.proj.developer || '')} · ${esc(m.proj.district || '')}</small></div><em>${I.open}</em></a>` : '';
   const facts = m.kind === 'partner' ? [['Type', m.raw.partner_type], ['Company', m.raw.company], ['Areas', m.raw.areas], ['Website', m.raw.website], ['Language', m.raw.lang]]
-    : m.kind === 'verify' ? [['Method', m.raw.method], ['Contact', m.raw.contact], ['Best time', m.raw.preferred_time], ['Account', m.raw.email]] : [['Contact', m.contact]];
+    : m.kind === 'verify' ? [['Method', m.raw.method], ['Contact', m.raw.contact], ['Best time', m.raw.preferred_time], ['Account', m.raw.email]] : m.kind === 'report' ? [['Reason', REP[m.raw.reason] || m.raw.reason]] : [['Contact', m.contact]];
   const status = m.kind === 'partner' ? `<label class="asel">Status <select id="aiStatus">${['new', 'contacted', 'approved', 'rejected', 'closed'].map(s => `<option value="${s}" ${m.status === s ? 'selected' : ''}>${s[0].toUpperCase() + s.slice(1)}</option>`).join('')}</select></label>`
     : m.kind === 'verify' ? (m.status === 'pending' ? `<div class="abtns"><button class="btn red sm" id="aiVok">✓ Mark as verified</button><button class="btn ghost sm" id="aiVno">Reject</button></div>` : `<span class="atag t-${m.status === 'verified' ? 'blue' : 'grey'}">${m.status === 'verified' ? '✓ Verified' : 'Rejected'}</span>`) : '';
   return `<div class="ard">

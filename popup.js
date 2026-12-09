@@ -1,7 +1,7 @@
 // Listing popup = the Study portal's apartment popup (owner, 2026-11-24: "ha ingatlanra kattintok ez jöjjön be"):
 // gallery left (blurred backdrop, arrows, dots, date), details right (scroll) with a fixed price bar, close button and
 // share column. Opened by a click on any listing card; #/l/<id> links open it over the homepage.
-let C = null, dlg = null, cur = null, photo = 0, pushed = false, lastFocus = null;
+let C = null, dlg = null, cur = null, photo = 0, pushed = false, lastFocus = null, order = [];
 const I = {
   close: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
   share: '<svg viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1"/></svg>',
@@ -9,12 +9,15 @@ const I = {
   fb: '<svg viewBox="0 0 24 24" class="fill"><path d="M13.5 21v-7.6H16l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.2H8v3h2.5V21z"/></svg>',
   chat: '<svg viewBox="0 0 24 24" class="fill"><path d="M12 3.5c-4.7 0-8.5 3.4-8.5 7.7 0 2.2 1 4.2 2.7 5.6l-.7 3.7 3.8-2c.9.3 1.8.4 2.7.4 4.7 0 8.5-3.4 8.5-7.7S16.7 3.5 12 3.5z"/></svg>',
   copy: '<svg viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></svg>',
-  heart: '<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" stroke-linejoin="round"/></svg>',
+  // heart drawn in the exact middle of its 24×24 box (owner, 2026-12-09: "legyen a szív full középen" – it sat ~1.3px low)
+  heart: '<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" transform="translate(0 -1.25)" stroke-linejoin="round"/></svg>',
   prev: '<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   next: '<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   pin: '<svg viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>',
   bed: '<svg viewBox="0 0 24 24"><path d="M3 7v12M21 19v-6a2 2 0 0 0-2-2H3M3 16h18M7 11V9h5v2"/></svg>',
   bath: '<svg viewBox="0 0 24 24"><path d="M4 12h16v2a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM6 12V6a2 2 0 0 1 3.6-1.2M7 19l-1 2M17 19l1 2"/></svg>',
+  bell: '<svg viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z" stroke-linejoin="round"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></svg>',
+  flag: '<svg viewBox="0 0 24 24"><path d="M5.5 21V4M5.5 4.5h11l-2.2 4 2.2 4h-11" stroke-linejoin="round"/></svg>',
   area: '<svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg>',
 };
 // date in the visitor's language (owner screenshot 2026-11-26 13:25: "24 Nov 2026" on the Russian page)
@@ -34,6 +37,27 @@ export function init(ctx) {
 }
 export const isOpen = () => !!(dlg && !dlg.hidden);
 export const hide = () => shut();
+
+const REASONS = ['scam', 'gone', 'wrong', 'photos', 'offensive', 'other'];
+// PREVIOUS / NEXT LISTING (owner, 2026-12-09, phsar.asia): the listing cards on the page below, in their order
+function listOrder() {
+  const seen = new Set(), ids = [];
+  document.querySelectorAll('a[href*="/listing/"],a[href^="#/l/"]').forEach(a => {
+    if (dlg && dlg.contains(a)) return;
+    const m = (a.getAttribute('href') || '').match(/(?:\/listing\/|#\/l\/)([0-9a-f-]{36})/i);
+    if (m && !seen.has(m[1])) { seen.add(m[1]); ids.push(m[1]); }
+  });
+  return ids;
+}
+async function step(d) {
+  if (!cur) return; const i = order.indexOf(cur.id), j = i + d;
+  if (i < 0 || j < 0 || j >= order.length) return;
+  await open(order[j], 'swap');
+  const c = d > 0 ? 'sl-r' : 'sl-l';
+  dlg.querySelectorAll('.apm-gal,.apm-scroll').forEach(e => { e.classList.remove('sl-r', 'sl-l'); void e.offsetWidth; e.classList.add(c); });
+  clearTimeout(step._t); step._t = setTimeout(() => dlg.querySelectorAll('.sl-r,.sl-l').forEach(e => e.classList.remove('sl-r', 'sl-l')), 500);
+}
+function repShut() { const r = dlg.querySelector('.apm-rep'); r.classList.remove('open'); setTimeout(() => { r.hidden = true; }, 160); }
 
 function build() {
   const t = C.t;
@@ -56,17 +80,40 @@ function build() {
         <button type="button" data-apm="wa" aria-label="WhatsApp" title="WhatsApp">${I.chat}</button>
         <button type="button" data-apm="copy" aria-label="${C.t('copyLink')}" title="${C.t('copyLink')}">${I.copy}</button>
         <button type="button" data-apm="save" aria-pressed="false" aria-label="Save" title="Save">${I.heart}</button>
+        <button type="button" data-apm="alert">${I.bell}</button>
+        <button type="button" data-apm="report">${I.flag}</button>
+        <i class="pt-d pt-sep"></i><button type="button" class="pt-d" data-apm="lprev">${I.prev}</button><button type="button" class="pt-d" data-apm="lnext">${I.next}</button>
       </div>
       <p class="apm-toast" role="status" aria-live="polite"></p>
     </div>
+    <div class="apm-rep" hidden><form class="apm-repbox" role="dialog" aria-modal="true" aria-labelledby="apmRepT"><h3 id="apmRepT"></h3>
+      ${REASONS.map((r, i) => `<label><input type="radio" name="reason" value="${r}"${i ? '' : ' checked'}><span data-rp="${r}"></span></label>`).join('')}
+      <textarea name="note" maxlength="500" rows="2"></textarea>
+      <div class="apm-repbtn"><button type="button" data-apm="repx"></button><button class="send"></button></div></form></div>
   </div>`;
   document.body.appendChild(dlg);
   dlg.addEventListener('click', onClick);
+  dlg.querySelector('.apm-tools').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.disabled) return; b.classList.remove('zoom'); void b.offsetWidth; b.classList.add('zoom'); setTimeout(() => b.classList.remove('zoom'), 400); });
+  const rp = dlg.querySelector('.apm-rep');
+  rp.addEventListener('click', e => { if (e.target === rp) repShut(); });
+  rp.querySelector('form').onsubmit = async e => {
+    e.preventDefault(); if (!cur) return; const f = new FormData(e.target), btn = e.target.querySelector('.send'); btn.disabled = true;
+    const u = C.user && C.user();
+    const { error } = await C.sb.from('yh_reports').insert({ listing_id: cur.id, reason: f.get('reason'), note: String(f.get('note') || '').trim().slice(0, 500) || null, user_id: u ? u.id : null });
+    btn.disabled = false; if (error) return toast(C.t('error') + error.message);
+    e.target.reset(); repShut(); toast(C.t('rp_thanks'));
+  };
+  const sd = dlg.querySelector('.apm-side'); let sx = null, sy = 0;
+  sd.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  sd.addEventListener('touchend', e => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null;
+    if (Math.abs(dx) > 70 && Math.abs(dy) < 40 && !e.target.closest('textarea,input')) step(dx < 0 ? 1 : -1); });
   const g = dlg.querySelector('.apm-gal'); let x0 = null;
   g.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
   g.addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1); });
   document.addEventListener('keydown', e => {
     if (!dlg || dlg.hidden) return;
+    const rq = dlg.querySelector('.apm-rep'); if (!rq.hidden) { if (e.key === 'Escape') repShut(); return; }
+    if (e.target.closest && e.target.closest('input,textarea')) return;
     if (e.key === 'Escape') close(); else if (e.key === 'ArrowRight') go(1); else if (e.key === 'ArrowLeft') go(-1);
   });
 }
@@ -94,14 +141,18 @@ export async function open(id, push) {
   const { t, esc } = C;
   const { data: l, error } = await C.sb.from('yh_listings').select('*').eq('id', id).maybeSingle();
   if (error || !l) { C.toast('404'); return; }
-  cur = l; photo = 0; lastFocus = document.activeElement;
+  const swap = push === 'swap'; if (swap) push = false;
+  if (!swap || order.indexOf(l.id) < 0) order = listOrder();
+  cur = l; photo = 0; if (!swap) lastFocus = document.activeElement;
   C.track(l, 'view');
   const wa = C.digits(l.contact_whatsapp), ph = C.digits(l.contact_phone);
   // Telegram: the advertiser's @username, else their number (t.me/+855… opens the chat by phone number)
   const tgName = C.tgHandle(l.contact_telegram), tgNum = (wa || ph || '').replace('+', '');
   const tg = tgName || (tgNum ? '+' + tgNum : null);
   dlg.querySelector('.apm-date').textContent = day(l.created_at);
+  const oi = order.indexOf(l.id);
   dlg.querySelector('.apm-scroll').innerHTML = `
+    ${order.length > 1 && oi >= 0 ? `<div class="apm-lnav"><button type="button" data-apm="lprev"${oi ? '' : ' disabled'}>${I.prev}<span>${esc(t('pa_prevS'))}</span></button><small>${oi + 1} / ${order.length}</small><button type="button" data-apm="lnext"${oi < order.length - 1 ? '' : ' disabled'}><span>${esc(t('pa_nextS'))}</span>${I.next}</button></div>` : ''}
     <div class="apm-tags">${l.is_featured ? `<span class="tag top">${t('top')}</span>` : ''}${l.is_demo ? `<span class="tag demo">${t('demo')}</span>` : ''}<span class="tag apm-kind">${esc(t(l.deal_type === 'sale' ? 'buy' : l.deal_type))} · ${esc(t('t_' + l.property_type))}</span></div>
     <h2 id="apm-title" class="apm-title">${esc(l.title)}</h2>
     <p class="apm-loc">${I.pin}<span><b>${esc([l.district, !l.city || l.city === 'Phnom Penh' ? t('cityPP') : l.city].filter(Boolean).join(', '))}</b><small>${esc(l.address || t('exactAddr'))}</small></span></p>
@@ -137,6 +188,13 @@ export async function open(id, push) {
   dlg.querySelector('.apm-contact').textContent = t('contactBtn');
   const tgo = dlg.querySelector('.apm-tgo'); tgo.hidden = !tg; if (tg) tgo.href = 'https://t.me/' + tg;
   dlg.querySelector('[data-apm=save]').setAttribute('aria-pressed', C.isSaved(l.id));
+  { const tl = dlg.querySelector('.apm-tools'), lab = (a, s) => { const b = tl.querySelector(`[data-apm=${a}]`); b.setAttribute('aria-label', s); b.title = s; };
+    lab('alert', t('pa_alert')); lab('report', t('pa_report')); lab('lprev', t('pa_prev')); lab('lnext', t('pa_next'));
+    tl.querySelector('[data-apm=lprev]').disabled = oi <= 0; tl.querySelector('[data-apm=lnext]').disabled = oi < 0 || oi >= order.length - 1;
+    tl.classList.toggle('no-ln', order.length < 2 || oi < 0);
+    const rb = dlg.querySelector('.apm-repbox'); rb.querySelector('h3').textContent = t('rp_title');
+    rb.querySelectorAll('[data-rp]').forEach(s => { s.textContent = t('rp_' + s.dataset.rp); });
+    rb.querySelector('textarea').placeholder = t('rp_note'); rb.querySelector('[data-apm=repx]').textContent = t('cancel'); rb.querySelector('.send').textContent = t('rp_send'); }
   dlg.querySelectorAll('[data-ev]').forEach(a => a.addEventListener('click', () => C.track(l, a.dataset.ev)));
   tgo.onclick = () => C.track(l, 'telegram');
   dlg.querySelector('#apmInq').onsubmit = async e => {
@@ -150,7 +208,8 @@ export async function open(id, push) {
   dlg.querySelector('.apm-scroll').scrollTop = 0;
   showPhoto();
   if (push) document.title = `${l.title} — YourHome.asia`;   // a direct visit keeps the server's SEO title
-  if (push) { history.pushState({ yhPop: 1 }, '', YH.listingPath(l)); pushed = true; } else pushed = false;
+  if (swap) { history.replaceState(history.state, '', YH.listingPath(l)); document.title = `${l.title} — YourHome.asia`; }
+  else if (push) { history.pushState({ yhPop: 1 }, '', YH.listingPath(l)); pushed = true; } else pushed = false;
   dlg.hidden = false; document.documentElement.classList.add('apm-on');
   requestAnimationFrame(() => { dlg.classList.add('open'); dlg.querySelector('.apm-close').focus({ preventScroll: true }); });
 }
@@ -184,5 +243,10 @@ function onClick(e) {
   else if (act === 'wa') pop('https://wa.me/?text=' + encodeURIComponent(text + ' ' + u));
   else if (act === 'copy') copy(u);
   else if (act === 'save') { const on = C.toggleSave(cur.id); b.setAttribute('aria-pressed', on); toast(on ? C.t('saved') + ' ♥' : C.t('unsaved')); }
+  else if (act === 'alert') C.alert({ deal: cur.deal_type === 'rent' && cur.price_period === 'day' ? 'daily' : cur.deal_type, city: cur.city || '', type: cur.property_type || '', max: cur.price || '', q: cur.district || '' });
+  else if (act === 'report') { const r = dlg.querySelector('.apm-rep'); r.hidden = false; requestAnimationFrame(() => r.classList.add('open')); r.querySelector('input:checked').focus(); }
+  else if (act === 'repx') repShut();
+  else if (act === 'lprev') step(-1);
+  else if (act === 'lnext') step(1);
   else if (act === 'contact') { const s = dlg.querySelector('.apm-scroll'), c = dlg.querySelector('#apmContact'); s.scrollTo({ top: c.offsetTop - 20, behavior: 'smooth' }); }
 }

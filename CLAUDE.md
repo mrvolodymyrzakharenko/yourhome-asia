@@ -638,6 +638,15 @@ never touch the Study tables. When a new standing rule is agreed with the owner,
   popup.css, same content): PC almost full-screen frame (1.6vh/1.6vw, square corners); the share icons are a white rounded bar across the top
   of the details (red icons, the X inside it on the right); Bedrooms / Bathrooms / Area = soft tiles (spaced label + value, no round icon);
   facts + amenities = 2-column soft tiles; phones: the share icons are a light red strip on top of the sheet; tablets: floating column, light red.
+  FULL PHSAR TOP BAR (owner, 2026-12-09 12:37: "nem teljes a másolás – a léptetés hiányzik, meg a többi ikon is"): share · Telegram · Facebook ·
+  WhatsApp · copy · save · PRICE ALERT (bell → alertModal preset deal/city/type/max = price/q = district, so price drops of this listing reach
+  them; z-index 2700 over the popup) · REPORT (flag → reason box: scam / gone / wrong / photos / offensive / other + note → table yh_reports,
+  insert-only; admin inbox kind 'report' "Reports" + Telegram admin alert via yh_admin_feed) | PREVIOUS · NEXT LISTING (order = the listing
+  cards on the page below, listOrder() in popup.js; slides in from the side; URL replaced, not pushed). PC: all in the white bar, hover label
+  under each icon, click zoom pop. Phones/tablets: bell + flag in the strip / column, "‹ Previous · 2 / 24 · Next ›" row on top of the details,
+  sideways swipe on the details. Texts pa_* / rp_* (end of i18n.js, 8 languages). No invented view/save counts (phsar's are samples).
+  ROUNDED AGAIN + HEART (owner 12:41: "kerekítsd vissza a kártyák tetejét" / "szív ikon legyen kisebb 5% és legyen a szív full középen"): PC
+  frame 36px corners (square was reverted); the save heart is 5% smaller than the other bar icons and its path is centred (popup.js I.heart).
   Colours: red for the pin, section headings, Contact hover and Save; BLUE used sparingly (owner, 2026-11-24: "legyen benne
   kék is ritkán"): type tag, underline under the city, the Bedrooms/Bathrooms/Area icons, share-column hover.
   CAMBODIAN DESIGN (owner, 2026-11-24, vietrent screenshots: "hasonló, de legyen szebb"): light tags like the cards, the three

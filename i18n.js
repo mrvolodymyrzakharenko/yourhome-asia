@@ -563,3 +563,25 @@ for (const k of Object.keys(SB)) T[k] = Object.assign(T[k] || {}, SB[k]); }
   ko:{unfurnished:'가구 없음',l_week:'1주',l_3m:'3개월',d_3:'3일',d_14:'14일',d_90:'90일'},
   th:{unfurnished:'ไม่มีเฟอร์นิเจอร์',l_week:'1 สัปดาห์',l_3m:'3 เดือน',d_3:'3 วัน',d_14:'14 วัน',d_90:'90 วัน'} };
   for (const k of Object.keys(FM)) T[k] = Object.assign(T[k] || {}, FM[k]); }
+
+// LISTING POPUP – PRICE ALERT · REPORT · PREVIOUS / NEXT LISTING (owner, 2026-12-09: "nem teljes a másolás – a léptetés hiányzik, meg a többi ikon")
+{ const PA = {
+  en:{pa_alert:'Price alert',pa_report:'Report listing',pa_prev:'Previous listing',pa_next:'Next listing',pa_prevS:'Previous',pa_nextS:'Next',
+      rp_title:'Report this listing',rp_scam:'Scam or fraud',rp_gone:'Already rented or sold',rp_wrong:'Wrong price or details',rp_photos:'Fake or stolen photos',rp_offensive:'Offensive content',rp_other:'Something else',rp_note:'Add a note (optional)',rp_send:'Send report',rp_thanks:'Thanks – our team will check this listing'},
+  km:{pa_alert:'ជូនដំណឹងតម្លៃ',pa_report:'រាយការណ៍ការផ្សាយ',pa_prev:'ការផ្សាយមុន',pa_next:'ការផ្សាយបន្ទាប់',pa_prevS:'មុន',pa_nextS:'បន្ទាប់',
+      rp_title:'រាយការណ៍ការផ្សាយនេះ',rp_scam:'ការបោកប្រាស់',rp_gone:'បានជួល ឬលក់រួចហើយ',rp_wrong:'តម្លៃ ឬព័ត៌មានខុស',rp_photos:'រូបភាពក្លែងក្លាយ ឬលួចគេ',rp_offensive:'ខ្លឹមសារមិនសមរម្យ',rp_other:'ផ្សេងទៀត',rp_note:'បន្ថែមកំណត់ចំណាំ (ស្រេចចិត្ត)',rp_send:'ផ្ញើរបាយការណ៍',rp_thanks:'សូមអរគុណ – ក្រុមការងាររបស់យើងនឹងពិនិត្យការផ្សាយនេះ'},
+  zh:{pa_alert:'降价提醒',pa_report:'举报房源',pa_prev:'上一个房源',pa_next:'下一个房源',pa_prevS:'上一个',pa_nextS:'下一个',
+      rp_title:'举报此房源',rp_scam:'诈骗或欺诈',rp_gone:'已出租或已售出',rp_wrong:'价格或信息有误',rp_photos:'虚假或盗用的照片',rp_offensive:'不当内容',rp_other:'其他',rp_note:'补充说明（可选）',rp_send:'提交举报',rp_thanks:'谢谢 – 我们的团队会核查此房源'},
+  fr:{pa_alert:'Alerte prix',pa_report:'Signaler l’annonce',pa_prev:'Annonce précédente',pa_next:'Annonce suivante',pa_prevS:'Précédente',pa_nextS:'Suivante',
+      rp_title:'Signaler cette annonce',rp_scam:'Arnaque ou fraude',rp_gone:'Déjà loué ou vendu',rp_wrong:'Prix ou détails erronés',rp_photos:'Photos fausses ou volées',rp_offensive:'Contenu offensant',rp_other:'Autre chose',rp_note:'Ajouter un commentaire (facultatif)',rp_send:'Envoyer le signalement',rp_thanks:'Merci – notre équipe va vérifier cette annonce'},
+  ja:{pa_alert:'値下げ通知',pa_report:'物件を報告',pa_prev:'前の物件',pa_next:'次の物件',pa_prevS:'前へ',pa_nextS:'次へ',
+      rp_title:'この物件を報告',rp_scam:'詐欺',rp_gone:'すでに契約済み・売却済み',rp_wrong:'価格や情報の誤り',rp_photos:'偽の写真・盗用写真',rp_offensive:'不適切な内容',rp_other:'その他',rp_note:'コメント（任意）',rp_send:'報告を送信',rp_thanks:'ありがとうございます – チームがこの物件を確認します'},
+  ru:{pa_alert:'Уведомление о цене',pa_report:'Пожаловаться',pa_prev:'Предыдущее объявление',pa_next:'Следующее объявление',pa_prevS:'Назад',pa_nextS:'Далее',
+      rp_title:'Пожаловаться на объявление',rp_scam:'Мошенничество',rp_gone:'Уже сдано или продано',rp_wrong:'Неверная цена или данные',rp_photos:'Фальшивые или чужие фото',rp_offensive:'Оскорбительное содержание',rp_other:'Другое',rp_note:'Комментарий (необязательно)',rp_send:'Отправить жалобу',rp_thanks:'Спасибо – наша команда проверит объявление'},
+  vi:{pa_alert:'Thông báo giá',pa_report:'Báo cáo tin',pa_prev:'Tin trước',pa_next:'Tin tiếp theo',pa_prevS:'Trước',pa_nextS:'Tiếp',
+      rp_title:'Báo cáo tin đăng này',rp_scam:'Lừa đảo',rp_gone:'Đã cho thuê hoặc đã bán',rp_wrong:'Sai giá hoặc thông tin',rp_photos:'Ảnh giả hoặc ảnh lấy cắp',rp_offensive:'Nội dung phản cảm',rp_other:'Lý do khác',rp_note:'Thêm ghi chú (tùy chọn)',rp_send:'Gửi báo cáo',rp_thanks:'Cảm ơn – đội ngũ của chúng tôi sẽ kiểm tra tin này'},
+  ko:{pa_alert:'가격 알림',pa_report:'매물 신고',pa_prev:'이전 매물',pa_next:'다음 매물',pa_prevS:'이전',pa_nextS:'다음',
+      rp_title:'이 매물 신고',rp_scam:'사기',rp_gone:'이미 임대 또는 판매됨',rp_wrong:'가격 또는 정보 오류',rp_photos:'가짜 또는 도용 사진',rp_offensive:'불쾌한 내용',rp_other:'기타',rp_note:'메모 추가 (선택)',rp_send:'신고 보내기',rp_thanks:'감사합니다 – 팀에서 이 매물을 확인하겠습니다'},
+  th:{pa_alert:'แจ้งเตือนราคา',pa_report:'รายงานประกาศ',pa_prev:'ประกาศก่อนหน้า',pa_next:'ประกาศถัดไป',pa_prevS:'ก่อนหน้า',pa_nextS:'ถัดไป',
+      rp_title:'รายงานประกาศนี้',rp_scam:'หลอกลวง',rp_gone:'ให้เช่าหรือขายไปแล้ว',rp_wrong:'ราคาหรือข้อมูลผิด',rp_photos:'รูปปลอมหรือขโมยมา',rp_offensive:'เนื้อหาไม่เหมาะสม',rp_other:'อื่นๆ',rp_note:'เพิ่มหมายเหตุ (ไม่บังคับ)',rp_send:'ส่งรายงาน',rp_thanks:'ขอบคุณ – ทีมงานจะตรวจสอบประกาศนี้'} };
+  for (const k of Object.keys(PA)) T[k] = Object.assign(T[k] || {}, PA[k]); }

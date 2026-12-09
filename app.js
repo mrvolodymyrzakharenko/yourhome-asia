@@ -1,7 +1,7 @@
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 import { T } from './i18n.js';
 import * as AG from './agents.js';
-import * as POP from './popup.js';
+import * as POP from './popup.js?v=3';
 import * as PT from './partners.js';
 import * as BL from './blog.js';
 
@@ -1052,7 +1052,7 @@ async function viewSearch() {
 }
 function alertModal(filters) {
   const wrap = document.createElement('div');
-  wrap.style.cssText = 'position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:2500;display:grid;place-items:center;padding:16px';
+  wrap.style.cssText = 'position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:2700;display:grid;place-items:center;padding:16px';
   wrap.innerHTML = `<form class="panel form alm" style="max-width:420px;width:100%"><h3>🔔 ${t('newListingsAlert')}</h3><p style="margin:0;color:var(--muted)">${t('newListingsSub')}</p>
     <label>${t('tgUser')}<input name="tg" placeholder="@username" required></label>
     <div class="alm-b" style="display:flex;gap:8px"><button class="btn blue">${t('tgSave')}</button><button type="button" class="btn ghost" data-x>${t('cancel')}</button></div></form>`;
@@ -1823,9 +1823,9 @@ PT.init({ sb, app, t, esc, toast, digits, lang: () => lang });
 BL.init({ app, esc, t, lang: () => lang });
 // ADMIN DASHBOARD (owner, 2026-11-25) – admin.js loads only when /admin is opened
 let ADMP = null;
-const adminMod = () => ADMP || (ADMP = import('./admin.js?v=8').then(m => { m.init({ sb, app, esc, toast, qs, tgHandle, digits, imgSrc, money, priceSuffix, viewLogin, user: () => user, listingHref: l => '#/l/' + l.id, tgChannel: () => TG_CHANNEL, signOut: async () => { await sb.auth.signOut(); store.set('yh_next', 'admin'); viewLogin('admin'); } }); return m; }));
+const adminMod = () => ADMP || (ADMP = import('./admin.js?v=9').then(m => { m.init({ sb, app, esc, toast, qs, tgHandle, digits, imgSrc, money, priceSuffix, viewLogin, user: () => user, listingHref: l => '#/l/' + l.id, tgChannel: () => TG_CHANNEL, signOut: async () => { await sb.auth.signOut(); store.set('yh_next', 'admin'); viewLogin('admin'); } }); return m; }));
 const toggleSave = id => { let s = saved(); const on = !s.includes(id); s = on ? [id, ...s] : s.filter(x => x !== id); if (on) track({ id, status: 'active' }, 'save'); store.set('yh_saved', s.slice(0, 200)); document.querySelectorAll(`[data-save="${id}"]`).forEach(b => { b.classList.toggle('on', on);  }); return on; };
-POP.init({ sb, t, esc, money, priceSuffix, addrRows, tgHandle, digits, track, toast, facts: detailFacts, listingExtras: l => AG.listingExtras(l), isSaved, toggleSave, skipRoute: () => { skipNext = true; setTimeout(() => { skipNext = false; }, 400); }, route: () => route() });
+POP.init({ alert: f => alertModal(f), user: () => user, sb, t, esc, money, priceSuffix, addrRows, tgHandle, digits, track, toast, facts: detailFacts, listingExtras: l => AG.listingExtras(l), isSaved, toggleSave, skipRoute: () => { skipNext = true; setTimeout(() => { skipNext = false; }, 400); }, route: () => route() });
 window.addEventListener('hashchange', () => { if (skipNext) { skipNext = false; return; } route(); });
 
 applyStatic();

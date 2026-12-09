@@ -242,6 +242,8 @@ never touch the Study tables. When a new standing rule is agreed with the owner,
   under the card. End of styles.css.
 - CATEGORY TILE PHOTOS 5% BIGGER (owner, 2026-12-09 11:30: "a kép nagyobb, mert túl nagy a hely a szövegnek – kezdjünk 5% nagyobb
   képpel"): 11:32 "még 10% nagyobb": 11:33 "még 10%": strip tile photos PC 79px (was 62), phones/tablets 73px (was 56); 11:34 "nem kell növelni a box méretét… csak a kép nagyobb!": the tile keeps its original height (PC 108px, phones 102px) – the photo fills the space above the name, no reserved second text line; the More tile box the same (end of styles.css).
+- PHONE CARD CONTACT ICONS SMALLER (owner, 2026-12-09 11:34: "az alsó 4 ikon kicsúszik, legyenek kisebbek"): on phones the card's
+  Call · WhatsApp · Telegram · 📷 N are 26px (≤359px 24px) with 5px gaps – the four always fit in a half-width card (end of styles.css).
 - FADE OUT, THEN IN (owner, 2026-12-09 07:38: "fade out… letűnik, nincs áttetsző effekt… kijön a no listing"): on a category / filter
   change the old cards fade out completely (.2s, never a dimmed see-through state), then the new cards or "No listings" fade in (.3s)
   (viewSearch res-wait / res-in; replaces the .55 dimming of the no-flicker rule; end of styles.css).

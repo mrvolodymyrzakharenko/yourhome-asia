@@ -2229,3 +2229,13 @@ html.tbx-open{overflow:hidden}
 .cat-tiles .ct-c img,.cat-tiles .ct-more{flex:1 1 auto!important;height:auto!important;min-height:0}
 .cat-tiles .ct-c span{min-height:0!important;flex:none}
 @media (max-width:900px){.cat-tiles .ct-c{height:102px}}
+/* PHONE CARD CONTACT ICONS SMALLER (owner, 2026-12-09 11:34: "a mobil nézeten az alsó 4 ikon kicsúszik, legyenek kisebbek"): on phones
+   (two cards per row) Call · WhatsApp · Telegram · 📷 N are 26px with 5px gaps, so the four always fit inside the card (≤359px 24px). */
+@media (max-width:720px){
+  .card .yagent .yabs{gap:5px!important;flex-wrap:nowrap;max-width:100%}
+  .card .yab{width:26px!important;height:26px!important;flex:none}
+  .card .yab svg{width:13px!important;height:13px!important}
+  .card .ypc{height:26px!important;min-width:26px;padding:0 6px!important;gap:3px;font-size:10.5px!important;flex:none}
+  .card .ypc svg{width:12px!important;height:12px!important}
+}
+@media (max-width:359px){.card .yab,.card .ypc{height:24px!important}.card .yab{width:24px!important}.card .yagent .yabs{gap:4px!important}}

@@ -317,6 +317,12 @@ never touch the Study tables. When a new standing rule is agreed with the owner,
   Telegram icon and drops down "Choose country": Cambodia (link, pink patch) · Laos · Indonesia · Vietnam (greyed, "Soon", not clickable).
   Shown on screens >980px (like the old partner pill). Keys cty_* / ctyChoose / ctySoon (end of i18n.js); flags + toggle after openLangs in
   app.js; styles end of header.css.
+- COUNTRY BUTTON INSTEAD OF "PROPERTY IN CAMBODIA" (owner, 2026-12-09 08:09: "a property in cambodia helyett rakd be a gombot az ország
+  választósat – nem érdekes a kiírás hanem az ország választás"): the red "Property in Cambodia" text (a.logo.logo-w / .brand-s) is GONE
+  from the header; the Choose-country pill (#cty, now div.cty.logo.cty-hd) stands in its place at the start of the header, on EVERY
+  screen (phones too – there without the flag, the word only), then the divider + tagline on PC/tablet as before. It is no longer in
+  the right-hand buttons. The list opens left-aligned under it. Replaces the placement / ">980px" parts of CHOOSE COUNTRY and the
+  header text part of HEADER TEXT INSTEAD OF THE LOGO above. Styles: end of header.css.
 - HEADER TAGLINE (owner, 2026-12-09: "írd ki ezt a logó mellé és vedd ki a tartalomból pc és tab nézetben"): on PC + tablet (>720px)
   the heroSub line ("Rent, buy and sell property in Cambodia.", 8 languages) sits right after the logo (span.hdr-tag data-i18n,
   thin divider left, 13px / 500 grey, one line on wide screens, wraps to two on tablets) and the hero line under the title is

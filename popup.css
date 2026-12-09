@@ -153,3 +153,65 @@ html.apm-on{overflow:hidden}
 /* PRICE BAR: the price never breaks onto two lines ("$250/ мес." – owner screenshot 2026-11-26 13:25); a long Contact text wraps inside its pill instead */
 .apm-bar > div:first-child{flex:0 0 auto}.apm-bar .apm-price{white-space:nowrap}
 .apm-bar .apm-acts{min-width:0;flex:0 1 auto}.apm-bar .apm-tgo{flex:none}.apm-bar .apm-contact{flex:0 1 auto;min-width:0;white-space:normal;text-align:center;line-height:1.15}
+
+/* TILED LIKE PHSAR.ASIA (owner, 2026-12-09: "HÍRDETÉSI PANEL – legyen kockás, mint a phsar.asia… a tartalmat ne bántsd, csak a designt"):
+   design only, same content. PC: almost full-screen frame with square corners; the share column becomes one white rounded bar across
+   the top of the details with red icons and the X inside it; Bedrooms / Bathrooms / Area = plain soft tiles (grey spaced label + value,
+   no round icon); amenities and facts = 2-column grid of soft tiles (like the address tiles); stay-safe, contact form = soft boxes.
+   Phones: the share icons are a light red strip on top of the sheet; tablets keep the floating column in light red. */
+.apm-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:20px 0 4px;border-bottom:0}
+.apm-stats>div{padding:16px 8px 14px;border-radius:16px;background:#F6F8FC;min-width:0}
+.apm-stats span{display:none}
+.apm-stats small{font-size:10.5px;font-weight:600;letter-spacing:.14em;color:#6B7486}
+.apm-stats b{margin-top:8px;color:#0b1d51;overflow-wrap:anywhere}
+.apm-loc{padding-bottom:20px}
+.apm-title{margin-bottom:16px}
+.apm-h,.apm-am h3,.apm-ag h3{margin:28px 0 12px}
+.apm-am .chips.static{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0}
+.apm-am .chips.static .chip{display:flex;justify-content:flex-start;min-width:0;padding:10px 12px;border:0;border-radius:12px;background:#F5F7FB;color:#0b1d51;font-size:13px;font-weight:500;white-space:normal;overflow-wrap:anywhere;box-shadow:none}
+.apm-am .chips.static .chip.on{background:#ECF1FF;color:#032EA1;font-weight:600}
+.apm-addr{margin-top:12px}
+.apm-safe{border-radius:16px;padding:14px 16px}
+.apm-inq{border-radius:16px;background:#F6F8FC}
+/* PC frame + top bar */
+@media (min-width:901px){
+  .apm{padding:1.6vh 1.6vw;align-items:stretch;justify-content:stretch}
+  .apm-back{background:rgba(15,23,42,.55);transition:opacity .15s ease}
+  .apm-box{flex:1;width:auto;height:auto;border-radius:0;box-shadow:0 20px 60px rgba(15,23,42,.35);transform:none;transition:opacity .15s ease}
+  .apm-side{flex-basis:600px}
+  .apm-tools{position:relative;top:auto;right:auto;order:-1;flex:0 0 auto;flex-direction:row;align-items:center;gap:6px;
+    margin:12px 12px 0;padding:0 84px 0 18px;height:88px;box-sizing:border-box;border-radius:44px;background:#fff;
+    border:1px solid #F6D5D3;box-shadow:0 8px 24px rgba(224,0,37,.10)}
+  .apm-tools button{width:44px;height:46px;color:#F06B66}
+  .apm-tools button:hover{background:#FDECEC;color:#E00025}
+  .apm-tools svg{width:22px;height:22px;transition:transform .22s cubic-bezier(.34,1.56,.64,1)}
+  .apm-tools button:hover svg{transform:scale(1.18)}
+  .apm-tools button:active svg{transform:scale(.88);transition-duration:.08s}
+  .apm-close{top:30px;right:30px;width:52px;height:52px;box-shadow:0 4px 14px rgba(15,23,42,.12);z-index:3}
+  .apm-scroll{padding:32px 40px 26px}
+  .apm-bar{padding-top:16px;padding-bottom:20px}
+}
+@media (min-width:901px) and (max-width:1200px){
+  .apm-side{flex-basis:500px}
+  .apm-tools{gap:0;padding-left:10px;padding-right:76px}
+  .apm-tools button{width:40px}
+  .apm-close{right:28px;width:48px;height:48px;top:32px}
+  .apm-scroll{padding:28px 30px 22px}
+}
+/* tablets: floating column, light red */
+@media (min-width:601px) and (max-width:900px){
+  .apm-tools{background:#FDECEC}
+  .apm-tools button:hover{background:rgba(224,0,37,.1);color:#E00025}
+}
+/* phones: light red strip on top of the details sheet */
+@media (max-width:600px){
+  .apm-side>.apm-tools{position:relative;top:auto;right:auto;order:-1;flex:0 0 auto;flex-direction:row;justify-content:space-around;
+    margin:0;padding:8px 10px 6px;border-radius:28px 28px 0 0;background:#FDECEC;box-shadow:none;border:0;z-index:2}
+  .apm-side>.apm-tools button{width:42px;height:44px;color:#E00025}
+  .apm-side>.apm-tools button:hover{background:rgba(224,0,37,.08)}
+  .apm-side>.apm-tools svg{width:22px;height:22px}
+  .apm-scroll{padding-top:16px}
+  .apm-next{right:12px}
+  .apm-stats>div{padding:13px 4px 11px}
+}
+@media (prefers-reduced-motion:reduce){.apm-tools svg{transition:none!important}}

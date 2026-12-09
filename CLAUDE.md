@@ -630,6 +630,10 @@ never touch the Study tables. When a new standing rule is agreed with the owner,
   with Contact owner (scrolls to the contact section), round close button and the share column (share, Telegram, Facebook,
   WhatsApp, copy link, save). #/l/<id> = the popup (pushState; Back/Escape/× close it and the page below stays as it was);
   a shared link opens it over the homepage.
+  TILED LIKE PHSAR.ASIA (owner, 2026-12-09: "legyen kockás, mint a phsar.asia… a tartalmat ne bántsd, csak a designt"): CSS only (end of
+  popup.css, same content): PC almost full-screen frame (1.6vh/1.6vw, square corners); the share icons are a white rounded bar across the top
+  of the details (red icons, the X inside it on the right); Bedrooms / Bathrooms / Area = soft tiles (spaced label + value, no round icon);
+  facts + amenities = 2-column soft tiles; phones: the share icons are a light red strip on top of the sheet; tablets: floating column, light red.
   Colours: red for the pin, section headings, Contact hover and Save; BLUE used sparingly (owner, 2026-11-24: "legyen benne
   kék is ritkán"): type tag, underline under the city, the Bedrooms/Bathrooms/Area icons, share-column hover.
   CAMBODIAN DESIGN (owner, 2026-11-24, vietrent screenshots: "hasonló, de legyen szebb"): light tags like the cards, the three

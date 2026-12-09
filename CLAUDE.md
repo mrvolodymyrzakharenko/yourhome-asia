@@ -220,6 +220,9 @@ never touch the Study tables. When a new standing rule is agreed with the owner,
   every amenity, owner, photos, agent; picked = pink + ✓); ×, backdrop and Escape close it. Budget (#maxSel data-range) opens picker.js
   openRange(): typed amount ($ field) + cubic slider 0 … RMAX (rent 20,000 · daily 2,000 · room 3,000 · sale 50,000,000 – RMAX in app.js),
   Any · Done; a typed amount becomes its own option. New keys done / maxPrice (i18n.js SB, 8 languages). Styles: end of styles.css.
+- HERO TITLE OFF (owner, 2026-12-09 07:14 Chisinau: "Vedd le a nagy betűs szlogent"): the big "Find your home in Cambodia" H1 is
+  visually hidden on every screen (still in the HTML for SEO / screen readers – end of styles.css); the small heroSub line stays.
+  Replaces the visible-title parts of "Hero Cambodia", HERO TITLE = ONE LINE / WEIGHT and "higher title" above.
 - SEARCH CARD 5% LOWER (owner, 2026-12-09 06:41 Chisinau): the card is ~5% lower on every screen (last block of styles.css). Its PC
   width STAYS 972px – a full content-width (1200px) card was tried and reverted (owner 06:44: "állítsd vissza a szélességét, így nem
   néz ki jól"); don't widen it again without the owner's OK.

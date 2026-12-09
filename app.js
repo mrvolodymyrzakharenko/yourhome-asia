@@ -714,7 +714,8 @@ function wireChips(root, st, onChange) {
   root.onchange = e => { const s = e.target.closest('select[data-k]'); if (!s) return; s.value ? st[s.dataset.k] = s.value : delete st[s.dataset.k]; onChange(st); };
 }
 const postCard = () => `<a class="card" href="#/post" style="border:2px dashed #c7d2fe;box-shadow:none;background:#fbfcff"><div class="ph" style="background:#e8edfb"><span style="position:relative;z-index:2;width:64px;height:64px;border-radius:50%;background:#E00025;color:#fff;font-size:38px;display:grid;place-items:center;box-shadow:0 8px 20px rgba(224,0,37,.3);line-height:1">+</span></div><div class="cb"><h3 class="ct" style="color:#E00025">${t('post')}</h3><div class="loc">${t('postSub')}</div></div></a>`;
-const fill4 = list => { const items = list.slice(0, 4).map(card); while (items.length < 4) items.push(postCard()); return items.join(''); };
+// SIX CARDS PER ROW on PC and tablets (owner, 2026-12-09 06:17: "legyen 6 kártya egy sorban pc és tab nézetben"); phones show the first 4 (2 × 2, CSS)
+const fill4 = list => { const items = list.slice(0, 6).map(card); while (items.length < 6) items.push(postCard()); return items.join(''); };
 // REAL LISTINGS FIRST (owner, 2026-11-27: "balról jobbra kéne megjelenjenek"): in every block and list a real listing comes
 // before every demo (even a TOP demo), so a new listing is always the first card on the left; order kept otherwise
 const realFirst = l => l.filter(x => !x.is_demo).concat(l.filter(x => x.is_demo));
@@ -730,7 +731,7 @@ const viewSwitch = (p = {}) => { const m = p.view === 'map'; return `<div class=
 // LOADING = SKELETON CARDS (owner, 2026-11-25: "betöltésnél ilyen megjelenés van, szerintem ez hiba" – no big white "Loading…" box):
 // pale shimmering cards in the exact place and size of the real ones (4 in a row on PC, 1 on phones), so nothing jumps
 const SKC = '<div class="card sk-card" aria-hidden="true"><div class="ph sk"></div><div class="cb"><span class="sk sk-l"></span><span class="sk sk-s"></span><span class="sk sk-s2"></span></div></div>';
-const skelRow = (head = true) => `<section class="block skel-block" aria-busy="true">${head ? '<div class="bh"><span class="sk sk-h"></span></div>' : ''}<div class="row4">${SKC.repeat(4)}</div></section>`;
+const skelRow = (head = true) => `<section class="block skel-block" aria-busy="true">${head ? '<div class="bh"><span class="sk sk-h"></span></div>' : ''}<div class="row4">${SKC.repeat(6)}</div></section>`;
 window.yhSkel = skelRow;
 // CALL-TO-ACTION STRIPS BETWEEN THE LISTINGS (owner, 2026-11-25): a random strip (post a listing / daily rental / sale / room /
 // become a partner / post a project / get verified) after every 4–6 listings on phones and every 8–12 on PC/tablet –
@@ -1571,7 +1572,7 @@ async function viewSeeker() {
     else { const list = await fetchListings({ ids: sv.slice(0, 100) }); box.innerHTML = list.length ? `<div class="grid">${list.map(card).join('')}</div>` : emptyB(t('savedEmpty')); }
   }
   const nb = document.getElementById('skNew');
-  if (nb) { const list = (await fetchListings({})).slice(0, 4); nb.innerHTML = list.length ? `<div class="row4">${list.map(card).join('')}</div>` : emptyB(t('noResults') || '—'); }
+  if (nb) { const list = (await fetchListings({})).slice(0, 6); nb.innerHTML = list.length ? `<div class="row4">${list.map(card).join('')}</div>` : emptyB(t('noResults') || '—'); }
   if (typeof fitCards === 'function') try { fitCards(); } catch {}
   const na = document.getElementById('skNewAlert'); if (na) na.onclick = () => alertModal({});
   app.querySelectorAll('[data-delalert]').forEach(b => b.onclick = async () => { const { error } = await sb.from('yh_alerts').delete().eq('id', b.dataset.delalert); if (error) return toast(t('error') + error.message); route(); });

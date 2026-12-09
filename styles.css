@@ -1935,3 +1935,39 @@ body:has(.more-panel:not([hidden])){overflow:hidden}
   #chipBox .frow .vsw a.on+a::before{display:none}
   #blocks>section.block:first-child,#blocks>.block:first-of-type{margin-top:14px!important}
 }
+/* SIX CARDS PER ROW ON PC AND TABLETS (owner, 2026-12-09 06:17: "legyen 6 kártya egy sorban pc és tab nézetben"): homepage blocks
+   (fill4 → 6 cards), the results grid and project rows have six equal columns from 721px; phones keep two columns and show the
+   first four cards of a homepage block. The card is made compact so it fits a sixth of the row. */
+@media (min-width:721px){
+  .row4,.grid{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:14px!important}
+  .row-scroll{grid-auto-flow:row!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;grid-auto-columns:auto!important;overflow:visible!important;gap:14px!important}
+  .row4 .card,.grid .card,.row-scroll .card{border-radius:18px!important}
+  .row4 .cb,.grid .cb,.row-scroll .cb{padding:10px 11px 12px!important}
+  .row4 .ct,.grid .ct,.row-scroll .ct{font-size:12.5px!important}
+  .row4 .loc,.grid .loc,.row-scroll .loc{font-size:11.5px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .row4 .specs-row,.grid .specs-row,.row-scroll .specs-row{font-size:11.5px!important;padding-top:8px!important;gap:2px}
+  .row4 .specs-row svg,.grid .specs-row svg,.row-scroll .specs-row svg{width:13px!important;height:13px!important}
+  .row4 .specs-row span,.grid .specs-row span,.row-scroll .specs-row span{gap:3px!important}
+  .row4 .specs-row .sp-am+.sp-am,.grid .specs-row .sp-am+.sp-am{display:none!important}
+  .row4 .pov,.grid .pov,.row-scroll .pov{font-size:12px!important}
+  .row4 .yagent,.grid .yagent,.row-scroll .yagent{gap:5px!important;margin-top:9px!important;padding-top:9px!important}
+  .row4 .yav,.grid .yav,.row-scroll .yav{width:28px!important;height:28px!important}
+  .row4 .yab,.grid .yab,.row-scroll .yab{width:29px!important;height:29px!important}
+  .row4 .yab svg,.grid .yab svg,.row-scroll .yab svg{width:14px!important;height:14px!important}
+  .row4 .yabs,.grid .yabs,.row-scroll .yabs{gap:4px!important;margin-left:auto}
+  .row4 .ybadges .yb,.row4 .prj-badges .yb,.row4 .tags .tag{font-size:10px!important}
+}
+@media (min-width:721px) and (max-width:1100px){
+  .row4 .yan,.grid .yan,.row-scroll .yan{display:none!important}
+  .row4 .yab,.grid .yab{width:26px!important;height:26px!important}
+  .row4 .specs-row .sp-am,.grid .specs-row .sp-am{display:none!important}
+  .row4 .heart,.grid .heart{width:24px!important;height:24px!important;top:7px!important;right:7px!important}
+  .row4 .tags,.grid .tags{top:8px!important;right:36px!important;left:8px!important;gap:3px!important;flex-wrap:nowrap;justify-content:flex-start;overflow:hidden}
+  .row4 .tags .tag,.grid .tags .tag{font-size:9px!important;padding:3px 6px!important;white-space:nowrap}
+  .row4 .pov,.grid .pov{left:7px!important;bottom:16px!important;font-size:11px!important;padding:3px 7px!important;white-space:nowrap}
+  .row4 .pov small,.grid .pov small{font-size:9px!important}
+  .row4 .specs-row .sp-st,.grid .specs-row .sp-st{display:none!important}
+  .row4 .tags .tag.top~.tag,.grid .tags .tag.top~.tag{display:none!important}
+  .row4 .specs-row,.grid .specs-row{font-size:11px!important}
+}
+@media (max-width:720px){.row4>a.card:nth-of-type(n+5){display:none!important}.skel-block .row4>.sk-card:nth-child(n+3){display:none!important}}

@@ -276,7 +276,7 @@ export async function fetchProjects(limit = 60) {
   return data || [];
 }
 export async function homeBlock() {
-  const list = await fetchProjects(4);
+  const list = await fetchProjects(6);
   if (!list.length) return '';
   return `<section class="block"><div class="bh"><h2>${C.esc(C.t('newProjects'))}</h2><a class="more" href="#/projects">${C.esc(C.t('seeAll'))}</a></div><div class="row4">${list.map(pcard).join('')}</div><div class="block-more"><a class="btn ghost" href="#/projects">${C.esc(C.t('pj_seeAll'))}</a></div></section>`;
 }

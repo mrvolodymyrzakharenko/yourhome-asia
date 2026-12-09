@@ -370,6 +370,10 @@ never touch the Study tables. When a new standing rule is agreed with the owner,
   slogan higher and closer, category tiles ~16px above the search card, the row Listing | Map view | Subscribe | Newest as wide as the
   search card (items spread, thin dividers, one line from 360px), first listing block 14px under it (styles.css "TIGHTER HOMEPAGE TOP").
   The Map switch reads "Map view" (mapView in i18n.js, all 13 languages).
+  SIX PER ROW ON PC + TABLETS (owner, 2026-12-09 06:17: "legyen 6 kártya egy sorban pc és tab nézetben"): from 721px .row4 / .grid /
+  .row-scroll have SIX equal columns; homepage blocks hold 6 cards (fill4 → 6, skeleton 6, seeker newest 6, New projects 6); the card is
+  compact (styles.css "SIX CARDS PER ROW"); 721–1100px also hides the agent name, the amenity icons and the second tag next to TOP.
+  Phones still 2 columns and show the first 4 cards of a homepage block.
   (Older one-per-row rules below still describe the card's content.)
 
 - PHONES = STUDY PORTAL MOBILE CARDS (owner, 2026-11-24: "vedd ki a mobilos nézetet a Study and Work portáról… nem lehet

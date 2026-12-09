@@ -204,6 +204,9 @@ never touch the Study tables. When a new standing rule is agreed with the owner,
   Hostel · Office · Shop · Projects · More (TILE_ORDER in app.js). "More" (grid + plus icon, moreTypes in i18n.js, 13 languages) opens the
   FULL grouped type list (Homes · Rooms & stays · Land · Business) in our small list – hidden select#typeMore, picker.js window.yhPickOpen;
   a picked type works like a tile, and on the results page the More tile turns pink with that type's name (viewSearch cat = any type).
+- PC TILES FULL WIDTH + HIGHER TITLE (owner, 2026-12-09 06:33: "miért nem annyira szélesek a kategóriák, mint az alatta lévő tartalom?
+  Szlogent feljebb"): on PC the tile strip spans the whole content width (1200px, like the listing rows); hero padding-top 18px, title
+  8px above the slogan (end of styles.css). The search card itself stays 972px.
 - QUICK FILTER ROW OUT (owner, 2026-12-09 10:28: "az aljából vedd ki azt a sort… one bed, two bed, three bed, gym, pool, maradjon a
   listing, a map view"): under the search card only Listing · Map · Subscribe · Newest stays (PC centred, not spread). The quick
   filters 1+ / 2+ / 3+ beds · Furnished (Buy: Foreigners) · Pool · Gym are the first row of the Filters panel (.mp-qk in chipRow), and

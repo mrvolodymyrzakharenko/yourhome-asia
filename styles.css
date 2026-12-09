@@ -2007,9 +2007,7 @@ body:has(.more-panel:not([hidden])){overflow:hidden}
 .ytype{display:none}
 .specs-row .sp-st{display:none!important}
 @media (min-width:721px){
-  .card .ydots{bottom:7px!important;left:50%!important;transform:translateX(-50%)!important;gap:4px!important}
-  .card .ydots button,.card .ydots.many button{width:6px!important;height:6px!important;border-radius:1.5px!important;background:rgba(170,195,255,.85)!important}
-  .card .ydots button.on,.card .ydots.many button.on{width:8px!important;height:8px!important;background:#1D4ED8!important;box-shadow:0 0 0 1.5px #fff}
+  .card .ydots{bottom:8px!important;left:50%!important;transform:translateX(-50%)!important}
   .card .pov,.card .prj-price{left:10px!important;bottom:21px!important;padding:2px 8px!important;line-height:1.25!important;font-size:13px!important}
   .card .ytype{display:block;position:absolute;right:10px;bottom:21px;z-index:2;padding:2px 8px;border-radius:99px;background:#fff;color:#032EA1;font-size:12px;font-weight:600;line-height:1.25;box-shadow:0 2px 8px rgba(15,23,42,.16);white-space:nowrap;max-width:45%;overflow:hidden;text-overflow:ellipsis}
   .card .ycount,.card .prj-count{right:8px!important;bottom:3px!important;padding:1px 6px!important;font-size:10px!important;gap:3px!important;background:rgba(15,23,42,.55)!important}
@@ -2020,4 +2018,11 @@ body:has(.more-panel:not([hidden])){overflow:hidden}
   .card .pov,.card .prj-price{font-size:12px!important;padding:2px 6px!important;left:6px!important;bottom:19px!important}
   .card .ytype{right:6px;bottom:19px;font-size:10.5px;padding:2px 6px}
   .card .ycount,.card .prj-count{display:none!important}
+}
+/* 2026-12-09 06:24 (owner: "még kisebb betű, ne vastag, ne month hanem m… a kép kockák… vissza az eredetit"): price + type pills on the
+   PC / tablet photo 11.5px / 500, the card price writes "/m" for a month; the photo dots are the ORIGINAL round white dots again. */
+@media (min-width:721px){
+  .card .pov,.card .prj-price{font-size:11.5px!important;font-weight:500!important;padding:2px 7px!important}
+  .card .pov small{font-weight:500!important;font-size:10.5px!important}
+  .card .ytype{font-size:11px!important;font-weight:500!important;padding:2px 7px!important}
 }

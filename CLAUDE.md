@@ -378,7 +378,8 @@ never touch the Study tables. When a new standing rule is agreed with the owner,
   ✓ Verified (white pill, blue badge – listing's agent has verified_at; yh_agents verified_at now fetched in app.js + api/page.js) · Demo
   pills top-LEFT, white heart top-right, white round arrows (hover), white price pill bottom-left, dark camera pill with the photo count
   bottom-right, dots centred at the very bottom (placeDots() = 50% for listing cards). Tablets: price without "/month", Verified = badge only.
-  PHOTO BOTTOM ON PC / TABLETS (owner, 2026-12-09 06:21): dots = small BLUE SQUARES at the very bottom, centred; above them ONE line –
+  PHOTO BOTTOM ON PC / TABLETS (owner, 2026-12-09 06:21; 06:24: blue squares reverted – ORIGINAL round white dots, pills 11.5px / 500,
+  price "/m" for a month): dots at the very bottom, centred; above them ONE line –
   price pill left (13px, tight box) and the type pill right (.ytype: Studio / House / Villa… / "Project" – projectOne, 13 languages);
   the camera count small in the bottom-right corner (hidden on tablets). The icon row never writes "Studio" on any screen (bed icon only).
   (Older one-per-row rules below still describe the card's content.)

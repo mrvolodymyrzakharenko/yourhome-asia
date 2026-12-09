@@ -302,6 +302,8 @@ never touch the Study tables. When a new standing rule is agreed with the owner,
   SAME letters as the tagline (13px / 500 grey), then the divider + tagline: "Property in Cambodia | Rent, buy and sell property in
   Cambodia." Phones: the text wraps to two lines (12px, max 92px). The footer keeps /logo.png; favicon unchanged. (.brand-t wordmark
   CSS in fonts.css is unused; class .logo-t is taken in styles.css.)
+  RED + EVEN DIVIDER (owner, 2026-12-09 07:51): "Property in Cambodia" is red #E00025; the divider sits exactly halfway – 10px to
+  each text (hdr-tag margin-left 0, padding-left 10px = the header gap). The slogan (heroSub, every language) has NO full stop at the end.
 - HEADER TAGLINE (owner, 2026-12-09: "írd ki ezt a logó mellé és vedd ki a tartalomból pc és tab nézetben"): on PC + tablet (>720px)
   the heroSub line ("Rent, buy and sell property in Cambodia.", 8 languages) sits right after the logo (span.hdr-tag data-i18n,
   thin divider left, 13px / 500 grey, one line on wide screens, wraps to two on tablets) and the hero line under the title is

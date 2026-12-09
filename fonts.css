@@ -141,3 +141,6 @@ html:lang(ko) .hero h1,html:lang(ko) .hero h1 em{font-weight:700;letter-spacing:
 .brand-s{font-size:13px;font-weight:500;letter-spacing:-.025em;line-height:1.3;color:#475569;white-space:nowrap}
 @media (max-width:379px){.brand-s{font-size:12px}}
 @media (max-width:720px){.brand-s{white-space:normal;display:block;max-width:92px;font-size:12px;line-height:1.2}}
+/* Divider exactly halfway (owner, 2026-12-09 07:51: "egyenlő távolságra, húzd balra… Property in Cambodia legyen piros") */
+@media (min-width:721px){.hdr .hdr-tag{margin-left:0!important;padding-left:10px!important}}
+.brand-s{color:#E00025}

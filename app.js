@@ -637,7 +637,32 @@ const catTiles = (cat, deal) => { const shown = TILE_ORDER.filter(k => k[0] !== 
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('#catTiles [data-more]'); if (!b) return; e.preventDefault(); e.stopPropagation();
   const s = document.getElementById('typeMore'); if (!s || !window.yhPickOpen) return;
   s.onchange = () => { const v = s.value, tiles = document.getElementById('catTiles'); if (!tiles || !tiles.onclick) return; const fake = document.createElement('button'); fake.dataset.cat = v || (YH.h().match(/[?&]type=([^&]+)/) || [])[1] || ''; if (!fake.dataset.cat) return; tiles.onclick({ target: fake, preventDefault() {}, stopPropagation() {} }); };
-  window.yhPickOpen(s); }, true);
+  typeBox(s); }, true);
+// MORE = PHOTO BOX (owner, 2026-12-09 07:25: "a more gombra kattintva legyen a kategóriák ne görgetős listába, hanem boxba képekkel, mint
+// a főoldalon a kategóriák… ha elfér, tabon is, mobilon lehet görgetős de ott is 2-3 kategória egy sorban"): the More tile opens a centred
+// box (dim backdrop, "Property type" + drawn ×) with every type of TYPE_GROUPS as the strip's photo tiles, group names as pale-pink
+// strips. PC 8 per row (no scrolling), tablets 6, phones 3 (the box scrolls inside). Picking a tile = picking it from the old list.
+// Photos: free Unsplash (CAT_PH) + Pexels (PX_PH, images.pexels.com, free licence).
+const PX_PH = { land: 4718358, comm_land: 732547, farmland: 1838552, plantation: 6129064, warehouse: 4483610, factory: 7192957, restaurant: 1581554,
+  resort: 1134175, guesthouse: 534124, borey: 10625963, twin_villa: '1488267.png', link_house: 9602644, flat_house: 2448764, flat: 4906398,
+  penthouse: 2962019, building: 5721942, shop: 2532096, serviced: 6908500, showroom: 2062736 };
+const UN_PH = { ...CAT_PH, room: TILE_EXTRA[0][2], commercial: CAT_PH.office };
+const tbImg = k => { if (UN_PH[k]) return ctImg(UN_PH[k]); const v = String(PX_PH[k] || ''); if (!v) return '<span class="tb-noimg"></span>';
+  const [id, ext] = v.split('.'), u = w => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.${ext || 'jpeg'}?auto=compress&cs=tinysrgb&w=${w}`;
+  return `<img src="${u(260)}" srcset="${u(260)} 260w, ${u(520)} 520w" sizes="120px" alt="" width="115" height="60" loading="lazy" decoding="async">`; };
+const XIC = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+function typeBox(sel) {
+  document.querySelector('.tbx')?.remove();
+  const cur = sel.value || '', box = document.createElement('div');
+  box.className = 'tbx'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', t('type'));
+  box.innerHTML = `<div class="tbx-bg" data-tbclose></div><div class="tbx-box"><div class="tbx-head">${esc(t('type'))}<button type="button" class="tbx-x" data-tbclose aria-label="${esc(t('close') || 'Close')}">${XIC}</button></div><div class="tbx-body">${TYPE_GROUPS.map(([g, ks]) => `<div class="tbx-g">${esc(t(g))}</div><div class="tbx-grid">${ks.map(k => `<button type="button" class="ct-c${k === cur ? ' on' : ''}" data-tbv="${k}">${tbImg(k)}<span>${esc(typeLab(k))}</span></button>`).join('')}</div>`).join('')}</div></div>`;
+  const close = () => { box.remove(); document.removeEventListener('keydown', esc_); document.documentElement.classList.remove('tbx-open'); };
+  const esc_ = e => { if (e.key === 'Escape') close(); };
+  box.addEventListener('click', e => { if (e.target.closest('[data-tbclose]')) return close(); const b = e.target.closest('[data-tbv]'); if (!b) return;
+    close(); sel.value = b.dataset.tbv; sel.onchange && sel.onchange(); });
+  document.addEventListener('keydown', esc_); document.documentElement.classList.add('tbx-open');
+  document.body.appendChild(box); box.querySelector('.tbx-x').focus({ preventScroll: true });
+}
 function searchBox(p = {}, deal = p.deal || 'rent', cat = '') {
   return `${catTiles(cat, deal)}${dealRow(deal, cat, 'dealTabs')}
   <form class="sbox" id="sbox">

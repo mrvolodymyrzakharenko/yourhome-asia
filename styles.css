@@ -2154,3 +2154,26 @@ body:has(.more-panel:not([hidden])){overflow:hidden}
 }
 @media (max-width:420px){.fadm-card{width:74vw}}
 html:lang(km) .fadm-go,html:lang(zh) .fadm-go,html:lang(th) .fadm-go,html:lang(ru) .fadm-go,html:lang(ko) .fadm-go,html:lang(ja) .fadm-go{font-weight:700}
+/* MORE = PHOTO BOX (owner, 2026-12-09 07:25): every property type as the category strip's photo tiles in a centred box – PC 8 per row
+   (no scrolling), tablets 6, phones 3 (scrolls inside). Group names = pale-pink strips with red text. typeBox() in app.js. */
+html.tbx-open{overflow:hidden}
+.tbx{position:fixed;inset:0;z-index:1600}
+.tbx-bg{position:absolute;inset:0;background:rgba(15,23,42,.30);animation:mpIn .18s ease}
+.tbx-box{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(1000px,calc(100vw - 32px));max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);display:flex;flex-direction:column;background:#fff;border-radius:18px;box-shadow:0 20px 50px rgba(15,23,42,.22),0 4px 12px rgba(15,23,42,.08);overflow:hidden;animation:tbxUp .2s ease}
+@keyframes tbxUp{from{opacity:0;transform:translate(-50%,-50%) scale(.96)}}
+.tbx-head{position:relative;flex:none;display:flex;align-items:center;justify-content:center;min-height:50px;padding:10px 52px 6px;font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#94a3b8}
+.tbx-x{position:absolute;top:8px;right:8px;width:36px;height:36px;border:0;border-radius:50%;background:#F2F4F8;color:#0b1d51;display:grid;place-items:center;cursor:pointer;padding:0}
+.tbx-x svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;display:block}
+.tbx-x:hover{background:#FDE4E7;color:#E00025}
+.tbx-body{flex:1 1 auto;overflow-y:auto;overscroll-behavior:contain;padding:0 18px 18px}
+.tbx-g{margin:10px 0 8px;padding:6px 10px;border-radius:9px;background:#FDE4E7;color:#E00025;font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;text-align:center}
+.tbx-g:first-child{margin-top:0}
+.tbx-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px}
+.tbx .ct-c{position:relative;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;padding:4px 4px 6px;border:0;border-radius:14px;background:#fff;cursor:pointer;font:inherit;color:#2A3550;box-shadow:0 8px 20px -12px rgba(16,32,72,.30),0 2px 6px rgba(16,32,72,.05);transition:box-shadow .2s ease;-webkit-tap-highlight-color:transparent}
+.tbx .ct-c img,.tbx .tb-noimg{width:100%;height:50px;object-fit:cover;border-radius:10px;display:block;background:#EEF1F6}
+.tbx .ct-c span{font-size:12px;font-weight:600;line-height:1.2;text-align:center;min-height:2.4em;display:flex;align-items:center;justify-content:center;overflow-wrap:anywhere;letter-spacing:-.025em}
+.tbx .ct-c.on span{color:#E00025}
+.tbx .ct-c.on{box-shadow:0 0 0 2px #E00025,0 8px 20px -12px rgba(16,32,72,.30)}
+@media (hover:hover){.tbx .ct-c:hover{box-shadow:0 14px 28px -14px rgba(16,32,72,.38),0 3px 10px rgba(16,32,72,.08)}.tbx .ct-c:hover span{color:#032EA1}.tbx .ct-c.on:hover span{color:#E00025}}
+@media (max-width:1100px){.tbx-box{width:min(760px,calc(100vw - 28px))}.tbx-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media (max-width:720px){.tbx-box{width:calc(100vw - 24px);max-height:calc(100dvh - 120px);top:calc(50% - 20px)}.tbx-body{padding:0 12px 14px}.tbx-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.tbx .ct-c img,.tbx .tb-noimg{height:58px}}

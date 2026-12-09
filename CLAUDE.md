@@ -233,6 +233,11 @@ never touch the Study tables. When a new standing rule is agreed with the owner,
   Listing · Map view · Subscribe · Newest row sits centred in the first block's heading row, between "Recommended for you" and
   "See all" (#chipBox absolute under .hero, no transform, only its buttons catch clicks). Phones and the results page keep the row
   under the card. End of styles.css.
+- MORE = PHOTO BOX (owner, 2026-12-09 07:25: "a more gombra kattintva… ne görgetős listába, hanem boxba képekkel… tabon is, mobilon lehet
+  görgetős de ott is 2-3 kategória egy sorban"): the More tile opens typeBox() in app.js – a centred box (dim backdrop, "Property type" +
+  drawn ×, Escape / backdrop close) with EVERY type of TYPE_GROUPS as photo tiles like the strip, group names as pale-pink strips; PC 8 per
+  row (fits without scrolling), tablets 6, phones 3 (scrolls inside). Picked type framed red. Photos: CAT_PH (Unsplash) + PX_PH (free Pexels,
+  images.pexels.com). A new type needs its photo there. Styles "MORE = PHOTO BOX" at the end of styles.css.
 - HEADING ROW 2px AIRIER (owner, 2026-12-09: "ezt a részt 2px-el tedd szellősebbre"): homepage PC/tablets ≥901px – the first block's
   heading row (Recommended for you · tools · See all) has 2px more above (margin-top 18px) and below (.bh 18px), the tools row follows
   it (#chipBox top +2px) and its items sit 2px further apart (last block of styles.css).

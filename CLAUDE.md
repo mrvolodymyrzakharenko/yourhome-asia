@@ -239,6 +239,9 @@ never touch the Study tables. When a new standing rule is agreed with the owner,
 - NO FLASH ON A CATEGORY CLICK (owner, 2026-12-09 07:16: "amikor a kategóriákra kattintok, villanásszerűen változik az alsó filter box és
   az alatta lévő 4 menü"): viewHome / viewSearch draw through setPageKeepTiles() in app.js – the category strip's DOM (photos) is kept and
   only its changed classes / labels are copied, so the photos are not re-created; the rest of the page is drawn as before.
+  RESULTS DON'T FLICKER (owner, 2026-12-09: "beillan néhányszor néhány kártya, utána a megfelelő tartalmat mutatja"): viewSearch keeps the
+  OLD result cards (dimmed, .res-wait) until the new list arrives; coming from the homepage the skeleton shows only after 300 ms; the new
+  list comes in ONE soft fade (#res.res-in, fade.js skips [data-nofade] – no per-card stagger); searchSeq = a newer click always wins.
 - PHONE SEARCH CARD (owner, 2026-11-24 20:08): City · District · Type · Budget in ONE row (City a little wider, short labels),
   then Post listing + Search in the row below.
 - POST LISTING RIPPLE (owner, 2026-11-27: "mint a study portálon vibráljon, hullámozzon, de ne nagyon, kellemesen"): the header and

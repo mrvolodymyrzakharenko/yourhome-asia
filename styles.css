@@ -1799,3 +1799,15 @@ html:lang(km) .fadm .fadm-h,html:lang(zh) .fadm .fadm-h,html:lang(th) .fadm .fad
 @media (min-width:901px){.sbox{grid-template-columns:repeat(4,minmax(0,1fr)) auto!important}}
 @media (min-width:721px) and (max-width:900px){.sbox .f-want{grid-column:auto!important}}
 @media (max-width:720px){.sbox{grid-template-columns:.9fr 1.3fr 1.1fr 1fr!important}}
+/* QUICK ROW OUT (owner, 2026-12-09 10:28: "az aljából vedd ki azt a sort… one bed, two bed, three bed, gym, pool, maradjon a
+   listing, a map view"): under the search card only the Listing · Map · Subscribe · Newest row stays. The quick filters (1+ / 2+ /
+   3+ beds, Furnished or Foreigners, Pool, Gym) moved into the Filters panel (first row .mp-qk), and every amenity + Owner shows
+   there on every screen. */
+.chipbox .qrow{display:none!important}
+.more-panel .chips.mp-qk{display:flex;flex-wrap:wrap;justify-content:center}
+.more-panel .chips .mp-q,.more-panel .chips .mp-q:first-child{display:inline-flex!important}
+.more-panel .chips .mp-q:nth-child(n){display:inline-flex!important}
+.more-panel .chips.mp-qk .chip:first-child::before{display:none!important}
+#chipBox .chips.qrow{display:none!important}
+/* PC: the remaining Listing · Map · Subscribe · Newest words sit centred under the card with even room, not spread over 972px */
+@media (min-width:901px){#chipBox{justify-content:center!important}#chipBox .frow>*,#chipBox .frow .vsw a{flex:0 0 auto!important;margin:0 10px}}

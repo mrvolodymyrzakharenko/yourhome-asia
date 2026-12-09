@@ -199,6 +199,11 @@ never touch the Study tables. When a new standing rule is agreed with the owner,
   the Type field is gone (a hidden input name=type keeps the type picked by a tile). City list starts with "Any" (= all Cambodia,
   the default), then Phnom Penh and the other cities – replaces "Phnom Penh is the default" in CITIES below for the search card
   (the post form still defaults to Phnom Penh).
+- QUICK FILTER ROW OUT (owner, 2026-12-09 10:28: "az aljából vedd ki azt a sort… one bed, two bed, three bed, gym, pool, maradjon a
+  listing, a map view"): under the search card only Listing · Map · Subscribe · Newest stays (PC centred, not spread). The quick
+  filters 1+ / 2+ / 3+ beds · Furnished (Buy: Foreigners) · Pool · Gym are the first row of the Filters panel (.mp-qk in chipRow), and
+  every amenity + Owner shows in the panel on every screen; the Filters "(n)" counts every active filter. Replaces "Row 1 on EVERY
+  screen" in FILTERS = TWO ROWS below (.qrow stays in the DOM, hidden).
 - PHONE SEARCH CARD (owner, 2026-11-24 20:08): City · District · Type · Budget in ONE row (City a little wider, short labels),
   then Post listing + Search in the row below.
 - POST LISTING RIPPLE (owner, 2026-11-27: "mint a study portálon vibráljon, hullámozzon, de ne nagyon, kellemesen"): the header and

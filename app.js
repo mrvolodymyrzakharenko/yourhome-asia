@@ -633,7 +633,7 @@ function searchBox(p = {}, deal = p.deal || 'rent', cat = '') {
 // the search card ends with More (opens / closes the filters panel – the old "More filters" word in the row below is hidden, its
 // button stays as the panel's switch) · Reset (every field and filter back to the start) · Search. The card's "+ Post listing" is gone
 // (posting stays in the header, the bottom menu and the strips). (n) = active filters inside the panel.
-const sbMoreBtn = (p = {}, deal = 'rent') => { const q = QUICK[deal] || QUICK.rent; const n = MORE_KEYS.filter(k => p[k]).length + String(p.amen || '').split(',').filter(a => a && !q.includes(a)).length;
+const sbMoreBtn = (p = {}, deal = 'rent') => { const n = [...MORE_KEYS, 'beds', 'furn', 'foreign', 'by'].filter(k => p[k]).length + String(p.amen || '').split(',').filter(Boolean).length;   // the quick row is in the panel now (2026-12-09) – every filter counts
   return `<button type="button" class="btn sb-more${panelOpen ? ' open' : ''}${n ? ' on' : ''}" data-sbmore aria-expanded="${panelOpen}">${t('sbMore')}${n ? ` (${n})` : ''}</button>`; };
 document.addEventListener('click', e => {
   const m = e.target.closest('[data-sbmore]');
@@ -683,6 +683,7 @@ function chipRow(st, deal) {
       ${deal === 'sale' ? sel('title', ['hard', 'soft', 'strata'].map(x => [x, t('tt_' + x)]), t('titleType')) : sel('lease', LEASE.map(x => [x, t('l_' + x)]), t('lease'))}
       ${sel('days', [1, 7, 30].map(n => [n, t('d_' + n)]), t('listedWithin'))}
     </div>
+    <div class="chips mp-qk">${chip('beds', '1', t('bed1'))}${['2', '3'].map(n => chip('beds', n, t('bedN', { n }))).join('')}${deal === 'sale' ? chip('foreign', '1', t('f_foreign')) : chip('furn', '1', t('furnished'))}${quick.slice(0, 2).map(a => chip('amen', a, t('am_' + a))).join('')}</div>
     <div class="chips mp-am">${quick.slice(2).map(a => chip('amen', a, sl('am_' + a)).replace('class="chip', 'class="chip mp-q')).join('')}${chip('by', 'owner', sl('f_owner')).replace('class="chip', 'class="chip mp-q')}${AMEN.filter(a => !quick.includes(a) && (deal === 'room' || !['private_bath', 'female_only'].includes(a))).map(a => chip('amen', a, sl('am_' + a))).join('')}${chip('photos', '1', sl('withPhotos'))}${deal === 'sale' ? '' : chip('by', 'agent', t('by_agent'))}</div>
 
   </div>`;

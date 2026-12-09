@@ -279,8 +279,3 @@ html.apm-on{overflow:hidden}
 .apm-repbtn{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
 .apm-repbtn button{height:40px;padding:0 18px;border:1.5px solid #DCE2EE;border-radius:999px;background:#fff;color:#0b1d51;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
 .apm-repbtn .send{border:0;background:#E00025;color:#fff}
-/* owner, 2026-12-09 12:41: "kerekítsd vissza a kártyák tetejét" – the PC frame gets its rounded corners back (36px, like phsar's first build);
-   "szív ikon legyen kisebb 5% és legyen a szív full középen" – the save heart is 5% smaller than the other icons (path centred in popup.js) */
-@media (min-width:901px){.apm-box{border-radius:36px}}
-.apm-tools [data-apm=save] svg{width:20.9px;height:20.9px}
-@media (min-width:601px) and (max-width:900px){.apm-tools [data-apm=save] svg{width:17.1px;height:17.1px}}

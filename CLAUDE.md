@@ -270,8 +270,10 @@ never touch the Study tables. When a new standing rule is agreed with the owner,
   3 ikonra is"): on phones the card's Call · WhatsApp · Telegram · 📷 N row spans the card width with space-evenly (gap between icons = gap
   to the card edges). The bed · bath · area/amenity row (12:12 "kisebb távolságra, túl van húzva", phone AND PC): centred, fixed gaps
   (PC 20px, phones 16px – 12:13 + 12:15 "+2px"), no divider lines (end of styles.css).
-- CARD CORNERS (owner, 2026-12-09 12:38: "a kártyák teteje legyen éles… csak az alja legyen lekerekített"): every card has SQUARE top
-  corners on every screen, only the bottom corners stay rounded (end of styles.css).
+- CARD CORNERS: ROUNDED ALL ROUND (owner, 2026-12-09 12:41: "kerekítsd vissza a kártyák tetejét, így nem az igazi") – the 12:38 sharp-top
+  try ("a kártyák teteje legyen éles") was removed; cards keep their normal radius on every corner.
+- CARD HEART (owner, 2026-12-09 12:41: "szív ikon legyen kisebb 5% és legyen a szív full középen"): drawing 12.35×10.45px (5% under 13×11),
+  button padding 0 + svg block, so it sits in the exact middle of its white circle (measured; end of styles.css).
 - BED ICON BIGGER (owner, 2026-12-09 12:39: "az ágy ikon túl pici… alig látható"): ICON.bed is a fuller drawing (headboard, mattress,
   pillow; svg.ic-bed) shown 19px (≤1100px 17px) with a 2.1 line in the card icon row; 12:39 "nagyobbak 5%": every icon of that row scale(1.05) (end of styles.css).
 - MORE TILE = PHOTO COLLAGE (owner, 2026-12-09 11:45: "a more gomb képkollázs, három kép, forgatva, egymáson"): the More tile shows three
@@ -645,8 +647,7 @@ never touch the Study tables. When a new standing rule is agreed with the owner,
   cards on the page below, listOrder() in popup.js; slides in from the side; URL replaced, not pushed). PC: all in the white bar, hover label
   under each icon, click zoom pop. Phones/tablets: bell + flag in the strip / column, "‹ Previous · 2 / 24 · Next ›" row on top of the details,
   sideways swipe on the details. Texts pa_* / rp_* (end of i18n.js, 8 languages). No invented view/save counts (phsar's are samples).
-  ROUNDED AGAIN + HEART (owner 12:41: "kerekítsd vissza a kártyák tetejét" / "szív ikon legyen kisebb 5% és legyen a szív full középen"): PC
-  frame 36px corners (square was reverted); the save heart is 5% smaller than the other bar icons and its path is centred (popup.js I.heart).
+  The save heart's drawing is centred in its box (popup.js I.heart).
   Colours: red for the pin, section headings, Contact hover and Save; BLUE used sparingly (owner, 2026-11-24: "legyen benne
   kék is ritkán"): type tag, underline under the city, the Bedrooms/Bathrooms/Area icons, share-column hover.
   CAMBODIAN DESIGN (owner, 2026-11-24, vietrent screenshots: "hasonló, de legyen szebb"): light tags like the cards, the three

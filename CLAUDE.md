@@ -275,6 +275,9 @@ never touch the Study tables. When a new standing rule is agreed with the owner,
   POPUP FRAME + HEART (owner, 2026-12-09 12:41–12:44, about the popup: "kerekítsd vissza… szív ikon legyen kisebb 5% és full középen… 5% megint,
   túl nagy… legyen 10%"): PC frame SQUARE corners (17:31 "a széle… legyen éles, ennyi" – was 36px) with a very soft whitish glow (17:32); ONLY the save heart is smaller – 16px (tablet column 13.1px) instead of 22px (13:00 "túl nagy, -15%" from 18.8px),
   its drawing centred (popup.js I.heart). The other bar icons keep their size (end of popup.css).
+  INFO BAR ABOVE THE PHOTO (owner, 2026-12-09 17:32: "rálóg a dátum, oda még írhatsz infót és ne lógjon rá a képre"): the gallery keeps a top
+  band (PC 64px, ≤900px 46px) with date · "ID XXXXXXXX" · 📷 n / N and a bottom band for the dots – nothing covers the photo (popup.js .apm-bar,
+  end of popup.css).
   Colours: red for the pin, section headings, Contact hover and Save; BLUE used sparingly (owner, 2026-11-24: "legyen benne
   kék is ritkán"): type tag, underline under the city, the Bedrooms/Bathrooms/Area icons, share-column hover.
   CAMBODIAN DESIGN (owner, 2026-11-24, vietrent screenshots: "hasonló, de legyen szebb"): light tags like the cards, the three

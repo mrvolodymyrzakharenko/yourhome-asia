@@ -605,9 +605,15 @@ async function fetchListings(f = {}) {
 // TOP ROW = Rent · Sell · Buy · Rooms · Projects (owner, 2026-11-26 07:11: "Sell-t nem kéne a felülre rakni? és a daily-t kivenni…
 // daily… a rent termnél lesz"): Sell opens the post form for a sale listing; Daily is no tab any more – it is the "Daily" rental term
 // (lease=day) of Rent, and deal=daily (URLs, landing pages, Hotel / Hostel) shows Rent as the picked tab.
-const dealRow = (deal, cat, id) => `<div class="deal-tabs" id="${id}">${['rent','sell','sale','room'].map(d => d === 'sell' ? `<button type="button" class="dt-deal dt-sell" data-go="#/post?deal=sale">${t('sell')}</button>` : `<button type="button" data-deal="${d}" class="dt-deal ${d === deal || (d === 'rent' && deal === 'daily') ? 'on' : ''}">${t(d === 'sale' ? 'buy' : d)}</button>`).join('')}<button type="button" class="dt-deal dt-prj" data-go="#/projects">${t('projectsShort')}</button><span class="dt-sep" aria-hidden="true"></span>${CATS.map(([k, lab]) => `<button type="button" class="dt-cat ${k === cat ? 'on' : ''}" data-cat="${k}">${t(lab)}</button>`).join('')}</div>`;
+const dealRow = (deal, cat, id) => `<div class="deal-tabs" id="${id}">${['rent','sell','sale','room'].map(d => d === 'sell' ? `<button type="button" class="dt-deal dt-sell" data-go="#/post?deal=sale">${t('sell')}</button>` : `<button type="button" data-deal="${d}" class="dt-deal ${d === deal || (d === 'rent' && deal === 'daily') ? 'on' : ''}">${t(d === 'sale' ? 'buy' : d)}</button>`).join('')}<button type="button" class="dt-deal dt-prj" data-go="#/projects">${t('projectsShort')}</button></div>`;
+// CATEGORY STRIP = STUDY PORTAL DESTINATION TILES (owner, 2026-12-09: "a kategória szalagot… olyanra, mint a Study and Work portál…
+// benne kép, és alatta, hogy mi ez. Nem kell zoom effekt"): every category is a white tile with a photo on top and its name under it
+// (Study .hxd-c look), above the Rent · Sell · Buy · Rooms · Projects row. PC one centred row, phones/tablets one sideways row.
+// No zoom yet. Photos: free Unsplash (images.unsplash.com, sized by imgSrc). Clicks = the old category words (same handler).
+const CAT_PH = { hotel: '1611892440504-42a792e24d32', hostel: '1555854877-bab0e564b8d5', office: '1497366754035-f200968a6e72', shophouse: '1528698827591-e19ccd7bc23d', apartment: '1602082550187-3f954840a0f7', condo: '1652882860902-7c6b0f88ef23', studio: '1630699375019-c334927264df', villa: '1582610116397-edb318620f90', house: '1629078691977-dc51747c0263' };
+const catTiles = cat => `<div class="cat-tiles" id="catTiles" role="group" aria-label="${esc(t('type'))}">${CATS.map(([k, lab]) => { const u = 'https://images.unsplash.com/photo-' + CAT_PH[k]; return `<button type="button" class="ct-c${k === cat ? ' on' : ''}" data-cat="${k}" aria-pressed="${k === cat}"><img src="${esc(imgSrc(u, 260))}" srcset="${esc(imgSrc(u, 260))} 260w, ${esc(imgSrc(u, 520))} 520w" sizes="120px" alt="" width="115" height="60" decoding="async"><span>${t(lab)}</span></button>`; }).join('')}</div>`;
 function searchBox(p = {}, deal = p.deal || 'rent', cat = '') {
-  return `${dealRow(deal, cat, 'dealTabs')}
+  return `${catTiles(cat)}${dealRow(deal, cat, 'dealTabs')}
   <form class="sbox" id="sbox">
     <div class="f f-want"><label><span class="mf-l">${t('wantTo')}</span><span class="mf-s">${t('wantShort')}</span></label><select name="want" id="wantSel" aria-label="${esc(t('wantTo'))}">${[['rent', t('rent')], ['sell', t('sell')], ['buy', t('buy')]].map(([v, lab]) => `<option value="${v}"${v === (deal === 'sale' ? 'buy' : 'rent') ? ' selected' : ''}>${esc(lab)}</option>`).join('')}</select></div>
     <div class="f"><label>${t('city')}</label><select name="city" id="citySel" aria-label="${esc(t('city'))}">${CITY_NAMES.map(c => `<option value="${esc(c)}"${c === (p.city || 'Phnom Penh') ? ' selected' : ''}>${esc(cityLabel(c))}</option>`).join('')}</select></div>
@@ -638,6 +644,7 @@ const goSell = form => { const f = new FormData(form), p = new URLSearchParams({
 function wireSearchBox(onSubmit) {
   let deal = document.querySelector('#dealTabs .on').dataset.deal;
   document.getElementById('dealTabs').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.cat) { const p = new URLSearchParams({ deal: STAY_CATS.includes(b.dataset.cat) ? (deal === 'sale' ? 'sale' : 'daily') : deal === 'room' || (BIZ_CATS.includes(b.dataset.cat) && deal === 'daily') ? 'rent' : deal }); b.dataset.cat === 'studio' ? p.set('beds', '0') : p.set('type', b.dataset.cat); return go('#/search?' + p); } deal = b.dataset.deal; document.querySelectorAll('#dealTabs button').forEach(x => x.classList.toggle('on', x === b)); document.getElementById('maxSel').innerHTML = budgetOpts(deal); onSubmit && onSubmit(deal, true); };
+  document.getElementById('catTiles').onclick = document.getElementById('dealTabs').onclick;
   // Rent · Sell · Buy field in the search card (owner, 2026-11-26 07:08: "plusz mező, rent - sell - buy, alapból a renten"):
   // Buy = sale search, Rent = the rent tab picked (Daily / Rooms stay), Sell = the post form preset to a sale listing
   const want = document.getElementById('wantSel');
@@ -892,6 +899,7 @@ async function viewSearch() {
     if (k === 'studio') return upd({ beds: p.beds === '0' ? '' : '0' });
     upd({ type: p.type === k ? '' : k, beds: p.beds === '0' ? '' : p.beds, ...(STAY_CATS.includes(k) && p.type !== k && deal !== 'sale' ? { deal: 'daily', max: '' } : {}), ...(BIZ_CATS.includes(k) && p.type !== k && (deal === 'daily' || deal === 'room') ? { deal: 'rent', max: '' } : {}) });
   };
+  document.getElementById('catTiles').onclick = document.getElementById('dealTabs').onclick;
   document.getElementById('sbox').onsubmit = e => { e.preventDefault(); const f = new FormData(e.target), w = f.get('want'); if (w === 'sell') return goSell(e.target);
     const nd = w === 'buy' ? 'sale' : (deal === 'sale' || !deal ? 'rent' : deal); upd({ deal: nd, city: f.get('city'), q: f.get('q'), type: f.get('type'), max: nd === deal ? f.get('max') : '' }); };
   document.getElementById('sortSel').onchange = e => upd({ sort: e.target.value === 'new' ? '' : e.target.value });

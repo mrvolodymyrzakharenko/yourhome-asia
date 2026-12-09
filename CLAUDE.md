@@ -182,6 +182,14 @@ never touch the Study tables. When a new standing rule is agreed with the owner,
   "Post listing before Search" rule; posting stays in the header, bottom menu and strips). The "More filters" / "Filters" word in the
   filter row is hidden – its button stays in the DOM as the panel switch (sbMoreBtn() + document click handler in app.js; sbMore /
   sbReset in i18n.js SB, 8 languages; styles "MORE · RESET · SEARCH" at the end of styles.css). Phones/tablets: three buttons in one row.
+- CATEGORY STRIP = STUDY DESTINATION TILES (owner, 2026-12-09: "a kategória szalagot… olyanra, mint a Study and Work portál… benne
+  kép, és alatta, hogy mi ez. Nem kell zoom effekt"): the nine categories (Hotel · Hostel · Office · Shop · Apartment · Condo · Studio ·
+  Villa · House) are no longer words in the row – catTiles() in app.js draws them as white photo tiles (Study .hxd-c look: photo on
+  top, 12px / 600 name under it, soft shadow, no border ring) ABOVE the Rent · Sell · Buy · Rooms · Projects row (which keeps only those
+  five words: PC centred, phones/tablets one row of five). PC: one centred row as wide as the search card; phones/tablets: one
+  sideways-scrolling row (snap, no scrollbar) – the owner's request overrides the old "never sideways scrolling" rule for this strip.
+  Picked = red name. Photos: free Unsplash (CAT_PH, sized by imgSrc 260/520w). NO zoom yet – the Study zoom (middle tile 1.10, others
+  0.88) is the planned next step. The old per-language CSS order rules for .dt-cat stay in styles.css but no longer match anything.
 - PHONE SEARCH CARD (owner, 2026-11-24 20:08): City · District · Type · Budget in ONE row (City a little wider, short labels),
   then Post listing + Search in the row below.
 - POST LISTING RIPPLE (owner, 2026-11-27: "mint a study portálon vibráljon, hullámozzon, de ne nagyon, kellemesen"): the header and

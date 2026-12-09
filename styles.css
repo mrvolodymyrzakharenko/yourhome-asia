@@ -1760,3 +1760,32 @@ html:lang(km) .fadm .fadm-h,html:lang(zh) .fadm .fadm-h,html:lang(th) .fadm .fad
   .sbtns{grid-template-columns:1fr 1fr 1.25fr!important}
   #chipBox .frow .vsw a:first-child::before{display:none!important}
 }
+
+/* CATEGORY STRIP = STUDY PORTAL DESTINATION TILES (owner, 2026-12-09: "a kategória szalagot… olyanra, mint a Study and Work
+   portál… benne kép, és alatta, hogy mi ez. Nem kell zoom effekt"): catTiles() in app.js – Hotel · Hostel · Office · Shop ·
+   Apartment · Condo · Studio · Villa · House as white tiles (photo on top, name under it, soft Study shadow, no border ring)
+   ABOVE the Rent · Sell · Buy · Rooms · Projects row. Look copied from the Study .hxd-c tile. PC: one centred row as wide as the
+   search card; tablets/phones: one sideways-scrolling row (snap, no scrollbar, no arrows). Picked = red name. NO zoom (yet). */
+.cat-tiles{display:flex;justify-content:center;align-items:stretch;gap:8px;margin:0 auto 10px;max-width:972px;padding:4px 2px 12px}
+.cat-tiles .ct-c{position:relative;flex:1 1 0;min-width:0;max-width:115px;display:flex;flex-direction:column;align-items:center;gap:5px;padding:4px 4px 7px;border:0;border-radius:14px;background:#fff;cursor:pointer;font:inherit;color:#2A3550;box-shadow:0 8px 20px -12px rgba(16,32,72,.30),0 2px 6px rgba(16,32,72,.05);transition:box-shadow .2s ease;outline:none;-webkit-tap-highlight-color:transparent}
+.cat-tiles .ct-c img{width:100%;height:60px;object-fit:cover;border-radius:10px;display:block;background:#EEF1F6}
+.cat-tiles .ct-c span{font-size:12px;font-weight:600;line-height:1.25;text-align:center;min-height:2.5em;display:flex;align-items:center;justify-content:center;overflow-wrap:anywhere;letter-spacing:-.025em}
+.cat-tiles .ct-c.on span{color:#E00025}
+.cat-tiles .ct-c:focus-visible{box-shadow:0 8px 20px -12px rgba(16,32,72,.30),0 0 0 3px rgba(3,46,161,.25)}
+@media (hover:hover){.cat-tiles .ct-c:hover{box-shadow:0 14px 28px -14px rgba(16,32,72,.38),0 3px 10px rgba(16,32,72,.08)}.cat-tiles .ct-c:hover span{color:#032EA1}.cat-tiles .ct-c.on:hover span{color:#E00025}}
+.hero p+.cat-tiles{margin-top:-12px}
+@media (max-width:900px){
+  .cat-tiles{justify-content:flex-start;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-left:-12px;margin-right:-12px;max-width:none;padding:6px 12px 14px;scroll-padding:0 12px}
+  .cat-tiles::-webkit-scrollbar{display:none}
+  .cat-tiles .ct-c{flex:0 0 104px;max-width:none;scroll-snap-align:center}
+  .cat-tiles .ct-c img{height:56px}
+}
+/* the Rent · Sell · Buy · Rooms · Projects row now holds only those 5 words: one row of five on tablets/phones */
+@media (max-width:900px){
+  #dealTabs.deal-tabs{grid-template-columns:repeat(5,minmax(0,1fr))!important;justify-content:stretch!important}
+}
+/* PC: the five words keep their own width, centred, a little more room each (no wide pink patch) */
+@media (min-width:901px){
+  #dealTabs.deal-tabs{justify-content:center!important}
+  #dealTabs.deal-tabs .dt-deal{flex:0 0 auto!important;padding-left:26px!important;padding-right:26px!important}
+}

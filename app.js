@@ -421,11 +421,14 @@ function agentBar(l) {
   if (!name && !ph && !wa && !tg) return '';
   const ini = (name || '?').trim().split(/\s+/).map(w => w[0]).slice(0, 2).join('').toUpperCase();
   const pic = (ag && ag.photo) || l.contact_photo, av = pic ? `<img src="${esc(pic)}" alt="${esc((name || t('by_owner')) + ' – ' + ((ag && ag.kind) || 'agent') + ', ' + (l.city || 'Phnom Penh'))}" loading="lazy">` : `<i>${esc(ini)}</i>`;
-  const b = (href, ev, cls, svg, lab) => `<span class="yab ${cls}" role="link" tabindex="0" data-href="${esc(href)}" data-ev="${ev}" data-id="${l.id}" aria-label="${esc(lab)}">${svg}</span>`;
+  // HOVER TEXT (owner, 2026-12-09 07:34: "Contact the owner, agent… on Telegram, WhatsApp és Call the owner, agent"): agent / agency
+  // profile or "posted by agent" = agent, else owner. data-tip = our own small bubble (styles.css "CARD CONTACT TOOLTIPS").
+  const who = (ag && ag.kind && ag.kind !== 'owner') || (!ag && l.posted_by === 'agent') ? 'A' : 'O';
+  const b = (href, ev, cls, svg, key) => { const lab = t(key + who); return `<span class="yab ${cls}" role="link" tabindex="0" data-href="${esc(href)}" data-ev="${ev}" data-id="${l.id}" aria-label="${esc(lab)}" data-tip="${esc(lab)}">${svg}</span>`; };
   return `<div class="yagent"><span class="yav">${av}</span><span class="yan">${esc(name || t('by_owner'))}</span><span class="yabs">${
-    ph ? b('tel:' + ph, 'phone', 'yab-ph', '<svg viewBox="0 0 24 24"><path d="M5 3h3.5l1.8 4.5-2.3 1.4a11 11 0 0 0 7.1 7.1l1.4-2.3L21 15.5V19a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>', t('call')) : ''}${
-    wa ? b('https://wa.me/' + wa.replace('+', ''), 'whatsapp', 'yab-wa', '<svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1.1-4A8 8 0 1 1 20 12z"/><path d="M9 9.5c.3 2 2.5 4.2 4.5 4.5l1-1 1.5.7-.3 1.3c-3 .4-6.9-3.5-6.5-6.5l1.3-.3.7 1.5z"/></svg>', 'WhatsApp') : ''}${
-    tg ? b('https://t.me/' + tg, 'telegram', 'yab-tg', '<svg viewBox="0 0 24 24"><path d="M21 4 3 11l6 2 2 6 3-4 5 4z"/><path d="m9 13 7-5"/></svg>', 'Telegram') : ''}${
+    ph ? b('tel:' + ph, 'phone', 'yab-ph', '<svg viewBox="0 0 24 24"><path d="M5 3h3.5l1.8 4.5-2.3 1.4a11 11 0 0 0 7.1 7.1l1.4-2.3L21 15.5V19a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>', 'ct_call') : ''}${
+    wa ? b('https://wa.me/' + wa.replace('+', ''), 'whatsapp', 'yab-wa', '<svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1.1-4A8 8 0 1 1 20 12z"/><path d="M9 9.5c.3 2 2.5 4.2 4.5 4.5l1-1 1.5.7-.3 1.3c-3 .4-6.9-3.5-6.5-6.5l1.3-.3.7 1.5z"/></svg>', 'ct_wa') : ''}${
+    tg ? b('https://t.me/' + tg, 'telegram', 'yab-tg', '<svg viewBox="0 0 24 24"><path d="M21 4 3 11l6 2 2 6 3-4 5 4z"/><path d="m9 13 7-5"/></svg>', 'ct_tg') : ''}${
     // PHOTO COUNT = 4th ICON (owner, 2026-12-09 07:00: "a photo ikont tedd a legaljára – 4 ikon lesz ott – középre"): not a .yab, so a click
     // falls through to the card and opens the listing with its photos
     (l.photos || []).length > 1 ? `<span class="ypc" aria-label="${l.photos.length} photos"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><b>${l.photos.length}</b></span>` : ''}</span></div>`;

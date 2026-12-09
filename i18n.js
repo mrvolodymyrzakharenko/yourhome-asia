@@ -510,3 +510,14 @@ for (const k of Object.keys(SB)) T[k] = Object.assign(T[k] || {}, SB[k]); }
 /* MORE TYPES – last tile of the category strip (owner, 2026-12-09 06:31) */
 { const MT = { en: 'More', km: 'ច្រើនទៀត', zh: '更多', fr: 'Plus', ja: 'もっと見る', ru: 'Ещё', vi: 'Thêm', ko: '더보기', th: 'เพิ่มเติม', de: 'Mehr', cs: 'Více', pl: 'Więcej', hu: 'Több' };
   for (const k of Object.keys(MT)) T[k] = Object.assign(T[k] || {}, { moreTypes: MT[k] }); }
+/* CARD CONTACT TOOLTIPS (owner, 2026-12-09 07:34): hover text on the card's Call · WhatsApp · Telegram buttons, owner or agent */
+{ const CT = {
+  en: { ct_callO: 'Call the owner', ct_callA: 'Call the agent', ct_waO: 'Contact the owner on WhatsApp', ct_waA: 'Contact the agent on WhatsApp', ct_tgO: 'Contact the owner on Telegram', ct_tgA: 'Contact the agent on Telegram' },
+  km: { ct_callO: 'ហៅទៅម្ចាស់', ct_callA: 'ហៅទៅភ្នាក់ងារ', ct_waO: 'ទាក់ទងម្ចាស់តាម WhatsApp', ct_waA: 'ទាក់ទងភ្នាក់ងារតាម WhatsApp', ct_tgO: 'ទាក់ទងម្ចាស់តាម Telegram', ct_tgA: 'ទាក់ទងភ្នាក់ងារតាម Telegram' },
+  zh: { ct_callO: '致电房东', ct_callA: '致电中介', ct_waO: '通过 WhatsApp 联系房东', ct_waA: '通过 WhatsApp 联系中介', ct_tgO: '通过 Telegram 联系房东', ct_tgA: '通过 Telegram 联系中介' },
+  fr: { ct_callO: 'Appeler le propriétaire', ct_callA: 'Appeler l’agent', ct_waO: 'Contacter le propriétaire sur WhatsApp', ct_waA: 'Contacter l’agent sur WhatsApp', ct_tgO: 'Contacter le propriétaire sur Telegram', ct_tgA: 'Contacter l’agent sur Telegram' },
+  ja: { ct_callO: 'オーナーに電話', ct_callA: 'エージェントに電話', ct_waO: 'WhatsAppでオーナーに連絡', ct_waA: 'WhatsAppでエージェントに連絡', ct_tgO: 'Telegramでオーナーに連絡', ct_tgA: 'Telegramでエージェントに連絡' },
+  ru: { ct_callO: 'Позвонить владельцу', ct_callA: 'Позвонить агенту', ct_waO: 'Написать владельцу в WhatsApp', ct_waA: 'Написать агенту в WhatsApp', ct_tgO: 'Написать владельцу в Telegram', ct_tgA: 'Написать агенту в Telegram' },
+  vi: { ct_callO: 'Gọi cho chủ nhà', ct_callA: 'Gọi cho môi giới', ct_waO: 'Liên hệ chủ nhà qua WhatsApp', ct_waA: 'Liên hệ môi giới qua WhatsApp', ct_tgO: 'Liên hệ chủ nhà qua Telegram', ct_tgA: 'Liên hệ môi giới qua Telegram' },
+  ko: { ct_callO: '집주인에게 전화', ct_callA: '중개인에게 전화', ct_waO: 'WhatsApp으로 집주인에게 연락', ct_waA: 'WhatsApp으로 중개인에게 연락', ct_tgO: 'Telegram으로 집주인에게 연락', ct_tgA: 'Telegram으로 중개인에게 연락' } };
+  for (const k of Object.keys(CT)) T[k] = Object.assign(T[k] || {}, CT[k]); }

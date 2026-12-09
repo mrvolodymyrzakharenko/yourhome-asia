@@ -233,6 +233,9 @@ never touch the Study tables. When a new standing rule is agreed with the owner,
   Listing · Map view · Subscribe · Newest row sits centred in the first block's heading row, between "Recommended for you" and
   "See all" (#chipBox absolute under .hero, no transform, only its buttons catch clicks). Phones and the results page keep the row
   under the card. End of styles.css.
+- CARD CONTACT TOOLTIPS (owner, 2026-12-09 07:34): on mouse screens hovering a card's Call · WhatsApp · Telegram button shows a small dark
+  bubble above the button row: "Call the owner / agent", "Contact the owner / agent on WhatsApp / Telegram" (agent = the listing's agent or
+  agency profile, or posted by an agent; else owner). Keys ct_* in i18n.js (8 languages), agentBar() data-tip, styles at the end of styles.css.
 - MORE BOX = ONLY THE MISSING TYPES (owner, 2026-12-09 07:32: "csak az kell ami hiányzik – nem minden!!! … középre … 4-5 box egy sorban …
   nem kellenek kategória kiírások" → 07:32 "maradjon a kategória kiírás"): typeBox() lists only the types with no tile in the strip (20),
   under their pale-pink group strips (Homes · Rooms & stays · Land · Business), centred rows of 5 on

@@ -2323,7 +2323,4 @@ html.tbx-open{overflow:hidden}
 @media (max-width:1100px){.card .specs-row svg.ic-bed{width:17px!important;height:17px!important}}
 /* CARD ICONS 5% BIGGER (owner, 2026-12-09 12:39: "az ikonok lehetnének nagyobbak 5%"): every icon of the card's top icon row. */
 .card .specs-row svg{transform:scale(1.05)}
-/* SHARP TOP, ROUNDED BOTTOM (owner, 2026-12-09 12:38: "a kártyák teteje legyen éles, ne lekerekített csak az alja legyen lekerekített"):
-   every card (listing, project, skeleton) has square top corners on every screen; the bottom corners keep their radius.
-   (Restored 12:54 – the 12:41 "kerekítsd vissza" + heart requests were about the LISTING POPUP, not the cards: "csak a szív ikont kellett volna bántani".) */
-.card,.card:not([href="#/post"]),.row4 .card,.grid .card,.row-scroll .card,.sk-card{border-top-left-radius:0!important;border-top-right-radius:0!important}
+/* CARD CORNERS ROUNDED ALL ROUND (owner, 2026-12-09 16:48: "a hírdetés kártya megint éles, a teteje, miért?") – the 12:38 sharp-top rule is gone. */

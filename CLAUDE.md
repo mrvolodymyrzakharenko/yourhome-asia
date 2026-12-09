@@ -270,6 +270,8 @@ never touch the Study tables. When a new standing rule is agreed with the owner,
   3 ikonra is"): on phones the card's Call · WhatsApp · Telegram · 📷 N row spans the card width with space-evenly (gap between icons = gap
   to the card edges). The bed · bath · area/amenity row (12:12 "kisebb távolságra, túl van húzva", phone AND PC): centred, fixed gaps
   (PC 20px, phones 16px – 12:13 + 12:15 "+2px"), no divider lines (end of styles.css).
+- CARD CORNERS (owner, 2026-12-09 12:38: "a kártyák teteje legyen éles… csak az alja legyen lekerekített"): every card has SQUARE top
+  corners on every screen, only the bottom corners stay rounded (end of styles.css).
 - MORE TILE = PHOTO COLLAGE (owner, 2026-12-09 11:45: "a more gomb képkollázs, három kép, forgatva, egymáson"): the More tile shows three
   small photos (land · warehouse · resort from PX_PH) fanned out and stacked (rotated ±12°, white frame, shadow) instead of the grid icon –
   MORE_IC() in app.js, styles "MORE = PHOTO COLLAGE" at the end of styles.css.

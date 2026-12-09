@@ -2317,3 +2317,6 @@ html.tbx-open{overflow:hidden}
 .card:not([href="#/post"]) .specs-row span,.card:not([href="#/post"]) .specs-row .sp-am{flex:0 0 auto!important}
 .card:not([href="#/post"]) .specs-row span+span::before{display:none!important}
 @media (max-width:720px){.card:not([href="#/post"]) .specs-row{gap:16px!important}}
+/* SHARP TOP, ROUNDED BOTTOM (owner, 2026-12-09 12:38: "a kártyák teteje legyen éles, ne lekerekített csak az alja legyen lekerekített"):
+   every card (listing, project, skeleton) has square top corners on every screen; the bottom corners keep their radius. */
+.card,.card:not([href="#/post"]),.row4 .card,.grid .card,.row-scroll .card,.sk-card{border-top-left-radius:0!important;border-top-right-radius:0!important}

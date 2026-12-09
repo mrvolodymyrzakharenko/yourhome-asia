@@ -233,6 +233,9 @@ never touch the Study tables. When a new standing rule is agreed with the owner,
   Listing · Map view · Subscribe · Newest row sits centred in the first block's heading row, between "Recommended for you" and
   "See all" (#chipBox absolute under .hero, no transform, only its buttons catch clicks). Phones and the results page keep the row
   under the card. End of styles.css.
+- MORE BOX = ONLY THE MISSING TYPES (owner, 2026-12-09 07:32: "csak az kell ami hiányzik – nem minden!!! … középre … 4-5 box egy sorban …
+  nem kellenek kategória kiírások"): typeBox() lists only the types with no tile in the strip (20), no group strips, centred rows of 5 on
+  PC, 4 on tablets, 3 on phones (replaces the 8/6-per-row grouped version below).
 - RESULTS: SAME SPACE BELOW AS ABOVE (owner, 2026-12-09 07:30): on the results page (PC/tablets ≥721px) the Listing · Map view ·
   Subscribe · Newest row has as much room under it as above it – #res margin-top 9px (end of styles.css).
 - MORE = PHOTO BOX (owner, 2026-12-09 07:25: "a more gombra kattintva… ne görgetős listába, hanem boxba képekkel… tabon is, mobilon lehet

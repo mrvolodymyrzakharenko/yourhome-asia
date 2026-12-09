@@ -671,13 +671,13 @@ function typeBox(sel) {
 }
 function searchBox(p = {}, deal = p.deal || 'rent', cat = '') {
   return `${catTiles(cat, deal)}${dealRow(deal, cat, 'dealTabs')}
-  <form class="sbox" id="sbox">
-    <div class="f f-want"><label><span class="mf-l">${t('wantTo')}</span><span class="mf-s">${t('wantShort')}</span></label><select name="want" id="wantSel" aria-label="${esc(t('wantTo'))}">${[['rent', t('rent')], ['sell', t('sell')], ['buy', t('buy')]].map(([v, lab]) => `<option value="${v}"${v === (deal === 'sale' ? 'buy' : 'rent') ? ' selected' : ''}>${esc(lab)}</option>`).join('')}</select></div>
-    <div class="f"><label>${t('city')}</label><select name="city" id="citySel" aria-label="${esc(t('city'))}"><option value="">${t('any')}</option>${CITY_NAMES.map(c => `<option value="${esc(c)}"${c === p.city ? ' selected' : ''}>${esc(cityLabel(c))}</option>`).join('')}</select></div>
-    <div class="f addr"><label><span class="mf-l">📍 </span>${t('district')}</label><select name="q" id="distSel" aria-label="${esc(t('district'))}">${districtOpts(p.city || 'Phnom Penh', p.q)}</select></div>
+  <form class="sbox" id="sbox"><i class="sb-e" aria-hidden="true"></i>
+    <div class="f f-want"><label><span class="mf-l">${t('wantTo')}</span><span class="mf-s">${t('wantShort')}</span></label><select name="want" id="wantSel" aria-label="${esc(t('wantTo'))}">${[['rent', t('rent')], ['sell', t('sell')], ['buy', t('buy')]].map(([v, lab]) => `<option value="${v}"${v === (deal === 'sale' ? 'buy' : 'rent') ? ' selected' : ''}>${esc(lab)}</option>`).join('')}</select></div><i class="sb-d" aria-hidden="true"></i>
+    <div class="f"><label>${t('city')}</label><select name="city" id="citySel" aria-label="${esc(t('city'))}"><option value="">${t('any')}</option>${CITY_NAMES.map(c => `<option value="${esc(c)}"${c === p.city ? ' selected' : ''}>${esc(cityLabel(c))}</option>`).join('')}</select></div><i class="sb-d" aria-hidden="true"></i>
+    <div class="f addr"><label><span class="mf-l">📍 </span>${t('district')}</label><select name="q" id="distSel" aria-label="${esc(t('district'))}">${districtOpts(p.city || 'Phnom Penh', p.q)}</select></div><i class="sb-d" aria-hidden="true"></i>
     <input type="hidden" name="type" value="${esc(p.type || '')}"><!-- no Type field (owner, 2026-12-09 10:26: "a type az már meg van adva fönt képekkel") – the photo tiles set it; kept hidden so Search keeps the picked type -->
-    <div class="f"><label>${t('budget')}</label><select name="max" id="maxSel" data-range data-done="${esc(t('done'))}" data-maxlab="${esc(t('maxPrice'))}">${budgetOpts(deal || 'rent', p.max)}</select></div>
-    <div class="sbtns">${sbMoreBtn(p, deal)}<button type="button" class="btn sb-reset" data-sbreset>${t('sbReset')}</button><button class="btn blue">${t('search')} →</button></div>
+    <div class="f"><label>${t('budget')}</label><select name="max" id="maxSel" data-range data-done="${esc(t('done'))}" data-maxlab="${esc(t('maxPrice'))}">${budgetOpts(deal || 'rent', p.max)}</select></div><i class="sb-e" aria-hidden="true"></i>
+    <div class="sbtns">${sbMoreBtn(p, deal)}<button type="button" class="btn sb-reset" data-sbreset>${t('sbReset')}</button><button class="btn blue">${t('search')} →</button></div><i class="sb-e" aria-hidden="true"></i>
   </form>
   <div class="chipbox home" id="chipBox">${chipRow(p, deal)}</div>`;
 }

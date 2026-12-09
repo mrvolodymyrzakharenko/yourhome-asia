@@ -294,6 +294,10 @@ never touch the Study tables. When a new standing rule is agreed with the owner,
   the .hero h1 letters (from the CSS size, min 16px) until the text fits its width – checked in all 12 languages at 360/390/768/1366.
 - HERO TITLE WEIGHT (owner, 2026-11-26 16:47, Russian: "ez túl vastag"): Plus Jakarta Sans has no Cyrillic/Khmer/CJK/Thai/Hangul, so
   ru · km · zh · th · ko show a system font – there the hero H1 (and its red word) is 700, not 800 (end of fonts.css). EN/FR/VI keep 800.
+- HEADER TAGLINE (owner, 2026-12-09: "írd ki ezt a logó mellé és vedd ki a tartalomból pc és tab nézetben"): on PC + tablet (>720px)
+  the heroSub line ("Rent, buy and sell property in Cambodia.", 8 languages) sits right after the logo (span.hdr-tag data-i18n,
+  thin divider left, 13px / 500 grey, one line on wide screens, wraps to two on tablets) and the hero line under the title is
+  hidden there; phones keep it under the title and show no tagline in the header (end of fonts.css).
 - HERO LINE under "Find your home in Cambodia" = ONE short line in every language (owner, 2026-11-24 20:29; heroSub in i18n.js,
   nowrap + shrink in fitRows). The filters panel has no "Amenities" heading (owner 20:27).
 - DISTRICTS FOR EVERY CITY (owner, 2026-11-24 20:28): the District list (search card and post form) shows the picked city's own

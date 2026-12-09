@@ -2223,6 +2223,6 @@ html.tbx-open{overflow:hidden}
 .more-panel .mp-box .mp-gt{font-size:11px!important;font-weight:600!important;letter-spacing:.06em;text-transform:uppercase;color:#7A8499;margin:0 0 8px 2px;text-align:left}
 .more-panel .mp-box .chips.mp-g{display:flex;flex-wrap:wrap;justify-content:flex-start!important;gap:6px!important;row-gap:7px!important;padding:0!important;margin:0!important;border-top:0!important}
 /* CATEGORY TILE PHOTOS 5% BIGGER (owner, 2026-12-09 11:30: "legyen a kategória boxokon a kép nagyobb, mert túl nagy a hely a szövegnek –
-   kezdjünk 5% nagyobb képpel"): PC 62 → 65px, phones / tablets 56 → 59px (the More tile's icon box follows). */
-@media (max-width:900px){.cat-tiles .ct-c img,.cat-tiles .ct-more{height:59px!important}}
-@media (min-width:901px){.cat-tiles .ct-c img,.cat-tiles .ct-more{height:65px!important}}
+   kezdjünk 5% nagyobb képpel"; 11:32 "még 10% nagyobb"): PC 62 → 65 → 72px, phones / tablets 56 → 59 → 65px (the More tile's icon box follows). */
+@media (max-width:900px){.cat-tiles .ct-c img,.cat-tiles .ct-more{height:65px!important}}
+@media (min-width:901px){.cat-tiles .ct-c img,.cat-tiles .ct-more{height:72px!important}}

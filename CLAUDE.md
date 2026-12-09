@@ -364,6 +364,8 @@ never touch the Study tables. When a new standing rule is agreed with the owner,
   PHOTO BOTTOM ROW (owner, 2026-12-09 10:34: "a stúdió legyen kiírva bal oldalra, a pontok középen, az ár jobbra"): left the bedrooms
   (.ydate now holds "Studio" / "1 bed" / "2 beds" = bed1 / bedN without "+"), dots in the middle (placeDots), price right with "/month"
   under it. The icon row shows ONLY the bed icon for a studio (no "Studio" word – em.sp-st hidden on phones).
+  → ONE LINE, 15% UP (owner, 2026-12-09 10:52: "följebb… ne írjen bele a pontokba… egy sorba… 15%-kal"): bedrooms left + price "$700/month"
+  right on ONE line at bottom:15% of the photo; the dots sit alone under it, centred (placeDots() returns 50% on phones).
   TIGHTER TOP ON PHONES (owner, 2026-12-09 10:38: "minden legyen közelebb… ne pakold egymásra… az árnyékok ne érjék egymást"): title +
   slogan higher and closer, category tiles ~16px above the search card, the row Listing | Map view | Subscribe | Newest as wide as the
   search card (items spread, thin dividers, one line from 360px), first listing block 14px under it (styles.css "TIGHTER HOMEPAGE TOP").

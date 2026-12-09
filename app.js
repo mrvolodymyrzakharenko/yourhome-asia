@@ -1784,6 +1784,7 @@ function markLineStarts() {
 // and the text on the right (phones: price · PC: nothing → the same margin as on the left), not in the centre of the photo.
 function placeDots() {
   document.querySelectorAll('.card .ph .ydots').forEach(d => {
+    if (innerWidth <= 720 && d.closest('.card:not(.prj-card)')) { d.style.left = '50%'; return; }   // phones: dots alone under the bedrooms / price line (owner, 2026-12-09)
     const ph = d.parentElement, r = ph.getBoundingClientRect(); if (!r.width) return;
     const vis = el => el && el.offsetParent !== null && getComputedStyle(el).display !== 'none' ? el.getBoundingClientRect() : null;
     const L = vis(ph.querySelector('.ydate')) || vis(ph.querySelector('.pov')) || vis(ph.querySelector('.prj-price'));

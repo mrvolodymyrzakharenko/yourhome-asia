@@ -1905,10 +1905,11 @@ body:has(.more-panel:not([hidden])){overflow:hidden}
    csúszva"; "ne írjuk ki az aljára, hogy stúdió, ott csak ikonok"): on the photo, one line at the bottom – left the bedrooms ("Studio" /
    "2 bedrooms", .ydate), dots in the middle (placeDots), price right; the icon row under the name shows only the bed icon for a studio. */
 @media (max-width:720px){
-  .card .ydate{display:block!important;left:10px!important;bottom:10px!important;font-size:11px!important;font-weight:600!important;letter-spacing:0!important;line-height:1!important;max-width:38%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .card .yprice{left:auto!important;right:10px!important;bottom:8px!important;text-align:right!important;font-size:14px!important;line-height:1!important;white-space:nowrap}
-  .card .yprice small{display:block!important;margin:2px 0 0!important;font-size:9.5px!important;line-height:1!important}
-  .card .ydots{bottom:13px!important}
+  .card .ydate{display:block!important;left:10px!important;bottom:calc(15% + 2px)!important;font-size:11px!important;font-weight:600!important;letter-spacing:0!important;line-height:1!important;max-width:44%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .card .yprice{left:auto!important;right:10px!important;bottom:15%!important;text-align:right!important;font-size:14px!important;line-height:1!important;white-space:nowrap}
+  .card .yprice small{display:inline!important;margin:0 0 0 1px!important;font-size:9.5px!important;line-height:1!important}
+  .card .ydots{bottom:10px!important;left:50%!important}
+  /* 2026-12-09 10:52 (owner: "följebb… ne írjen bele a pontokba… egy sorba… 15%-kal"): bedrooms + price ONE line ~15% up, dots alone at the bottom, centred */
   .specs-row .sp-st{display:none}
 }
 .sp-st{font-style:normal}

@@ -22,7 +22,8 @@
     let i = 0;
     for (const el of list) {
       if (el.nodeType !== 1 || SKIP.test(el.tagName) || isMap(el)) continue;
-      if (el.classList && el.classList.contains('ssr')) continue;   // the server's hidden first HTML (for Google) never fades in – the app replaces it
+      if (el.classList && el.classList.contains('ssr')) continue;
+      if (el.closest && el.closest('[data-nofade]')) { if (el.querySelectorAll) el.querySelectorAll('img').forEach(img); continue; }   // results swap: one fade on the whole list (app.js viewSearch)   // the server's hidden first HTML (for Google) never fades in – the app replaces it
       // the search area (title, category rows, search card, the two filter rows, filters panel) never fades – only the
       // listings do (owner, 2026-11-24 20:49); a whole page that holds it fades piece by piece around it
       if (el.closest && el.closest(STILL)) continue;

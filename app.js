@@ -926,7 +926,14 @@ async function viewHome() {
 // sorting like tokki.house (owner, 2026-11-24 20:51): Newest · Price low→high · Price high→low · Area largest · Area smallest
 const SORTS = ['cheap', 'exp', 'big', 'small'];
 const resultTools = p => `<button type="button" class="ftg" id="notifyBtn" aria-label="${esc(t('notify'))}" data-tip="${esc(t('notify'))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 4.1 3.1 10.9c-1.2.5-1.2 1.2-.2 1.5l4.5 1.4 1.7 5.3c.2.6.1.8.7.8.5 0 .7-.2.9-.5l2.2-2.1 4.6 3.4c.8.5 1.4.2 1.6-.8l3-14.3c.3-1.2-.5-1.8-1.4-1.5zM8.9 13.6l8.6-5.4c.4-.3.8-.1.5.2l-7.4 6.7-.3 3.1-1.4-4.6z"/></svg><span>${t('subscribe')}</span></button><label class="fsort"><select id="sortSel" aria-label="${esc(t('sort'))}"><option value="new">${t('sortNew')}</option>${SORTS.map(k => `<option value="${k}" ${p.sort === k ? 'selected' : ''}>${t('so_' + k)}</option>`).join('')}</select></label>`;
+// NO FLICKER ON A CATEGORY CLICK (owner, 2026-12-09: "amikor a kategóriákra kattintok, beillan néhányszor néhány kártya, utána a megfelelő
+// tartalmat mutatja"): the results used to come in three waves – skeleton cards faded in one by one, then the real cards one by one, then
+// their photos. Now: results → results keeps the OLD cards (slightly dimmed) until the new list is there; home → results shows the
+// skeleton only if the list takes longer than 300 ms; the new list replaces it in ONE soft fade (no per-card stagger, data-nofade for
+// fade.js); a newer click always wins (searchSeq – an older, slower answer never overwrites it).
+let searchSeq = 0;
 async function viewSearch() {
+  const seq = ++searchSeq;
   const p = Object.fromEntries(qs());
   // a landing address (/rent/phnom-penh/bkk1) carries slugs – use the list's exact names ("BKK1", "Siem Reap")
   if (p.city) { const c = CITY_NAMES.find(x => YH.slugify(x) === YH.slugify(p.city)); if (c) p.city = c; }
@@ -934,8 +941,16 @@ async function viewSearch() {
   const view = p.view === 'map' ? 'map' : 'grid';
   const deal = p.deal || '';
   const cat = p.beds === '0' ? 'studio' : (p.type || '');   // any type – a non-tile type lights the "More" tile with its name
+  const oldRes = app.querySelector('#res'), oldGrid = view === 'grid' && oldRes && oldRes.querySelector(':scope > .grid') ? [...oldRes.childNodes] : null;
+  const oldH = oldRes ? oldRes.offsetHeight : 0;
   setPageKeepTiles(`<div class="wrap">${hero(p, deal, cat)}
-    <div id="res">${p.view === 'map' ? '' : skelRow(false)}</div></div>`);
+    <div id="res" data-nofade="1"></div></div>`);
+  const res = document.getElementById('res');
+  let skelT = 0;
+  if (view === 'grid') {
+    if (oldGrid) { res.classList.add('res-wait'); oldGrid.forEach(n => res.appendChild(n)); }
+    else { res.style.minHeight = Math.max(oldH, 320) + 'px'; skelT = setTimeout(() => { if (res.isConnected && seq === searchSeq) res.innerHTML = skelRow(false); }, 300); }
+  }
   // Results tools in the filters' second row (owner, 2026-11-24: "a Telegram alerts oda nem kell kiírni, hanem egy Telegram
   // logó… ha rámegy, kiírja… ne legyen kiírva, hogy sort, csak newest… lenyílik… két sorba, nem háromba"):
   // More filters | Listings | Map | Telegram logo (bubble on hover) | Newest ▾
@@ -963,7 +978,11 @@ async function viewSearch() {
   document.getElementById('chipBox').addEventListener('click', e => { const b = e.target.closest('.vsw a'); if (!b) return; e.preventDefault(); e.stopPropagation(); upd({ view: b.dataset.v === 'map' ? 'map' : '' }); }, true);
   document.getElementById('notifyBtn').onclick = () => alertModal(p);
   const list = await fetchListings(p);
-  const res = document.getElementById('res');
+  clearTimeout(skelT);
+  if (seq !== searchSeq || !res.isConnected) return;   // a newer click is already drawing
+  res.classList.remove('res-wait'); res.style.minHeight = '';
+  setTimeout(() => res.removeAttribute('data-nofade'), 0);   // after fade.js has seen this swap – later additions fade as usual
+  res.classList.remove('res-in'); void res.offsetWidth; res.classList.add('res-in');
   if (!list.length) { res.innerHTML = `<div class="empty">${t('noResults')}<br><br><a class="btn red" href="#/post">+ ${t('post')}</a></div>`; return; }
   if (view === 'map') { res.innerHTML = '<div id="map"></div>'; needL().then(() => { const el = document.getElementById('map'); if (el && el.isConnected && window.L) listingsMap(el, list); }); }
   else res.innerHTML = `<div class="grid">${list.map(card).join('')}</div>`;

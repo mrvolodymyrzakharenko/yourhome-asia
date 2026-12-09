@@ -2120,3 +2120,9 @@ body:has(.more-panel:not([hidden])){overflow:hidden}
   .card{transition:transform .22s ease,box-shadow .22s ease!important}
   .card:hover{transform:scale(1.0375)!important;z-index:3;box-shadow:0 22px 48px -14px rgba(3,46,161,.32),0 8px 18px rgba(15,23,42,.10)!important}
 }
+
+/* NO FLICKER ON A CATEGORY CLICK (owner, 2026-12-09): old results stay, slightly dimmed, until the new list is drawn – then ONE soft fade */
+#res.res-wait{opacity:.55;transition:opacity .15s ease;pointer-events:none}
+#res.res-in{animation:yhResIn .28s ease both}
+@keyframes yhResIn{from{opacity:.55}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){#res.res-in{animation:none}#res.res-wait{transition:none}}

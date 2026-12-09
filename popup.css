@@ -279,3 +279,9 @@ html.apm-on{overflow:hidden}
 .apm-repbtn{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
 .apm-repbtn button{height:40px;padding:0 18px;border:1.5px solid #DCE2EE;border-radius:999px;background:#fff;color:#0b1d51;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
 .apm-repbtn .send{border:0;background:#E00025;color:#fff}
+/* owner, 2026-12-09 12:41 (about THIS popup): "kerekítsd vissza a kártyák tetejét" – the PC frame keeps rounded corners (36px);
+   "szív ikon legyen kisebb 5% és legyen a szív full középen" + 12:44 "5% megint, túl nagy… legyen 10%" – the save heart only:
+   22px → 20.9 → 18.8px (tablet column 18 → 15.4px), its drawing centred (popup.js I.heart). Every other icon stays as it was. */
+@media (min-width:901px){.apm-box{border-radius:36px}}
+.apm-tools [data-apm=save] svg{width:18.8px!important;height:18.8px!important}
+@media (min-width:601px) and (max-width:900px){.apm-tools [data-apm=save] svg{width:15.4px!important;height:15.4px!important}}

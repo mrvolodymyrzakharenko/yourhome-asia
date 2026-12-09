@@ -2323,8 +2323,7 @@ html.tbx-open{overflow:hidden}
 @media (max-width:1100px){.card .specs-row svg.ic-bed{width:17px!important;height:17px!important}}
 /* CARD ICONS 5% BIGGER (owner, 2026-12-09 12:39: "az ikonok lehetnének nagyobbak 5%"): every icon of the card's top icon row. */
 .card .specs-row svg{transform:scale(1.05)}
-/* CARD TOP ROUNDED AGAIN (owner, 2026-12-09 12:41: "kerekítsd vissza a kártyák tetejét, így nem az igazi" – the 12:38 sharp-top rule is removed)
-   + HEART 5% SMALLER, EXACTLY CENTRED (owner 12:41: "szív ikon legyen kisebb 5% és legyen a szív full középen"): the button's default
-   padding pushed the drawing ~1px off – padding 0, the svg a block in the exact middle; 13×11 → 12.35×10.45px. */
-.heart{padding:0!important;line-height:0!important;box-sizing:border-box!important;display:grid!important;place-items:center!important}
-.heart svg{display:block!important;width:11.12px!important;height:9.41px!important;margin:0!important;transform-origin:50% 50%}   /* 12:44 "5% megint, túl nagy" → "legyen 10%" */
+/* SHARP TOP, ROUNDED BOTTOM (owner, 2026-12-09 12:38: "a kártyák teteje legyen éles, ne lekerekített csak az alja legyen lekerekített"):
+   every card (listing, project, skeleton) has square top corners on every screen; the bottom corners keep their radius.
+   (Restored 12:54 – the 12:41 "kerekítsd vissza" + heart requests were about the LISTING POPUP, not the cards: "csak a szív ikont kellett volna bántani".) */
+.card,.card:not([href="#/post"]),.row4 .card,.grid .card,.row-scroll .card,.sk-card{border-top-left-radius:0!important;border-top-right-radius:0!important}

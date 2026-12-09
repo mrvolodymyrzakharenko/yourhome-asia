@@ -260,6 +260,9 @@ never touch the Study tables. When a new standing rule is agreed with the owner,
 - CARD CONTACT TOOLTIPS (owner, 2026-12-09 07:34): on mouse screens hovering a card's Call · WhatsApp · Telegram button shows a small dark
   bubble above the button row: "Call the owner / agent", "Contact the owner / agent on WhatsApp / Telegram" (agent = the listing's agent or
   agency profile, or posted by an agent; else owner). Keys ct_* in i18n.js (8 languages), agentBar() data-tip, styles at the end of styles.css.
+- MORE TILE = PHOTO COLLAGE (owner, 2026-12-09 11:45: "a more gomb képkollázs, három kép, forgatva, egymáson"): the More tile shows three
+  small photos (land · warehouse · resort from PX_PH) fanned out and stacked (rotated ±12°, white frame, shadow) instead of the grid icon –
+  MORE_IC() in app.js, styles "MORE = PHOTO COLLAGE" at the end of styles.css.
 - MORE BOX = ONLY THE MISSING TYPES (owner, 2026-12-09 07:32: "csak az kell ami hiányzik – nem minden!!! … középre … 4-5 box egy sorban …
   nem kellenek kategória kiírások" → 07:32 "maradjon a kategória kiírás"): typeBox() lists only the types with no tile in the strip (20),
   under their pale-pink group strips (Homes · Rooms & stays · Land · Business), centred rows of 5 on

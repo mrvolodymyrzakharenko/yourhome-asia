@@ -230,9 +230,9 @@ never touch the Study tables. When a new standing rule is agreed with the owner,
   Listing · Map view · Subscribe · Newest row sits centred in the first block's heading row, between "Recommended for you" and
   "See all" (#chipBox absolute under .hero, no transform, only its buttons catch clicks). Phones and the results page keep the row
   under the card. End of styles.css.
-- PHOTO COUNT UNDER THE HEART (owner, 2026-12-09 06:54: "a photo ikon jobbra van… fel kéne rakni a tetejébe"): on PC (≥1101px) the dark
-  camera pill with the photo count sits top-right UNDER the white heart (next to the heart it pushed TOP + Demo onto two lines); the
-  photo's bottom keeps the price · dots · type. Tablets hide it.
+- PHOTO COUNT = 4th ICON AT THE BOTTOM (owner, 2026-12-09 07:00: "a photo ikont tedd a legaljára – és akkor 4 ikon lesz ott – középre";
+  replaces the 06:54 "under the heart" version): every card's contact row = Call · WhatsApp · Telegram · 📷 N, centred (agentBar() .ypc –
+  a pill as tall as the round buttons; not a .yab, so a click opens the listing). No camera pill on the photo on any screen.
 - PHONE SEARCH CARD (owner, 2026-11-24 20:08): City · District · Type · Budget in ONE row (City a little wider, short labels),
   then Post listing + Search in the row below.
 - POST LISTING RIPPLE (owner, 2026-11-27: "mint a study portálon vibráljon, hullámozzon, de ne nagyon, kellemesen"): the header and

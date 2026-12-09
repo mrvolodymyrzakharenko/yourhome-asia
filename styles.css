@@ -2092,3 +2092,14 @@ body:has(.more-panel:not([hidden])){overflow:hidden}
   .wrap:has(> #blocks) > .hero #chipBox .frow{pointer-events:auto;margin:0!important;width:auto!important}
   .wrap:has(> #blocks) > .hero #chipBox .more-panel{pointer-events:auto}
 }
+/* PHOTO COUNT = 4th ICON IN THE CONTACT ROW (owner, 2026-12-09 07:00: "a photo ikont tedd a legaljára – és akkor 4 ikon lesz ott –
+   középre helyezve"): Call · WhatsApp · Telegram · 📷 N centred at the bottom of every card (agentBar() .ypc – a pill as tall as the
+   round buttons); the camera pill on the photo is gone on every screen. */
+.card .ycount,.card .prj-count{display:none!important}
+.ypc{height:36px;min-width:36px;padding:0 10px;border-radius:99px;display:inline-flex;align-items:center;justify-content:center;gap:4px;border:1.5px solid #E1E6EE;background:#fff;color:#5B6478;font-size:12px;line-height:1}
+.ypc svg{width:16px;height:16px;fill:none;stroke:#5B6478;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ypc b{font-weight:600}
+.card:hover .ypc{border-color:#C9D2E3}
+@media (max-width:1100px){.ypc{height:30px;padding:0 8px;border-width:1.2px;font-size:11px}.ypc svg{width:14px;height:14px}}
+@media (min-width:721px){.row4 .ypc,.grid .ypc,.row-scroll .ypc{height:29px;padding:0 8px;font-size:11px}}
+@media (max-width:359px){.ypc{height:27px;padding:0 6px}}

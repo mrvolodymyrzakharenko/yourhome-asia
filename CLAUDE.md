@@ -860,6 +860,18 @@ never touch the Study tables. When a new standing rule is agreed with the owner,
 - Code: agents.js (all agent UI + its own 5-language texts TX), agents.css; app.js only calls AG.* (listing page #agBox /
   #agLinks, post form block, dashboard tab, #/agent route, experts page).
 
+## Country folder /cambodia (owner, 2026-12-09 08:04: "a www.yourhome.asia/cambodia/ alá rakj mindent"; picked: "/" redirects there)
+- EVERY page lives under /cambodia: /cambodia (home) · /cambodia/rent · /cambodia/listing/<id>-<slug> · /cambodia/post · /cambodia/admin …
+  "/" and EVERY old address without the folder answer 301 → /cambodia/… with the query kept (api/page.js, first lines of the handler) –
+  old Telegram posts, ads and Google links never break. /cambodia/ (trailing slash) → 308 /cambodia (vercel.json).
+- The app and page builders still think in "/rent" / "#/rent": router.js toPath() adds the folder (ccAdd), toHash() strips it (ccStrip),
+  YH.listingPath() includes it, and fix() rewrites every drawn a[href^="/"] too. Server: api/_seo.js prefixHtml() adds it to every
+  href / action and https://yourhome.asia/… in the finished page (head, JSON-LD, links); sitemap via ccPath(); Telegram links via
+  S.CC_URL (tg-sync, _tgx) and tg-bot ORIGIN. Files (a dot in the path), /api and /auth never get it. Telegram login lands on
+  /cambodia#tgauth=…; Google / email sign-in return to /cambodia (Supabase allows https://yourhome.asia/**).
+- New code: write links as "#/…" or "/…" as before – never hard-code "/cambodia"; compare paths with YH.ccStrip(location.pathname).
+- Later: other countries get their own folder (/laos …) and "/" becomes the main portal (memory: main portal with countries inside).
+
 ## Clean URLs + server HTML (owner, 2026-11-25: "mehet" – SEO rules in the project doc claude/seo-rules.md)
 - HAND-TYPED ADDRESSES (2026-11-25): /listings, /listing, /homes, /map, /experts, /how, /login, /signin, /dashboard, /contact,
   /partner, /project, /agent answer 301 to the real page (ALIASES in api/page.js) – never a 404.

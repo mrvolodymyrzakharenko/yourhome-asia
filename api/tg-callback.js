@@ -3,17 +3,17 @@
 const T = require('./_tg');
 module.exports = async (req, res) => {
   try {
-    if (!T.configured()) return T.redirect(res, '/#tgerr=off');
+    if (!T.configured()) return T.redirect(res, '/cambodia#tgerr=off');
     const u = new URL(req.url, T.ORIGIN);
-    if (u.searchParams.get('error')) return T.redirect(res, '/#tgerr=cancel');
+    if (u.searchParams.get('error')) return T.redirect(res, '/cambodia#tgerr=cancel');
     const p = T.takePending(req, res, u.searchParams.get('state'));
-    if (!p) return T.redirect(res, '/#tgerr=expired');
+    if (!p) return T.redirect(res, '/cambodia#tgerr=expired');
     const who = await T.identity(u.searchParams.get('code'), p);
-    if (!who) return T.redirect(res, '/#tgerr=verify');
+    if (!who) return T.redirect(res, '/cambodia#tgerr=verify');
     const tok = await T.sessionToken(who);
-    if (!tok) return T.redirect(res, '/#tgerr=account');
-    T.redirect(res, '/#tgauth=' + encodeURIComponent(tok));
+    if (!tok) return T.redirect(res, '/cambodia#tgerr=account');
+    T.redirect(res, '/cambodia#tgauth=' + encodeURIComponent(tok));
   } catch (e) {
-    T.redirect(res, '/#tgerr=failed');
+    T.redirect(res, '/cambodia#tgerr=failed');
   }
 };

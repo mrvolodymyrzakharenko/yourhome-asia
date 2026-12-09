@@ -5,6 +5,22 @@ const path = require('path');
 
 const ORIGIN = 'https://yourhome.asia';
 const SITE = 'YourHome Cambodia';
+// COUNTRY FOLDER (owner, 2026-12-09: "a www.yourhome.asia/cambodia/ alá rakj mindent"): every page lives under /cambodia; "/" and every old
+// address answer 301 → /cambodia/… (api/page.js). The page builders still think in "/rent", "/listing/…" – prefixHtml() adds the folder
+// to every page link (href / action and https://yourhome.asia/… in the head and JSON-LD); files (a dot in the path), /api and /auth stay.
+const CC = '/cambodia';
+const CC_URL = ORIGIN + CC;
+const ccPath = p => { p = String(p || '/'); if (p.startsWith(CC + '/') || p === CC || p.startsWith(CC + '?')) return p; return p === '/' ? CC : /^[?#]/.test(p) ? CC + p : CC + p; };
+function ccFix(rest) {   // rest = the part after the first "/" of a site path
+  const pth = rest.split(/[?#]/)[0];
+  if (pth.includes('.') || /^(api|auth)(\/|$)/.test(pth) || /^cambodia(\/|$)/.test(pth) || rest.startsWith('#')) return null;
+  return CC + (rest === '' ? '' : /^[?]/.test(rest) ? rest : '/' + rest);
+}
+function prefixHtml(html) {
+  return String(html)
+    .replace(/(href|action)="\/(?!\/)([^"]*)"/g, (m, a, rest) => { const f = ccFix(rest); return f == null ? m : `${a}="${f}"`; })
+    .replace(/https:\/\/yourhome\.asia\/([^"\s<>'\\)]*)/g, (m, rest) => { const f = ccFix(rest); return f == null ? m : ORIGIN + f; });
+}
 const SB_URL = 'https://uuzevmbfcxtvjuguiygy.supabase.co';
 const SB_KEY = 'sb_publishable__Q20CYCQEZ3YzjiEeqpxkQ_W4dW-i34';   // publishable key (same as app.js) – RLS decides what it may read
 const PHONE = '+855 96 306 8590';
@@ -154,4 +170,4 @@ function landings(list) {
   return out;
 }
 
-module.exports = { slugify, DEAL_SEG, TYPE_PLURAL, landings, typeSeg, ORIGIN, SITE, PHONE, EMAIL, esc, sb, LCOLS, listingPath, listingSlug, listingName, typeName, place, money, per, photoAlt, title, desc, img, crumbs, render, cards, body, shell };
+module.exports = { CC, CC_URL, ccPath, prefixHtml, slugify, DEAL_SEG, TYPE_PLURAL, landings, typeSeg, ORIGIN, SITE, PHONE, EMAIL, esc, sb, LCOLS, listingPath, listingSlug, listingName, typeName, place, money, per, photoAlt, title, desc, img, crumbs, render, cards, body, shell };

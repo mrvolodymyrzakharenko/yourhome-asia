@@ -27,7 +27,7 @@ async function tg(method, body) {
 }
 
 function caption(l) {
-  const url = S.ORIGIN + S.listingPath(l) + '?utm_source=telegram&utm_medium=channel';
+  const url = S.CC_URL + S.listingPath(l) + '?utm_source=telegram&utm_medium=channel';
   const facts = [l.bedrooms === 0 ? 'Studio' : l.bedrooms > 0 ? `🛏 ${l.bedrooms} bed` : '', l.bathrooms > 0 ? `🛁 ${l.bathrooms} bath` : '', l.area_m2 > 0 ? `📐 ${l.area_m2} m²` : ''].filter(Boolean).join(' · ');
   const price = l.price > 0 ? (l.price_period === 'other' && l.period_note ? `${S.money(l.price)} ${l.period_note}` : S.money(l.price) + S.per(l)) : 'Price on request';
   const lines = [
@@ -130,7 +130,7 @@ async function sendAlerts() {
         await send(a, l.id, chat, {
           text: ('🔔 <b>New listing for your alert</b>\n\n' + c.text.replace(/utm_medium=channel/g, 'utm_medium=alert')).slice(0, 1000),
           photo: ((l.photos || []).find(p => /^https:\/\//.test(p)) && S.img((l.photos || []).find(p => /^https:\/\//.test(p)), 1200)) || null,
-          kb: { inline_keyboard: [[{ text: '👀 View listing', url }], [{ text: '🔕 Manage alerts', url: S.ORIGIN + '/account' }]] },
+          kb: { inline_keyboard: [[{ text: '👀 View listing', url }], [{ text: '🔕 Manage alerts', url: S.CC_URL + '/account' }]] },
         });
       }
     }
@@ -155,7 +155,7 @@ async function sendAlerts() {
           const text = ['📩 <b>New message about your listing</b>', `🏠 ${esc(S.listingName(l))} – ${esc(S.place(l))}`, '',
             `👤 ${esc(String(i.name || 'Visitor').slice(0, 80))}`, i.contact ? `☎️ ${esc(String(i.contact).slice(0, 80))}` : '',
             i.message ? `\n💬 ${esc(String(i.message).slice(0, 500))}` : ''].filter(Boolean).join('\n');
-          await send(a, i.id, chat, { text, kb: { inline_keyboard: [[{ text: '📬 Open in my dashboard', url: S.ORIGIN + '/account?tab=messages&m=' + i.id }]] } });
+          await send(a, i.id, chat, { text, kb: { inline_keyboard: [[{ text: '📬 Open in my dashboard', url: S.CC_URL + '/account?tab=messages&m=' + i.id }]] } });
         }
       }
     }
@@ -194,7 +194,7 @@ module.exports = async (req, res) => {
         '🏠 Apartments, condos, houses, villas and rooms for rent and sale all over Cambodia – Phnom Penh, Siem Reap, Sihanoukville, Battambang and more.', '',
         '🆕 Every new listing on www.yourhome.asia appears here automatically – with photos, price and a direct link to the owner or agent.', '',
         '➕ Owners and agents: post your property for free.', '', '#Cambodia #PhnomPenh #ForRent #ForSale'].join('\n');
-      const reply_markup = { inline_keyboard: [[{ text: '🔎 Browse listings', url: S.ORIGIN + '/?utm_source=telegram&utm_medium=channel' }], [{ text: '➕ Post your listing – free', url: S.ORIGIN + '/post?utm_source=telegram&utm_medium=channel' }]] };
+      const reply_markup = { inline_keyboard: [[{ text: '🔎 Browse listings', url: S.CC_URL + '?utm_source=telegram&utm_medium=channel' }], [{ text: '➕ Post your listing – free', url: S.CC_URL + '/post?utm_source=telegram&utm_medium=channel' }]] };
       const r = await tg('sendMessage', { chat_id: CHANNEL, text, parse_mode: 'HTML', reply_markup, link_preview_options: { is_disabled: true } });
       if (!r.ok) { await rest('yh_channel_meta?key=eq.welcome', { method: 'DELETE' }); res.statusCode = 502; res.setHeader('Content-Type', 'text/plain; charset=utf-8'); return res.end('Telegram said: ' + (r.description || 'error') + '\n' + (r.error_code === 404 || r.error_code === 401 ? 'The bot token is wrong or was revoked: copy the CURRENT token from @BotFather → /mybots → @yourhomeasiabot → API Token into Vercel TELEGRAM_BOT_TOKEN, then Redeploy.' : '(Is @yourhomeasiabot an admin of ' + CHANNEL + ' with "Post messages"?)')); }
       const pin = await tg('pinChatMessage', { chat_id: CHANNEL, message_id: r.result.message_id, disable_notification: true });
@@ -213,7 +213,7 @@ module.exports = async (req, res) => {
       const claimed = await rest('yh_channel_posts?on_conflict=listing_id,chat', { method: 'POST', headers: { Prefer: 'resolution=ignore-duplicates,return=representation' }, body: JSON.stringify({ listing_id: l.id, chat: CHANNEL }) });
       if (!claimed || !claimed.length) continue;
       const { text, url } = caption(l);
-      const reply_markup = { inline_keyboard: [[{ text: '👀 View listing', url }], [{ text: '➕ Post your listing – free', url: S.ORIGIN + '/post?utm_source=telegram&utm_medium=channel' }]] };
+      const reply_markup = { inline_keyboard: [[{ text: '👀 View listing', url }], [{ text: '➕ Post your listing – free', url: S.CC_URL + '/post?utm_source=telegram&utm_medium=channel' }]] };
       const photo = (l.photos || []).find(p => /^https:\/\//.test(p));
       let r = photo ? await tg('sendPhoto', { chat_id: CHANNEL, photo: S.img(photo, 1200), caption: text, parse_mode: 'HTML', reply_markup }) : null;
       if (!r || !r.ok) r = await tg('sendMessage', { chat_id: CHANNEL, text, parse_mode: 'HTML', reply_markup, link_preview_options: { url, prefer_large_media: true } });

@@ -17,7 +17,7 @@ const crypto = require('crypto');
 const S = require('./_seo');
 const X = require('./_tgx');
 
-const ORIGIN = 'https://yourhome.asia';
+const ORIGIN = 'https://yourhome.asia/cambodia';   // country folder (owner, 2026-12-09) – every site link points under /cambodia
 const CHANNEL = X.CHANNEL;
 const SB_URL = X.SB_URL;
 const token = X.token, key = X.key, tg = X.tg, rest = X.rest, rpc = X.rpc, esc = X.esc, tr = X.tr;
@@ -42,7 +42,7 @@ function menu(lg) {
   return { inline_keyboard: [
     [{ text: tr(lg, 'rent'), callback_data: 's:rent' }, { text: tr(lg, 'daily'), callback_data: 's:daily' }, { text: tr(lg, 'buy'), callback_data: 's:sale' }, { text: tr(lg, 'rooms'), callback_data: 's:room' }],
     [{ text: tr(lg, 'post'), callback_data: 'post' }],
-    [{ text: tr(lg, 'alerts'), url: ORIGIN + '/account' }, { text: tr(lg, 'channel'), url: 'https://t.me/' + CHANNEL.slice(1) }, { text: tr(lg, 'site'), url: ORIGIN + '/?utm_source=telegram&utm_medium=bot' }],
+    [{ text: tr(lg, 'alerts'), url: ORIGIN + '/account' }, { text: tr(lg, 'channel'), url: 'https://t.me/' + CHANNEL.slice(1) }, { text: tr(lg, 'site'), url: ORIGIN + '?utm_source=telegram&utm_medium=bot' }],
   ] };
 }
 

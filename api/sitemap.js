@@ -6,7 +6,7 @@ const blogPosts = () => { for (const f of [path.join(process.cwd(), 'blog.json')
 
 const STATIC = ['/', '/rent', '/buy', '/rooms', '/daily', '/projects', '/agents', '/partners', '/about', '/how-it-works', '/safety', '/faq', '/support', '/terms', '/privacy', '/blog'];
 const day = d => d ? new Date(d).toISOString().slice(0, 10) : null;
-const url = (p, lm) => `<url><loc>${S.esc(S.ORIGIN + p)}</loc>${lm ? `<lastmod>${lm}</lastmod>` : ''}</url>`;
+const url = (p, lm) => `<url><loc>${S.esc(S.ORIGIN + S.ccPath(p))}</loc>${lm ? `<lastmod>${lm}</lastmod>` : ''}</url>`;
 
 module.exports = async (req, res) => {
   const [ls, ags, prs] = await Promise.all([

@@ -146,7 +146,7 @@ function gate(email) {
     ${email ? `<p>You are signed in as <b>${esc(email)}</b>. This is not the admin account.</p><button class="agbtn" id="agSw">${GICON}Switch to the admin Google account</button>`
       : `<p>Admin panel of yourhome.asia. Sign in with the admin Google account.</p><button class="agbtn" id="agG">${GICON}Sign in with Google</button>`}
     <a class="aglink" href="#/">${I.back} Back to the site</a></div></div>`;
-  const google = async () => { const { error } = await C.sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + '/admin', queryParams: { prompt: 'select_account' } } }); if (error) C.toast('Error: ' + error.message); };
+  const google = async () => { const { error } = await C.sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + YH.CC + '/admin', queryParams: { prompt: 'select_account' } } }); if (error) C.toast('Error: ' + error.message); };
   const g = $('agG'); if (g) g.onclick = google;
   const sw = $('agSw'); if (sw) sw.onclick = async () => { await C.sb.auth.signOut(); google(); };
 }

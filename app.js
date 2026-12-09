@@ -1132,7 +1132,7 @@ function viewLogin(next) {
     <div class="sep">${t('or')}</div>
     <form id="mform" class="form"><input type="email" name="email" placeholder="${esc(t('email'))}" required><button class="btn blue wide">${t('sendLink')}</button></form></div></div>`;
   store.set('yh_next', next || 'account');
-  const redirectTo = location.origin + '/';
+  const redirectTo = location.origin + YH.CC;
   document.getElementById('tgbtn').onclick = () => { location.href = '/api/tg-start'; };
   document.getElementById('gbtn').onclick = async () => { const { error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo } }); if (error) toast(t('error') + error.message); };
   document.getElementById('mform').onsubmit = async e => {
@@ -1344,7 +1344,7 @@ async function setRole(role, terms, kind) {
 // (then Owner / Agent / Agency), REQUIRED Terms tick, Continue. Opens on sign-in on any page and on the dashboard.
 const needsRole = () => { const m = user?.user_metadata || {}; return !!user && (!['seeker', 'advertiser'].includes(m.role) || !m.terms_accepted_at); };
 function rolePopup(onDash) {
-  if (!needsRole() || document.querySelector('.rpop') || /^\/admin/.test(location.pathname)) return;   // never over the admin page (owner, 2026-11-25)
+  if (!needsRole() || document.querySelector('.rpop') || /^(\/cambodia)?\/admin/.test(location.pathname)) return;   // never over the admin page (owner, 2026-11-25)
   const m = user.user_metadata || {};
   let pick = m.role === 'seeker' ? 'seeker' : m.role === 'advertiser' ? 'advertiser' : '', kind = ['owner', 'agent', 'agency'].includes(m.adv_kind) ? m.adv_kind : 'owner';
   const w = document.createElement('div'); w.className = 'rpop'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true');
@@ -1819,7 +1819,7 @@ PT.init({ sb, app, t, esc, toast, digits, lang: () => lang });
 BL.init({ app, esc, t, lang: () => lang });
 // ADMIN DASHBOARD (owner, 2026-11-25) – admin.js loads only when /admin is opened
 let ADMP = null;
-const adminMod = () => ADMP || (ADMP = import('./admin.js?v=7').then(m => { m.init({ sb, app, esc, toast, qs, tgHandle, digits, imgSrc, money, priceSuffix, viewLogin, user: () => user, listingHref: l => '#/l/' + l.id, tgChannel: () => TG_CHANNEL, signOut: async () => { await sb.auth.signOut(); store.set('yh_next', 'admin'); viewLogin('admin'); } }); return m; }));
+const adminMod = () => ADMP || (ADMP = import('./admin.js?v=8').then(m => { m.init({ sb, app, esc, toast, qs, tgHandle, digits, imgSrc, money, priceSuffix, viewLogin, user: () => user, listingHref: l => '#/l/' + l.id, tgChannel: () => TG_CHANNEL, signOut: async () => { await sb.auth.signOut(); store.set('yh_next', 'admin'); viewLogin('admin'); } }); return m; }));
 const toggleSave = id => { let s = saved(); const on = !s.includes(id); s = on ? [id, ...s] : s.filter(x => x !== id); if (on) track({ id, status: 'active' }, 'save'); store.set('yh_saved', s.slice(0, 200)); document.querySelectorAll(`[data-save="${id}"]`).forEach(b => { b.classList.toggle('on', on);  }); return on; };
 POP.init({ sb, t, esc, money, priceSuffix, addrRows, tgHandle, digits, track, toast, facts: detailFacts, listingExtras: l => AG.listingExtras(l), isSaved, toggleSave, skipRoute: () => { skipNext = true; setTimeout(() => { skipNext = false; }, 400); }, route: () => route() });
 window.addEventListener('hashchange', () => { if (skipNext) { skipNext = false; return; } route(); });
@@ -1877,8 +1877,8 @@ document.getElementById('menuBtn')?.addEventListener('click', () => {
 });
 if (location.search.includes('code=')) history.replaceState(null, '', location.pathname);
 const next0 = user && store.get('yh_next', null);
-if (next0 && location.pathname === '/') { store.set('yh_next', null); go('#/' + next0); } else route();
-if (user) setTimeout(() => rolePopup(/^\/account|^\/my/.test(location.pathname)), 600);
+if (next0 && YH.ccStrip(location.pathname) === '/') { store.set('yh_next', null); go('#/' + next0); } else route();
+if (user) setTimeout(() => rolePopup(/^\/account|^\/my/.test(YH.ccStrip(location.pathname))), 600);
 
 // PHONE CARD NAME + ADDRESS FILL THE ROW (owner, 2026-11-24 20:12: "elejétől a végéig legyen, és a cím vele azonos szélességű"):
 // on phones "Apartment for rent in BKK1" and "Phnom Penh, <address>" are sized so each runs from the left edge to the right

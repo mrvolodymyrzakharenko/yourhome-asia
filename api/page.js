@@ -299,16 +299,19 @@ module.exports = async (req, res) => {
   p = ('/' + p.replace(/^\/+/, '')).replace(/\/+$/, '') || '/';
   url.searchParams.delete('p');
   const q = url.searchParams.toString();
+  // COUNTRY FOLDER (owner, 2026-12-09): everything lives under /cambodia – "/" and every old address → 301 /cambodia/… (query kept)
+  if (p !== S.CC && !p.startsWith(S.CC + '/')) { res.statusCode = 301; res.setHeader('Location', S.ccPath(p) + (q ? '?' + q : '')); res.setHeader('Cache-Control', 'public, max-age=3600'); return res.end(); }
+  p = p.slice(S.CC.length) || '/';
   // addresses people type by hand that are not our real ones → 301 to the real page (never a 404)
   const ALIASES = { '/listings': '/search', '/listing': '/search', '/homes': '/search', '/map': '/search?view=map', '/experts': '/agents', '/how': '/how-it-works', '/login': '/account', '/signin': '/account', '/dashboard': '/account', '/contact': '/support', '/partner': '/partners', '/project': '/projects', '/agent': '/agents' };
-  if (ALIASES[p]) { const to = ALIASES[p]; res.statusCode = 301; res.setHeader('Location', to + (q ? (to.includes('?') ? '&' : '?') + q : '')); res.setHeader('Cache-Control', 'public, max-age=3600'); return res.end(); }
+  if (ALIASES[p]) { const to = ALIASES[p]; res.statusCode = 301; res.setHeader('Location', S.ccPath(to) + (q ? (to.includes('?') ? '&' : '?') + q : '')); res.setHeader('Cache-Control', 'public, max-age=3600'); return res.end(); }
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
   try {
     const p0 = p.split('/').filter(Boolean)[0] || '';
     const [page0, pre, ft] = await Promise.all([build(p, q), PRE_PAGES.has(p0) ? preData().catch(() => null) : null, footerLinks().catch(() => null)]);
     let page = page0;
     if (page && pre && !page.status) page.pre = pre;
-    if (page && page.redirect) { res.statusCode = 301; res.setHeader('Location', page.redirect); return res.end(); }
+    if (page && page.redirect) { res.statusCode = 301; res.setHeader('Location', S.ccPath(page.redirect)); return res.end(); }
     if (!page) page = { status: 404, noindex: true, path: p, title: 'This page is currently unavailable | YourHome Cambodia', desc: 'The page you are looking for is not available. Search homes for rent and sale in Cambodia or contact our team.', body: body('This page is currently unavailable', 'The address may have changed, or the page was removed.', '<p><a href="/support">Contact our team</a> · <a href="/">Back to home</a></p>') };
     res.statusCode = page.status || 200;
     if (page.noindex) res.setHeader('X-Robots-Tag', 'noindex, follow');
@@ -317,10 +320,10 @@ module.exports = async (req, res) => {
     // time (max-age=0, must-revalidate); only Vercel's edge keeps its short cache (Vercel-CDN-Cache-Control – emptied on every deploy).
     res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
     res.setHeader('Vercel-CDN-Cache-Control', page.status ? 'max-age=60' : page.pre ? 'max-age=30, stale-while-revalidate=120' : 'max-age=300, stale-while-revalidate=86400');
-    return res.end(fillFooter(render(page), ft));
+    return res.end(S.prefixHtml(fillFooter(render(page), ft)));
   } catch (err) {
     console.error('page', p, err && err.message);
     res.statusCode = 200; res.setHeader('Cache-Control', 'no-store');
-    try { return res.end(S.shell()); } catch (_) { res.statusCode = 500; return res.end('Temporary error'); }
+    try { return res.end(S.prefixHtml(S.shell())); } catch (_) { res.statusCode = 500; return res.end('Temporary error'); }
   }
 };

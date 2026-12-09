@@ -163,7 +163,7 @@ function shut() {
 export function close() {
   if (!dlg || dlg.hidden) return;
   if (pushed) { history.back(); return; }            // popstate closes it
-  shut(); C.skipRoute(); history.replaceState(null, '', '/'); if (!document.querySelector('.hero')) C.route();
+  shut(); C.skipRoute(); history.replaceState(null, '', YH.CC); if (!document.querySelector('.hero')) C.route();
 }
 function toast(s) { const el = dlg.querySelector('.apm-toast'); el.textContent = s; el.classList.add('on'); clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove('on'), 2200); }
 function copy(u) {

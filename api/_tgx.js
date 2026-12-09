@@ -285,7 +285,7 @@ const tr = (lang, k, v) => String((T[lang] || T.en)[k] ?? T.en[k] ?? k).replace(
 // ---------- shared listing caption ----------
 function priceText(l) { return l.price > 0 ? (l.price_period === 'other' && l.period_note ? `${S.money(l.price)} ${l.period_note}` : S.money(l.price) + S.per(l)) : 'Price on request'; }
 function caption(l, medium) {
-  const url = S.ORIGIN + S.listingPath(l) + '?utm_source=telegram&utm_medium=' + (medium || 'channel');
+  const url = S.CC_URL + S.listingPath(l) + '?utm_source=telegram&utm_medium=' + (medium || 'channel');
   const facts = [l.bedrooms === 0 ? 'Studio' : l.bedrooms > 0 ? `🛏 ${l.bedrooms} bed` : '', l.bathrooms > 0 ? `🛁 ${l.bathrooms} bath` : '', l.area_m2 > 0 ? `📐 ${l.area_m2} m²` : ''].filter(Boolean).join(' · ');
   const lines = [`🏠 <b>${esc(S.listingName(l))}</b>`, `📍 ${esc(S.place(l))}`, `💰 <b>${esc(priceText(l))}</b>`, facts && esc(facts),
     l.title ? `\n${esc(String(l.title).slice(0, 140))}` : '',
@@ -340,7 +340,7 @@ async function adminFeed() {
   let n = 0;
   for (const e of rows) for (const c of chats) {
     const r = await tg('sendMessage', { chat_id: c, text: `<b>${esc(e.title)}</b>\n${esc(e.body || '')}`.slice(0, 3800), parse_mode: 'HTML', link_preview_options: { is_disabled: true },
-      reply_markup: { inline_keyboard: [[{ text: e.kind === 'listing' ? '👀 Open listing' : '🛡 Open admin', url: S.ORIGIN + (e.open || '/admin') }]] } });
+      reply_markup: { inline_keyboard: [[{ text: e.kind === 'listing' ? '👀 Open listing' : '🛡 Open admin', url: S.CC_URL + (e.open || '/admin') }]] } });
     if (r.ok) n++;
   }
   return { sent: n };
@@ -366,7 +366,7 @@ async function agentChannels() {
     if (!chat || bad.has(chat) || done.has(l.id + '|' + chat)) continue;
     const claimed = await rest('yh_channel_posts?on_conflict=listing_id,chat', { method: 'POST', headers: { Prefer: 'resolution=ignore-duplicates,return=representation' }, body: JSON.stringify({ listing_id: l.id, chat }) });
     if (!claimed || !claimed.length) continue;
-    const r = await sendListing(chat, l, [[{ text: '🏠 More homes on yourhome.asia', url: S.ORIGIN + '/?utm_source=telegram&utm_medium=agent_channel' }]], 'agent_channel');
+    const r = await sendListing(chat, l, [[{ text: '🏠 More homes on yourhome.asia', url: S.CC_URL + '?utm_source=telegram&utm_medium=agent_channel' }]], 'agent_channel');
     if (r.ok) { await rest(`yh_channel_posts?listing_id=eq.${l.id}&chat=eq.${encodeURIComponent(chat)}`, { method: 'PATCH', body: JSON.stringify({ message_id: r.result.message_id, error: null }) }); n++; continue; }
     // not posted (bot not admin yet, channel renamed…): give the claim back so it is tried again once the agent fixes it; skip the
     // rest of this channel in this run (one Telegram call per broken channel every 10 min)
@@ -409,7 +409,7 @@ async function reminders() {
     const lg = langOf(langs.get(chat));
     const s = `${esc(S.listingName(l))}\n📍 ${esc(S.place(l))} · 💰 ${esc(priceText(l))}`;
     const r = await tg('sendMessage', { chat_id: chat, text: tr(lg, 'still', { s }), parse_mode: 'HTML', link_preview_options: { is_disabled: true },
-      reply_markup: { inline_keyboard: [[{ text: tr(lg, 'yes'), callback_data: 'ok:' + l.id }], [{ text: tr(lg, 'gone'), callback_data: 'gone:' + l.id }], [{ text: '👀 ' + S.listingName(l).slice(0, 40), url: S.ORIGIN + S.listingPath(l) }]] } });
+      reply_markup: { inline_keyboard: [[{ text: tr(lg, 'yes'), callback_data: 'ok:' + l.id }], [{ text: tr(lg, 'gone'), callback_data: 'gone:' + l.id }], [{ text: '👀 ' + S.listingName(l).slice(0, 40), url: S.CC_URL + S.listingPath(l) }]] } });
     if (r.ok) n++;
   }
   return { due: list.length, asked: n };
@@ -437,7 +437,7 @@ async function priceDrops() {
       const claimed = await rest('yh_alert_sends?on_conflict=alert_id,ref_id', { method: 'POST', headers: { Prefer: 'resolution=ignore-duplicates,return=representation' }, body: JSON.stringify({ alert_id: a.id, ref_id: ref, chat_id: chat }) });
       if (!claimed || !claimed.length) continue;
       const head = tr('en', 'drop', { old: S.money(d.old_price), new: S.money(d.new_price) });
-      const r = await sendListing(chat, l, [[{ text: '🔕 Manage alerts', url: S.ORIGIN + '/account' }]], 'price_drop', head);
+      const r = await sendListing(chat, l, [[{ text: '🔕 Manage alerts', url: S.CC_URL + '/account' }]], 'price_drop', head);
       await rest(`yh_alert_sends?alert_id=eq.${a.id}&ref_id=eq.${ref}`, { method: 'PATCH', body: JSON.stringify({ ok: !!r.ok, error: r.ok ? null : String(r.description || '').slice(0, 300) }) });
       if (r.ok) n++;
     }
@@ -453,10 +453,10 @@ async function digest() {
   const list = await rest(`yh_listings?select=${LCOLS}&status=eq.active&is_demo=eq.false&created_at=gte.${iso(now.getTime() - 864e5)}&order=created_at.desc&limit=12`) || [];
   if (list.length < 3) return { today: list.length, skipped: 'fewer than 3' };
   if (!(await claimKey('digest:' + day, String(list.length)))) return { done: true };
-  const lines = list.slice(0, 10).map((l, i) => `${i + 1}. <a href="${esc(S.ORIGIN + S.listingPath(l) + '?utm_source=telegram&utm_medium=digest')}">${esc(S.listingName(l))}</a> – ${esc(l.district || l.city || 'Phnom Penh')} · <b>${esc(priceText(l))}</b>`);
+  const lines = list.slice(0, 10).map((l, i) => `${i + 1}. <a href="${esc(S.CC_URL + S.listingPath(l) + '?utm_source=telegram&utm_medium=digest')}">${esc(S.listingName(l))}</a> – ${esc(l.district || l.city || 'Phnom Penh')} · <b>${esc(priceText(l))}</b>`);
   const text = [`🗓 <b>Today's new homes on www.yourhome.asia</b> (${list.length >= 12 ? '12+' : list.length})`, '', ...lines, '', '#Cambodia #NewListings'].join('\n');
   const r = await tg('sendMessage', { chat_id: CHANNEL, text, parse_mode: 'HTML', link_preview_options: { is_disabled: true },
-    reply_markup: { inline_keyboard: [[{ text: '🔎 See all new homes', url: S.ORIGIN + '/search?sort=new&utm_source=telegram&utm_medium=digest' }], [{ text: '➕ Post your listing – free', url: S.ORIGIN + '/post?utm_source=telegram&utm_medium=digest' }]] } });
+    reply_markup: { inline_keyboard: [[{ text: '🔎 See all new homes', url: S.CC_URL + '/search?sort=new&utm_source=telegram&utm_medium=digest' }], [{ text: '➕ Post your listing – free', url: S.CC_URL + '/post?utm_source=telegram&utm_medium=digest' }]] } });
   return { posted: !!r.ok, n: list.length, err: r.ok ? undefined : r.description };
 }
 

@@ -228,7 +228,7 @@ export async function viewAgent(slug) {
     <div class="bh"><h2>${tx('activeListings', { n: (list || []).length })}</h2></div>
     ${(list || []).length ? `<div class="grid">${list.map(C.card).join('')}</div>` : `<div class="empty">${tx('noListingsYet')}</div>`}
   </div>`;
-  document.getElementById('agShare').onclick = async () => { const u = location.origin + '/#/agent/' + a.slug; try { await navigator.clipboard.writeText(u); C.toast(tx('copied')); } catch { prompt('', u); } };
+  document.getElementById('agShare').onclick = async () => { const u = location.origin + YH.CC + '/agent/' + a.slug; try { await navigator.clipboard.writeText(u); C.toast(tx('copied')); } catch { prompt('', u); } };
 }
 
 // ---------- Agents & agencies list ----------
@@ -308,7 +308,7 @@ function form(el, a, hasOthers) {
     <div class="row"><label>${tx('fullName')} *<input name="name" required minlength="2" maxlength="80" value="${C.esc(a.name || '')}"></label>
       <label>${tx('kind')}<select name="kind">${['agent', 'agency', 'owner'].map(k => `<option value="${k}" ${a.kind === k ? 'selected' : ''}>${tx('k_' + k)}</option>`).join('')}</select></label></div>
     <div class="row"><label>${tx('company')}<input name="company" maxlength="100" value="${C.esc(a.company || '')}"></label>
-      <label>${tx('pageAddr')}<div class="ag-slug"><span>yourhome.asia/#/agent/</span><input name="slug" maxlength="60" value="${C.esc(a.slug || '')}" placeholder="your-name"></div></label></div>
+      <label>${tx('pageAddr')}<div class="ag-slug"><span>yourhome.asia/cambodia/agent/</span><input name="slug" maxlength="60" value="${C.esc(a.slug || '')}" placeholder="your-name"></div></label></div>
     <label>${tx('bio')}<textarea name="bio" maxlength="3000" placeholder="${C.esc(tx('bioPh'))}">${C.esc(a.bio || '')}</textarea></label>
     <label>${tx('languages')}${chk('languages', LANG_OPTS, a.languages || [])}</label>
     <label>${tx('areas')}${chk('areas', C.DISTRICTS, a.areas || [])}</label>

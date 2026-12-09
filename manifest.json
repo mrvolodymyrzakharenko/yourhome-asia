@@ -1,7 +1,7 @@
 {
   "name": "YourHome.asia",
   "short_name": "YourHome",
-  "start_url": "/",
+  "start_url": "/cambodia",
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#032EA1",

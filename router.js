@@ -8,6 +8,18 @@
 // Every <a href="#/…"> the app draws is rewritten to its clean path (crawlable), and clicks on internal links are handled
 // here (same tab, no reload). Loaded first, before every other script (index.html).
 (function () {
+  // COUNTRY FOLDER (owner, 2026-12-09: "a www.yourhome.asia/cambodia/ alá rakj mindent"): every page address starts with /cambodia
+  // (/cambodia · /cambodia/rent · /cambodia/listing/…). The app keeps thinking in "/rent" / "#/rent": toPath() adds the folder,
+  // toHash() strips it, and every site link drawn anywhere (href="/…") gets it. Files (a dot), /api and /auth never do.
+  var CC = '/cambodia';
+  function ccAdd(p) {
+    p = String(p || '/');
+    if (p.charAt(0) !== '/' || p.charAt(1) === '/') return p;
+    var pth = p.split(/[?#]/)[0];
+    if (pth === CC || pth.indexOf(CC + '/') === 0 || /\./.test(pth) || /^\/(api|auth)(\/|$)/.test(pth)) return p;
+    return pth === '/' ? CC + p.slice(1) : CC + p;
+  }
+  function ccStrip(pathname) { pathname = String(pathname || '/'); return pathname === CC ? '/' : pathname.indexOf(CC + '/') === 0 ? pathname.slice(CC.length) : pathname; }
   var DEAL_PATH = { rent: '/rent', sale: '/buy', room: '/rooms', daily: '/daily' };
   var PATH_DEAL = { rent: 'rent', buy: 'sale', rooms: 'room', daily: 'daily' };
   var ALIAS = { experts: 'agents', how: 'how-it-works' };
@@ -30,11 +42,11 @@
     var place = l.district || l.city || 'phnom penh';
     return slugify(beds + type + ' ' + deal + ' in ' + place);
   }
-  function listingPath(l) { var s = listingSlug(l); return '/listing/' + encodeURIComponent(l.id) + (s ? '-' + s : ''); }
+  function listingPath(l) { var s = listingSlug(l); return CC + '/listing/' + encodeURIComponent(l.id) + (s ? '-' + s : ''); }
 
   function toPath(h) {
     h = String(h || '');
-    if (h.charAt(0) === '/') return h;
+    if (h.charAt(0) === '/') return ccAdd(h);
     if (h.indexOf('#/') !== 0) return h;
     var s = h.slice(1), qi = s.indexOf('?');
     var path = qi < 0 ? s : s.slice(0, qi), q = new URLSearchParams(qi < 0 ? '' : s.slice(qi + 1));
@@ -53,10 +65,10 @@
     }
     else path = '/' + parts.join('/');
     var qs = q.toString();
-    return path + (qs ? '?' + qs : '');
+    return ccAdd(path + (qs ? '?' + qs : ''));
   }
   function toHash(pathname, search) {
-    var parts = String(pathname || '/').split('/').filter(Boolean).map(function (p) { try { return decodeURIComponent(p); } catch (e) { return p; } });
+    var parts = ccStrip(pathname).split('/').filter(Boolean).map(function (p) { try { return decodeURIComponent(p); } catch (e) { return p; } });
     var q = new URLSearchParams(search || '');
     var path;
     if (parts[0] === 'listing' && parts[1]) { var m = parts[1].match(ID_RE); path = '/l/' + (m ? m[1] : parts[1]); }
@@ -104,8 +116,9 @@
   // every "#/…" href drawn by the app becomes a real, crawlable address
   function fix(root) {
     if (root.nodeType !== 1) return;
-    if (root.matches && root.matches('a[href^="#/"]')) root.setAttribute('href', toPath(root.getAttribute('href')));
-    if (root.querySelectorAll) { var l = root.querySelectorAll('a[href^="#/"]'); for (var i = 0; i < l.length; i++) l[i].setAttribute('href', toPath(l[i].getAttribute('href'))); }
+    var one = function (a) { var hr = a.getAttribute('href'), n = hr.indexOf('#/') === 0 ? toPath(hr) : ccAdd(hr); if (n !== hr) a.setAttribute('href', n); };
+    if (root.matches && root.matches('a[href^="#/"], a[href^="/"]')) one(root);
+    if (root.querySelectorAll) { var l = root.querySelectorAll('a[href^="#/"], a[href^="/"]'); for (var i = 0; i < l.length; i++) one(l[i]); }
   }
   new MutationObserver(function (ms) {
     for (var i = 0; i < ms.length; i++) {
@@ -116,5 +129,5 @@
   }).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['href'] });
   if (document.readyState !== 'loading') fix(document.body); else document.addEventListener('DOMContentLoaded', function () { fix(document.body); });
 
-  window.YH = { h: h, go: go, toPath: toPath, toHash: toHash, slugify: slugify, listingSlug: listingSlug, listingPath: listingPath };
+  window.YH = { CC: CC, ccAdd: ccAdd, ccStrip: ccStrip, h: h, go: go, toPath: toPath, toHash: toHash, slugify: slugify, listingSlug: listingSlug, listingPath: listingPath };
 })();

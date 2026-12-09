@@ -144,3 +144,10 @@ html:lang(ko) .hero h1,html:lang(ko) .hero h1 em{font-weight:700;letter-spacing:
 /* Divider exactly halfway (owner, 2026-12-09 07:51: "egyenlő távolságra, húzd balra… Property in Cambodia legyen piros") */
 @media (min-width:721px){.hdr .hdr-tag{margin-left:0!important;padding-left:10px!important}}
 .brand-s{color:#E00025}
+/* PHONES (owner, 2026-12-09 07:52: "két soros de nagyobb betű, vízszintesen és függőlegesen középre"): two lines, 15px / 600, centred */
+@media (max-width:720px){
+  .hdr .logo-w{display:flex;align-items:center;justify-content:center;align-self:stretch}
+  .hdr .brand-s{max-width:96px;font-size:15px;font-weight:600;line-height:1.15;text-align:center;letter-spacing:-.02em}
+}
+@media (max-width:379px){.hdr .brand-s{max-width:86px;font-size:13.5px}}
+@media (max-width:720px){html[lang=ru] .hdr .brand-s{font-size:13px;max-width:100px}html[lang=km] .hdr .brand-s{font-size:13px;max-width:110px;line-height:1.3}}

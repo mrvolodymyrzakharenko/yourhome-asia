@@ -297,10 +297,11 @@ never touch the Study tables. When a new standing rule is agreed with the owner,
   the .hero h1 letters (from the CSS size, min 16px) until the text fits its width – checked in all 12 languages at 360/390/768/1366.
 - HERO TITLE WEIGHT (owner, 2026-11-26 16:47, Russian: "ez túl vastag"): Plus Jakarta Sans has no Cyrillic/Khmer/CJK/Thai/Hangul, so
   ru · km · zh · th · ko show a system font – there the hero H1 (and its red word) is 700, not 800 (end of fonts.css). EN/FR/VI keep 800.
-- HEADER WORDMARK (owner, 2026-12-09: "vedd ki a logót és írd ki Cambodia – többi marad" → picked "szöveg + Cambodia"): the HEADER
-  shows no logo image any more – a.logo.logo-w with span.brand-t: "YourHome" royal blue + ".asia" red (800, PC 22px, tablets 19px,
-  phones 16px, ≤379px 14.5px) and under it "CAMBODIA" spaced capitals, blue, centred. The footer keeps /logo.png; favicon unchanged.
-  The old phone min-width:146px on .hdr .logo does not apply to it (fonts.css end). Class .logo-t was already taken (styles.css).
+- HEADER TEXT INSTEAD OF THE LOGO (owner, 2026-12-09 07:45: the YourHome.asia wordmark was "fos" → picked "csak szöveg, logó nélkül"):
+  the HEADER shows NO logo – a.logo.logo-w holds span.brand-s "Property in Cambodia" (key brandTag, 8 languages, end of i18n.js) in the
+  SAME letters as the tagline (13px / 500 grey), then the divider + tagline: "Property in Cambodia | Rent, buy and sell property in
+  Cambodia." Phones: the text wraps to two lines (12px, max 92px). The footer keeps /logo.png; favicon unchanged. (.brand-t wordmark
+  CSS in fonts.css is unused; class .logo-t is taken in styles.css.)
 - HEADER TAGLINE (owner, 2026-12-09: "írd ki ezt a logó mellé és vedd ki a tartalomból pc és tab nézetben"): on PC + tablet (>720px)
   the heroSub line ("Rent, buy and sell property in Cambodia.", 8 languages) sits right after the logo (span.hdr-tag data-i18n,
   thin divider left, 13px / 500 grey, one line on wide screens, wraps to two on tablets) and the hero line under the title is

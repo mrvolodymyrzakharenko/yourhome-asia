@@ -521,3 +521,8 @@ for (const k of Object.keys(SB)) T[k] = Object.assign(T[k] || {}, SB[k]); }
   vi: { ct_callO: 'Gọi cho chủ nhà', ct_callA: 'Gọi cho môi giới', ct_waO: 'Liên hệ chủ nhà qua WhatsApp', ct_waA: 'Liên hệ môi giới qua WhatsApp', ct_tgO: 'Liên hệ chủ nhà qua Telegram', ct_tgA: 'Liên hệ môi giới qua Telegram' },
   ko: { ct_callO: '집주인에게 전화', ct_callA: '중개인에게 전화', ct_waO: 'WhatsApp으로 집주인에게 연락', ct_waA: 'WhatsApp으로 중개인에게 연락', ct_tgO: 'Telegram으로 집주인에게 연락', ct_tgA: 'Telegram으로 중개인에게 연락' } };
   for (const k of Object.keys(CT)) T[k] = Object.assign(T[k] || {}, CT[k]); }
+// HEADER TEXT INSTEAD OF THE LOGO (owner, 2026-12-09: "Property in Cambodia | Rent, buy and sell property in Cambodia.")
+{ const BP = { en:{brandTag:'Property in Cambodia'}, km:{brandTag:'អចលនទ្រព្យនៅកម្ពុជា'}, zh:{brandTag:'柬埔寨房产'}, fr:{brandTag:'Immobilier au Cambodge'},
+  ja:{brandTag:'カンボジアの不動産'}, ru:{brandTag:'Недвижимость в Камбодже'}, vi:{brandTag:'Bất động sản Campuchia'}, ko:{brandTag:'캄보디아 부동산'},
+  th:{brandTag:'อสังหาริมทรัพย์ในกัมพูชา'} };
+  for (const k of Object.keys(BP)) T[k] = Object.assign(T[k] || {}, BP[k]); }

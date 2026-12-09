@@ -2324,3 +2324,5 @@ html.tbx-open{overflow:hidden}
    (tall headboard, mattress, pillow – ICON.bed in app.js) shown ~20% larger with a thicker line in the card's icon row. */
 .card .specs-row svg.ic-bed{width:19px!important;height:19px!important;stroke-width:2.1!important}
 @media (max-width:1100px){.card .specs-row svg.ic-bed{width:17px!important;height:17px!important}}
+/* CARD ICONS 5% BIGGER (owner, 2026-12-09 12:39: "az ikonok lehetnének nagyobbak 5%"): every icon of the card's top icon row. */
+.card .specs-row svg{transform:scale(1.05)}

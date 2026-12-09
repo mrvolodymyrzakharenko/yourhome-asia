@@ -374,6 +374,10 @@ never touch the Study tables. When a new standing rule is agreed with the owner,
   .row-scroll have SIX equal columns; homepage blocks hold 6 cards (fill4 → 6, skeleton 6, seeker newest 6, New projects 6); the card is
   compact (styles.css "SIX CARDS PER ROW"); 721–1100px also hides the agent name, the amenity icons and the second tag next to TOP.
   Phones still 2 columns and show the first 4 cards of a homepage block.
+  PC / TABLET PHOTO = OWNER'S TEMPLATE (owner, 2026-12-09 06:18 screenshot: "ilyensmi legyen… maradjon meg minden ikon… szépre"): TOP ·
+  ✓ Verified (white pill, blue badge – listing's agent has verified_at; yh_agents verified_at now fetched in app.js + api/page.js) · Demo
+  pills top-LEFT, white heart top-right, white round arrows (hover), white price pill bottom-left, dark camera pill with the photo count
+  bottom-right, dots centred at the very bottom (placeDots() = 50% for listing cards). Tablets: price without "/month", Verified = badge only.
   (Older one-per-row rules below still describe the card's content.)
 
 - PHONES = STUDY PORTAL MOBILE CARDS (owner, 2026-11-24: "vedd ki a mobilos nézetet a Study and Work portáról… nem lehet

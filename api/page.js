@@ -50,7 +50,7 @@ async function preData() {
   const listings = await sb('yh_listings', `select=${cols}&status=eq.active&country=eq.KH&order=is_featured.desc,created_at.desc&limit=301`, 2500);
   const ids = [...new Set(listings.map(l => l.agent_id).filter(Boolean))];
   let agents = {};
-  if (ids.length) { try { (await sb('yh_agents', `select=id,name,kind,photo,phone,whatsapp,telegram&id=in.(${ids.join(',')})`, 2000)).forEach(a => { agents[a.id] = a; }); } catch (_) {} }
+  if (ids.length) { try { (await sb('yh_agents', `select=id,name,kind,photo,phone,whatsapp,telegram,verified_at&id=in.(${ids.join(',')})`, 2000)).forEach(a => { agents[a.id] = a; }); } catch (_) {} }
   return { complete: listings.length <= 300, listings: listings.slice(0, 300), agents };
 }
 // Blog articles (blog.json – our own text, read once per instance)

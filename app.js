@@ -473,7 +473,7 @@ function card(l) {
   return `<a class="card" href="${YH.listingPath(l)}">
     <div class="ph">${ph}
       <span class="date">${shortDate(l.created_at)}</span>
-      <span class="tags">${l.is_featured ? `<span class="tag top">${t('top')}</span>` : ''}${l.is_demo ? `<span class="tag demo">${t('demo')}</span>` : ''}${l.status !== 'active' ? `<span class="tag st">${esc(t('s_' + l.status))}</span>` : ''}</span>
+      <span class="tags">${l.is_featured ? `<span class="tag top">${t('top')}</span>` : ''}${l._agent && l._agent.verified_at ? `<span class="tag vf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.4 1.8 3-.2.9 2.9 2.5 1.7-1 2.8 1 2.8-2.5 1.7-.9 2.9-3-.2L12 21.5l-2.4-1.8-3 .2-.9-2.9-2.5-1.7 1-2.8-1-2.8 2.5-1.7.9-2.9 3 .2z" fill="#1D6FE8"/><path d="M8.3 12.2l2.5 2.5 4.9-5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>${t('ad_verified')}</span>` : ''}${l.is_demo ? `<span class="tag demo">${t('demo')}</span>` : ''}${l.status !== 'active' ? `<span class="tag st">${esc(t('s_' + l.status))}</span>` : ''}</span>
       <button class="heart ${isSaved(l.id) ? 'on' : ''}" data-save="${l.id}" aria-label="${esc(t('saved'))}">${HEART}</button>
       <div class="pov">${money(l.price)}<small>${priceSuffix(l)}${pm ? ' · ' + esc(pm) : ''}</small></div>${dots}
       <span class="ybadges">${l.is_featured ? `<span class="yb yb-top">${t('top')}</span>` : ''}<span class="yb yb-price">${money(l.price)}${priceSuffix(l) ? ' ' + priceSuffix(l) : ''}</span><span class="yb yb-beds">${esc(l.bedrooms === 0 ? t('studio') : (l.bedrooms ?? '–') + ' ' + t(l.bedrooms === 1 ? 'bedroomOne' : 'bedrooms').toLowerCase())}</span>${l.bedrooms === 0 && l.property_type === 'studio' ? '' : `<span class="yb yb-type">${esc(t('t_' + l.property_type))}</span>`}${l.is_demo ? `<span class="yb yb-demo">${t('demo')}</span>` : ''}</span>
@@ -598,7 +598,7 @@ async function fetchListings(f = {}) {
   const { data, error } = await q.limit(f.limit || 300);
   if (error) { toast(t('error') + error.message); return []; }
   const aids = [...new Set(data.map(l => l.agent_id).filter(Boolean))];   // agent photo + name for the card's agent bar
-  if (aids.length) { const { data: ags } = await sb.from('yh_agents').select('id,name,kind,photo,phone,whatsapp,telegram').in('id', aids); const m = Object.fromEntries((ags || []).map(a => [a.id, a])); data.forEach(l => { l._agent = m[l.agent_id] || null; }); }
+  if (aids.length) { const { data: ags } = await sb.from('yh_agents').select('id,name,kind,photo,phone,whatsapp,telegram,verified_at').in('id', aids); const m = Object.fromEntries((ags || []).map(a => [a.id, a])); data.forEach(l => { l._agent = m[l.agent_id] || null; }); }
   return realFirst(data);
 }
 
@@ -1785,7 +1785,7 @@ function markLineStarts() {
 // and the text on the right (phones: price · PC: nothing → the same margin as on the left), not in the centre of the photo.
 function placeDots() {
   document.querySelectorAll('.card .ph .ydots').forEach(d => {
-    if (innerWidth <= 720 && d.closest('.card:not(.prj-card)')) { d.style.left = '50%'; return; }   // phones: dots alone under the bedrooms / price line (owner, 2026-12-09)
+    if (d.closest('.card:not(.prj-card)')) { d.style.left = '50%'; return; }   // dots centred at the bottom of the photo, every screen (owner, 2026-12-09 – phones and the PC photo template)   // phones: dots alone under the bedrooms / price line (owner, 2026-12-09)
     const ph = d.parentElement, r = ph.getBoundingClientRect(); if (!r.width) return;
     const vis = el => el && el.offsetParent !== null && getComputedStyle(el).display !== 'none' ? el.getBoundingClientRect() : null;
     const L = vis(ph.querySelector('.ydate')) || vis(ph.querySelector('.pov')) || vis(ph.querySelector('.prj-price'));

@@ -265,8 +265,8 @@ never touch the Study tables. When a new standing rule is agreed with the owner,
   MORE_IC() in app.js, styles "MORE = PHOTO COLLAGE" at the end of styles.css.
 - MORE BOX = ONLY THE MISSING TYPES (owner, 2026-12-09 07:32: "csak az kell ami hiányzik – nem minden!!! … középre … 4-5 box egy sorban …
   nem kellenek kategória kiírások" → 07:32 "maradjon a kategória kiírás"): typeBox() lists only the types with no tile in the strip (20),
-  under their pale-pink group strips (Homes · Rooms & stays · Land · Business), centred rows of 5 on
-  PC, 4 on tablets, 3 on phones (replaces the 8/6-per-row grouped version below).
+  in ONE grid with NO group names (owner, 2026-12-09 11:47: "vedd ki a kategóriák kiírás… rakd egy sorba… egységes" – replaces
+  "maradjon a kategória kiírás"), centred rows of 5 on PC, 4 on tablets, 3 on phones (replaces the 8/6-per-row grouped version below).
 - RESULTS: SAME SPACE BELOW AS ABOVE (owner, 2026-12-09 07:30): on the results page (PC/tablets ≥721px) the Listing · Map view ·
   Subscribe · Newest row has as much room under it as above it – #res margin-top 9px (end of styles.css).
 - MORE = PHOTO BOX (owner, 2026-12-09 07:25: "a more gombra kattintva… ne görgetős listába, hanem boxba képekkel… tabon is, mobilon lehet

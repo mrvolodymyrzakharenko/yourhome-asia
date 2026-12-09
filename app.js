@@ -675,11 +675,12 @@ const tbImg = k => { if (UN_PH[k]) return ctImg(UN_PH[k]); const v = String(PX_P
   const [id, ext] = v.split('.'), u = w => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.${ext || 'jpeg'}?auto=compress&cs=tinysrgb&w=${w}`;
   return `<img src="${u(260)}" srcset="${u(260)} 260w, ${u(520)} 520w" sizes="120px" alt="" width="115" height="60" loading="lazy" decoding="async">`; };
 const XIC = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+// MORE BOX = ONE GRID, NO GROUP NAMES (owner, 2026-12-09 11:47: "vedd ki a kategóriák kiírás… egy sorba… 3-4-5 box egy sorban")
 function typeBox(sel) {
   document.querySelector('.tbx')?.remove();
   const cur = sel.value || '', box = document.createElement('div');
   box.className = 'tbx'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', t('type'));
-  box.innerHTML = `<div class="tbx-bg" data-tbclose></div><div class="tbx-box"><div class="tbx-head">${esc(t('type'))}<button type="button" class="tbx-x" data-tbclose aria-label="${esc(t('close') || 'Close')}">${XIC}</button></div><div class="tbx-body">${TYPE_GROUPS.map(([g, ks]) => [g, ks.filter(k => !TILE_ORDER.includes(k) && k !== 'room')]).filter(([, ks]) => ks.length).map(([g, ks]) => `<div class="tbx-g">${esc(t(g))}</div><div class="tbx-grid">${ks.map(k => `<button type="button" class="ct-c${k === cur ? ' on' : ''}" data-tbv="${k}">${tbImg(k)}<span>${esc(typeLab(k))}</span></button>`).join('')}</div>`).join('')}</div></div>`;
+  box.innerHTML = `<div class="tbx-bg" data-tbclose></div><div class="tbx-box"><div class="tbx-head">${esc(t('type'))}<button type="button" class="tbx-x" data-tbclose aria-label="${esc(t('close') || 'Close')}">${XIC}</button></div><div class="tbx-body"><div class="tbx-grid">${TYPE_GROUPS.flatMap(([, ks]) => ks.filter(k => !TILE_ORDER.includes(k) && k !== 'room')).map(k => `<button type="button" class="ct-c${k === cur ? ' on' : ''}" data-tbv="${k}">${tbImg(k)}<span>${esc(typeLab(k))}</span></button>`).join('')}</div></div></div>`;
   const close = () => { box.remove(); document.removeEventListener('keydown', esc_); document.documentElement.classList.remove('tbx-open'); };
   const esc_ = e => { if (e.key === 'Escape') close(); };
   box.addEventListener('click', e => { if (e.target.closest('[data-tbclose]')) return close(); const b = e.target.closest('[data-tbv]'); if (!b) return;

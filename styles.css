@@ -2249,3 +2249,8 @@ html.tbx-open{overflow:hidden}
 /* NAME AREA +2px MORE (owner, 2026-12-09 11:37 "még 2px", 11:38 "még 2px és ennyi"): box PC 114px, phones 108px – photo unchanged, name centred (31px area). */
 .cat-tiles .ct-c{height:114px!important}
 @media (max-width:900px){.cat-tiles .ct-c{height:108px!important}}
+
+/* FILTERS BOX ALWAYS ON TOP (owner, 2026-12-09 11:40: "ha a filterre rámegyek, az alatta lévő kártyát is megjeleníti"): on the homepage
+   #chipBox is absolute with z-index 3, which trapped the fixed Filters box under hovered cards (z 3), hearts and the bottom menu.
+   While the box is open its holder rises above everything. */
+#chipBox:has(> .more-panel:not([hidden])),#chipBox:has(.more-panel:not([hidden])){z-index:2600!important;pointer-events:auto!important}

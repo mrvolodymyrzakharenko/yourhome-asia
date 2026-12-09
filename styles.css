@@ -2304,3 +2304,13 @@ html.tbx-open{overflow:hidden}
   .tbx .ct-c img,.tbx .tb-noimg{height:clamp(34px,calc((100dvh - 330px) / 6.2),48px)!important}
   .tbx .ct-c span{font-size:11px!important;min-height:2.3em!important}
 }
+/* PHONE CARD ICONS SPREAD EVENLY (owner, 2026-12-09: "az alsó 4 ikon a kártyán középen van nagyon, húzd szét, legyen egyenlő távolság a 4 ikon
+   és a box oldal közt, ugyanez a felső 3 ikonra is"): on phones Call · WhatsApp · Telegram · 📷 N and the bed · bath · amenity row use the full
+   card width with space-evenly – the gap between two icons = the gap to the card's edges; no divider lines in the icon row. */
+@media (max-width:720px){
+  .card .yagent{justify-content:stretch!important}
+  .card .yagent .yabs{width:100%!important;max-width:none!important;margin:0!important;justify-content:space-evenly!important;gap:0!important}
+  .card:not([href="#/post"]) .specs-row{display:flex!important;justify-content:space-evenly!important;gap:0!important}
+  .card:not([href="#/post"]) .specs-row span,.card:not([href="#/post"]) .specs-row .sp-am{flex:0 0 auto!important}
+  .card:not([href="#/post"]) .specs-row span+span::before{display:none!important}
+}

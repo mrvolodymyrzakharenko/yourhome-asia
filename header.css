@@ -190,3 +190,13 @@ a.card[href="#/post"] .ph{background:#fff0f2!important}
   .hdr .cty-hd .cty-f{width:18px;height:12px}
 }
 @media (max-width:720px){.hdr .cty-hd .cty-btn>.cty-f{display:none}}   /* phones: the word only – room for EN · Telegram · Post · Menu */
+/* PHONES – SPREAD EVENLY (owner, 2026-12-09 08:12: "legyen szépen rendezve nem balra igazítva, van hely, kicsit széjjel húzhatod az
+   ikonokat mobil nézetben"): Cambodia · EN · Telegram · Post · Menu share the header row with EQUAL gaps from edge to edge – .hdr-r
+   becomes display:contents on phones so its buttons are spread by the row itself (fitRows() measures the buttons, not .hdr-r). */
+@media (max-width:720px){
+  .hdr .hdr-in{justify-content:space-between!important;gap:4px!important}
+  .hdr .hdr-r{display:contents!important}
+}
+/* COUNTRY WORD = THE LANGUAGE CODE'S LETTERS (owner, 2026-12-09 08:12: "az ország kiírás legyen akkor betűvel mint a nyelv – ne kisebbel –
+   kezdő betű nagy többi kicsi"): 13px / 600 like .lcd on every screen, "Cambodia" as written (never capitals). */
+.hdr .cty-hd .cty-btn,.hdr .cty-hd .cty-btn span{font-size:13px!important;font-weight:600!important;text-transform:none!important;letter-spacing:-.025em}

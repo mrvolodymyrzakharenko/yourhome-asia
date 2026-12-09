@@ -323,6 +323,10 @@ never touch the Study tables. When a new standing rule is agreed with the owner,
   screen (phones too – there without the flag, the word only), then the divider + tagline on PC/tablet as before. It is no longer in
   the right-hand buttons. The list opens left-aligned under it. Replaces the placement / ">980px" parts of CHOOSE COUNTRY and the
   header text part of HEADER TEXT INSTEAD OF THE LOGO above. Styles: end of header.css.
+- PHONE HEADER SPREAD EVENLY + COUNTRY LETTERS (owner, 2026-12-09 08:12: "szépen rendezve nem balra igazítva… széjjel húzhatod az ikonokat
+  mobil nézetben" / "az ország kiírás… betűvel mint a nyelv – ne kisebbel – kezdő betű nagy többi kicsi"): on phones Cambodia · EN ·
+  Telegram · Post · Menu are spread with equal gaps across the row (.hdr-r display:contents ≤720px – replaces "button group
+  right-aligned" in LOGO above); the country word is 13px / 600 like the language code, "Cambodia" (never capitals). End of header.css.
 - HEADER TAGLINE (owner, 2026-12-09: "írd ki ezt a logó mellé és vedd ki a tartalomból pc és tab nézetben"): on PC + tablet (>720px)
   the heroSub line ("Rent, buy and sell property in Cambodia.", 8 languages) sits right after the logo (span.hdr-tag data-i18n,
   thin divider left, 13px / 500 grey, one line on wide screens, wraps to two on tablets) and the hero line under the title is

@@ -2273,12 +2273,12 @@ html.tbx-open{overflow:hidden}
 .cat-tiles .ct-more .cm-p3{transform:rotate(-2deg);z-index:2}
 @media (hover:hover){.cat-tiles .ct-mo:hover .cm-p1{transform:translateX(-36%) rotate(-16deg)}.cat-tiles .ct-mo:hover .cm-p2{transform:translateX(36%) rotate(16deg)}}
 .cat-tiles .ct-mo.on .ct-more .cm-p3{border-color:#E00025}
-/* CATEGORY TILE HOVER = ZOOM 15% (owner 11:50: "sok a 35%, legyen 15%") + SHADOW (owner, 2026-12-09 11:48: "legyen valami on hover effekt a kategóriákra pl: zoom in 35% és
+/* CATEGORY TILE HOVER = ZOOM 10% (owner 11:50 "legyen 15%", 11:51 "legyen 10%") + SHADOW (owner, 2026-12-09 11:48: "legyen valami on hover effekt a kategóriákra pl: zoom in 35% és
    árnyék jöjjön elő"): on mouse screens ≥901px the tile under the pointer grows 35% in place, lies over its neighbours and a deep soft
    shadow appears; the More box tiles get the same (they have room). Touch screens / reduce motion: no zoom. */
 @media (hover:hover) and (min-width:901px){
   .cat-tiles .ct-c,.tbx .ct-c{transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s ease!important;will-change:transform}
-  .cat-tiles .ct-c:hover,.tbx .ct-c:hover{transform:scale(1.15);z-index:5;box-shadow:0 22px 44px -14px rgba(3,46,161,.38),0 8px 18px rgba(15,23,42,.14)!important}
+  .cat-tiles .ct-c:hover,.tbx .ct-c:hover{transform:scale(1.10);z-index:5;box-shadow:0 22px 44px -14px rgba(3,46,161,.38),0 8px 18px rgba(15,23,42,.14)!important}
 }
 @media (prefers-reduced-motion:reduce){.cat-tiles .ct-c:hover,.tbx .ct-c:hover{transform:none}}
 /* MORE BOX ROOMIER FOR THE HOVER ZOOM (owner, 2026-12-09 11:50: "a more box legyen nagyobb… férjen el az effekt"): wider box and room

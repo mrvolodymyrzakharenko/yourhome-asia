@@ -220,6 +220,9 @@ never touch the Study tables. When a new standing rule is agreed with the owner,
   every amenity, owner, photos, agent; picked = pink + ✓); ×, backdrop and Escape close it. Budget (#maxSel data-range) opens picker.js
   openRange(): typed amount ($ field) + cubic slider 0 … RMAX (rent 20,000 · daily 2,000 · room 3,000 · sale 50,000,000 – RMAX in app.js),
   Any · Done; a typed amount becomes its own option. New keys done / maxPrice (i18n.js SB, 8 languages). Styles: end of styles.css.
+- SEARCH CARD = CONTENT WIDTH, 5% LOWER (owner, 2026-12-09 06:41 Chisinau: "lehet magasságra kisebb 5% és szintén széles, mint a
+  felette lévő és az alatta lévő tartalom"): on PC the search card and the Listing · Map row are as wide as the category tiles and the
+  listing blocks (page content, 1200px – the old 972px cap is lifted); on every screen the card is ~5% lower. Last block of styles.css.
 - PHONE SEARCH CARD (owner, 2026-11-24 20:08): City · District · Type · Budget in ONE row (City a little wider, short labels),
   then Post listing + Search in the row below.
 - POST LISTING RIPPLE (owner, 2026-11-27: "mint a study portálon vibráljon, hullámozzon, de ne nagyon, kellemesen"): the header and

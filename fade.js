@@ -1,6 +1,7 @@
 /* PAGE LOAD = EVERYTHING FADES IN ONE AFTER ANOTHER, ONCE (owner, 2026-12-09 08:35: "oldal betöltés – legyen fade in minden
    egymás után, egyszer"): on the first load of a visit the header items, then every piece of the page that is on the screen
-   (tiles, search card, tools, headings, cards one by one…) and finally the bottom menu fade in in reading order, 55 ms apart.
+   fades in ROW BY ROW FROM THE TOP DOWN (owner 11:50: "egyszerre… ne jobbról balra, hanem fentről le"): everything on one line
+   comes at the same moment, dropping in from slightly above; the next row 90 ms later; the bottom menu last.
    index.html hides header / page / footer / bottom menu from the first paint (html.yh-i-h / yh-i-a) so nothing flashes first.
    Content below the screen is left to the scroll reveal. Only once per page load – later pages and clicks use the normal fade.
    Off for "reduce motion" and /admin. */
@@ -8,21 +9,29 @@
   const H = document.documentElement;
   const off = () => H.classList.remove('yh-i-h', 'yh-i-a');
   if (!H.classList.contains('yh-i-a')) return;
-  const STEP = 55, MAXD = 2200;
+  const STEP = 90, MAXD = 2200;
   const T0 = performance.now();
   let next = 0, done = false;
   window.__yhIntro = true;
   const SPLIT = '#app>*, .wrap, #blocks, #res, .hero, .block, .svc, .svc-g, .svc-row, .tgb, .cat-tiles, .row4, .grid, .row-scroll, .crow, ' +
     '#chipBox, .chipbox, .page, .ab, .ab-grid, .hdr-r';
-  const play = el => {
+  const st = document.createElement('style');
+  st.textContent = '@keyframes yhDrop{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}' +
+    '.yh-dn{animation:yhDrop .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--yh-d,0ms)}';
+  document.head.appendChild(st);
+  // one ROW = one moment: everything on the same line comes together, the rows follow each other from the top down
+  const playRow = (row) => {
     const now = performance.now() - T0;
     next = Math.max(next, now);
-    const d = Math.min(next - now, MAXD);
+    const d = Math.round(Math.min(next - now, MAXD)) + 'ms';
     next += STEP;
-    el.style.setProperty('--yh-d', Math.round(d) + 'ms');
-    el.classList.remove('yh-in'); void el.offsetWidth; el.classList.add('yh-in');
-    el.addEventListener('animationend', () => el.classList.remove('yh-in'), { once: true });
+    row.forEach(el => {
+      el.style.setProperty('--yh-d', d);
+      el.classList.remove('yh-dn'); void el.offsetWidth; el.classList.add('yh-dn');
+      el.addEventListener('animationend', () => el.classList.remove('yh-dn'), { once: true });
+    });
   };
+  const play = el => playRow([el]);
   const collect = (el, out) => {
     if (el.nodeType !== 1 || /^(SCRIPT|STYLE|LINK|META|TEMPLATE|BR|OPTION|SELECT)$/.test(el.tagName) || el.hidden) return;
     if (el.classList.contains('ssr') || el.classList.contains('yh-sr') || (el.closest && el.closest('.leaflet-container'))) return;
@@ -32,7 +41,15 @@
     if (el.matches(SPLIT) && el.children.length) { for (const c of el.children) collect(c, out); return; }
     out.push(el);
   };
-  const run = list => { const out = []; list.forEach(el => collect(el, out)); out.forEach(play); };
+  const run = list => {
+    const out = []; list.forEach(el => collect(el, out));
+    const rows = [];
+    out.map(el => [el, el.getBoundingClientRect().top]).sort((a, b) => a[1] - b[1]).forEach(([el, top]) => {
+      const r = rows[rows.length - 1];
+      if (r && top - r.top < 24) r.els.push(el); else rows.push({ top, els: [el] });
+    });
+    rows.forEach(r => playRow(r.els));
+  };
 
   const start = () => {
     if (document.body.classList.contains('adm-mode')) { off(); window.__yhIntro = false; return; }

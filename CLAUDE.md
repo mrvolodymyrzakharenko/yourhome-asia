@@ -314,8 +314,8 @@ never touch the Study tables. When a new standing rule is agreed with the owner,
   app.js) fades every new element in #app and the popup details, staggers cards, fades photos in once loaded; header and
   bottom menu never fade. CSS block "FADE-IN" at the end of styles.css. Keep it when adding new pages.
   PAGE LOAD = ONE SEQUENCE, ONCE (owner, 2026-12-09 08:35: "oldal betöltés – legyen fade in minden egymás után, egyszer"): on the first
-  load of a page the header items, then every on-screen piece of the page (tiles, search card, tools, headings, cards one by one) and
-  last the bottom menu fade in in reading order, 55 ms apart (first block of fade.js; index.html hides them from the first paint with
+  load of a page every on-screen piece fades in ROW BY ROW FROM THE TOP DOWN (owner 11:50: "egyszerre… ne jobbról balra, hanem fentről
+  le"): a whole row (header, tile strip, card row…) at the same moment, dropping in from 12px above, the next row 90 ms later, bottom menu last (first block of fade.js; index.html hides them from the first paint with
   html.yh-i-h / yh-i-a, 4.5 s safety). The search area and header DO fade here – only at load. Off for reduce motion and /admin.
   The SEARCH AREA never fades (owner, 2026-11-24 20:49: title, category rows, search card, the two filter rows, filters panel –
   STILL in fade.js); after a category / filter click only the listings fade in.

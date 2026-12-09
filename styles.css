@@ -2312,8 +2312,8 @@ html.tbx-open{overflow:hidden}
   .card .yagent .yabs{width:calc(100% + 20px)!important;max-width:none!important;margin:0 -10px!important;justify-content:space-evenly!important;gap:0!important}
 }
 /* TOP ICON ROW CLOSER (owner, 2026-12-09 12:12: "felső 3 ikon mobil és pc nézetben lehet kisebb távolságra, mert túl van húzva"): the bed ·
-   bath · area/amenity row sits centred with fixed gaps on every screen (PC 18px, phones 14px – 12:13 "+2px"), no divider lines – not spread edge to edge. */
-.card:not([href="#/post"]) .specs-row{display:flex!important;justify-content:center!important;gap:18px!important}
+   bath · area/amenity row sits centred with fixed gaps on every screen (PC 20px, phones 16px – 12:13 + 12:15 "+2px"), no divider lines – not spread edge to edge. */
+.card:not([href="#/post"]) .specs-row{display:flex!important;justify-content:center!important;gap:20px!important}
 .card:not([href="#/post"]) .specs-row span,.card:not([href="#/post"]) .specs-row .sp-am{flex:0 0 auto!important}
 .card:not([href="#/post"]) .specs-row span+span::before{display:none!important}
-@media (max-width:720px){.card:not([href="#/post"]) .specs-row{gap:14px!important}}
+@media (max-width:720px){.card:not([href="#/post"]) .specs-row{gap:16px!important}}

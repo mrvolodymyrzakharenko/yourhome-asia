@@ -2246,3 +2246,6 @@ html.tbx-open{overflow:hidden}
 .cat-tiles .ct-c img,.cat-tiles .ct-more{flex:none!important;height:79px!important}
 .cat-tiles .ct-c > span:last-child{flex:1 1 auto!important;min-height:0!important;display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;width:100%}
 @media (max-width:900px){.cat-tiles .ct-c{height:104px!important}.cat-tiles .ct-c img,.cat-tiles .ct-more{height:73px!important}}
+/* NAME AREA +2px MORE (owner, 2026-12-09 11:37 "még 2px"): box PC 112px, phones 106px – photo unchanged, name stays centred (29px area). */
+.cat-tiles .ct-c{height:112px!important}
+@media (max-width:900px){.cat-tiles .ct-c{height:106px!important}}

@@ -480,6 +480,7 @@ function card(l) {
       ${l.photos && l.photos.length ? `<div class="ygal">${l.photos.slice(0, MAX_PHOTOS).map((u, i) => `<img ${cardSrc(u, i >= 2)} alt="${esc(photoAlt(l, i))}" ${i ? 'loading="lazy" ' : ''}decoding="async">`).join('')}</div>${l.photos.length > 1 ? `<div class="ydots${l.photos.length > 8 ? ' many' : ''}">${l.photos.slice(0, MAX_PHOTOS).map((u, i) => `<button type="button" data-yd="${i}" class="${i ? '' : 'on'}" aria-label="Photo ${i + 1}"></button>`).join('')}</div><button type="button" class="yarr yprev" data-yarr="-1" aria-label="${esc(t('ph_prev'))}"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="yarr ynext" data-yarr="1" aria-label="${esc(t('ph_next'))}"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>` : ''}` : ''}
       <span class="ydate">${esc(l.bedrooms === 0 ? t('studio') : l.bedrooms != null ? t(l.bedrooms === 1 ? 'bed1' : 'bedN', { n: l.bedrooms }).replace(/\+|以上/g, '').trim() : t('t_' + l.property_type))}</span>
       <div class="yprice">${money(l.price)}${priceSuffix(l) || pm ? `<small>${esc(priceSuffix(l) + (pm ? ' · ' + pm : ''))}</small>` : ''}</div>
+      <span class="ytype">${esc(l.bedrooms === 0 && l.deal_type !== 'room' ? t('studio') : t('t_' + (l.deal_type === 'room' ? 'room' : l.property_type)))}</span>
       ${l.photos && l.photos.length > 1 ? `<span class="ycount"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>${l.photos.length}</span>` : ''}
     </div>
     <div class="cb">
@@ -1785,7 +1786,7 @@ function markLineStarts() {
 // and the text on the right (phones: price · PC: nothing → the same margin as on the left), not in the centre of the photo.
 function placeDots() {
   document.querySelectorAll('.card .ph .ydots').forEach(d => {
-    if (d.closest('.card:not(.prj-card)')) { d.style.left = '50%'; return; }   // dots centred at the bottom of the photo, every screen (owner, 2026-12-09 – phones and the PC photo template)   // phones: dots alone under the bedrooms / price line (owner, 2026-12-09)
+    if (d.closest('.card')) { d.style.left = '50%'; return; }   // dots centred at the bottom of the photo, every screen (owner, 2026-12-09 – phones and the PC photo template)   // phones: dots alone under the bedrooms / price line (owner, 2026-12-09)
     const ph = d.parentElement, r = ph.getBoundingClientRect(); if (!r.width) return;
     const vis = el => el && el.offsetParent !== null && getComputedStyle(el).display !== 'none' ? el.getBoundingClientRect() : null;
     const L = vis(ph.querySelector('.ydate')) || vis(ph.querySelector('.pov')) || vis(ph.querySelector('.prj-price'));

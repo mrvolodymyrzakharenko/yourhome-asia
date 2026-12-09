@@ -258,6 +258,7 @@ function pcard(p) {
     <div class="ph">${img ? `<img src="${esc(pimg(img, 800))}" alt="${esc(p.name)}" loading="lazy">` : '<span class="noimg">🏗</span>'}${pslider(p)}
       <span class="prj-badges">${p.is_featured ? '<span class="yb yb-top">TOP</span>' : ''}<span class="yb ${STAGE_C[p.stage] || 'yb-beds'}">${esc(STAGE_T()[p.stage] || p.stage)}</span>${p.is_demo ? `<span class="yb yb-demo">${esc(C.t('pj_sample'))}</span>` : ''}</span>
       ${p.price_from ? `<span class="prj-price">${esc(t('pj_from', { x: fmt(p.price_from) }))}</span>` : ''}
+      <span class="ytype">${esc(C.t('projectOne'))}</span>
       ${p.photos && p.photos.length > 1 ? `<span class="prj-count">${I.camera}${p.photos.length}</span>` : ''}
     </div>
     <div class="cb">

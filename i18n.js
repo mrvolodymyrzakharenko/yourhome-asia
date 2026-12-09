@@ -504,3 +504,6 @@ for (const k of Object.keys(SB)) T[k] = Object.assign(T[k] || {}, SB[k]); }
 { const MV = { en: 'Map view', km: 'មើលលើផែនទី', zh: '地图视图', fr: 'Vue carte', th: 'ดูบนแผนที่', ru: 'На карте', de: 'Kartenansicht',
   cs: 'Na mapě', pl: 'Widok mapy', hu: 'Térkép nézet', ko: '지도 보기', ja: '地図表示', vi: 'Xem bản đồ' };
   for (const k of Object.keys(MV)) T[k] = Object.assign(T[k] || {}, { mapView: MV[k] }); }
+/* PROJECT (one) – type label on the project card photo (owner, 2026-12-09 06:21) */
+{ const PO = { en: 'Project', km: 'គម្រោង', zh: '项目', fr: 'Projet', ja: 'プロジェクト', ru: 'Проект', vi: 'Dự án', ko: '프로젝트', th: 'โครงการ', de: 'Projekt', cs: 'Projekt', pl: 'Projekt', hu: 'Projekt' };
+  for (const k of Object.keys(PO)) T[k] = Object.assign(T[k] || {}, { projectOne: PO[k] }); }

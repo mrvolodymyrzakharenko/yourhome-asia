@@ -526,3 +526,14 @@ for (const k of Object.keys(SB)) T[k] = Object.assign(T[k] || {}, SB[k]); }
   ja:{brandTag:'カンボジアの不動産'}, ru:{brandTag:'Недвижимость в Камбодже'}, vi:{brandTag:'Bất động sản Campuchia'}, ko:{brandTag:'캄보디아 부동산'},
   th:{brandTag:'อสังหาริมทรัพย์ในกัมพูชา'} };
   for (const k of Object.keys(BP)) T[k] = Object.assign(T[k] || {}, BP[k]); }
+// FILTERS IN GROUPS (owner, 2026-12-09: "összevissza van, legyen rendezettebb") – section titles of the Filters box
+{ const FG = { en:{fg_beds:'Bedrooms',fg_feat:'Features & facilities',fg_serv:'Services & utilities',fg_who:'Listing'},
+  km:{fg_beds:'បន្ទប់គេង',fg_feat:'លក្ខណៈ និងសម្ភារៈ',fg_serv:'សេវាកម្ម និងទឹកភ្លើង',fg_who:'ការផ្សាយ'},
+  zh:{fg_beds:'卧室',fg_feat:'设施与配置',fg_serv:'服务与水电',fg_who:'房源信息'},
+  fr:{fg_beds:'Chambres',fg_feat:'Équipements',fg_serv:'Services et charges',fg_who:'Annonce'},
+  ja:{fg_beds:'寝室',fg_feat:'設備・施設',fg_serv:'サービス・光熱費',fg_who:'掲載情報'},
+  ru:{fg_beds:'Спальни',fg_feat:'Удобства и оснащение',fg_serv:'Услуги и коммунальные',fg_who:'Объявление'},
+  vi:{fg_beds:'Phòng ngủ',fg_feat:'Tiện nghi',fg_serv:'Dịch vụ & điện nước',fg_who:'Tin đăng'},
+  ko:{fg_beds:'침실',fg_feat:'시설 및 편의',fg_serv:'서비스 및 공과금',fg_who:'매물 정보'},
+  th:{fg_beds:'ห้องนอน',fg_feat:'สิ่งอำนวยความสะดวก',fg_serv:'บริการและสาธารณูปโภค',fg_who:'ประกาศ'} };
+  for (const k of Object.keys(FG)) T[k] = Object.assign(T[k] || {}, FG[k]); }

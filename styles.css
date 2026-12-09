@@ -2215,3 +2215,10 @@ html.tbx-open{overflow:hidden}
   .sbox .sb-e{display:block;flex:0 0 0;width:0;height:1px}
   .sbox .sb-d{display:block;flex:0 0 1px;width:1px;align-self:stretch;margin:4px 0;background:var(--line)}
 }
+/* FILTERS IN GROUPS (owner, 2026-12-09: "összevissza van, legyen rendezettebb, nehéz bármit megtalálni"): the Filters box = the four
+   lists, then titled sections Bedrooms · Features & facilities · Services & utilities · Listing; each section = small grey title on the
+   left + its pills LEFT-aligned in a fixed order, thin line between sections */
+.more-panel .mp-box .mp-grp{padding:12px 2px 0;margin-top:12px;border-top:1px solid #EEF1F6}
+.more-panel .mp-box .mp-grid+.mp-grp{margin-top:4px}
+.more-panel .mp-box .mp-gt{font-size:11px!important;font-weight:600!important;letter-spacing:.06em;text-transform:uppercase;color:#7A8499;margin:0 0 8px 2px;text-align:left}
+.more-panel .mp-box .chips.mp-g{display:flex;flex-wrap:wrap;justify-content:flex-start!important;gap:6px!important;row-gap:7px!important;padding:0!important;margin:0!important;border-top:0!important}

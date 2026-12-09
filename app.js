@@ -742,8 +742,15 @@ function chipRow(st, deal) {
       ${deal === 'sale' ? sel('title', ['hard', 'soft', 'strata'].map(x => [x, t('tt_' + x)]), t('titleType')) : sel('lease', LEASE.map(x => [x, t('l_' + x)]), t('lease'))}
       ${sel('days', [1, 7, 30].map(n => [n, t('d_' + n)]), t('listedWithin'))}
     </div>
-    <div class="chips mp-qk">${chip('beds', '1', t('bed1'))}${['2', '3'].map(n => chip('beds', n, t('bedN', { n }))).join('')}${deal === 'sale' ? chip('foreign', '1', t('f_foreign')) : chip('furn', '1', t('furnished'))}${quick.slice(0, 2).map(a => chip('amen', a, t('am_' + a))).join('')}</div>
-    <div class="chips mp-am">${quick.slice(2).map(a => chip('amen', a, sl('am_' + a)).replace('class="chip', 'class="chip mp-q')).join('')}${chip('by', 'owner', sl('f_owner')).replace('class="chip', 'class="chip mp-q')}${AMEN.filter(a => !quick.includes(a) && (deal === 'room' || !['private_bath', 'female_only'].includes(a))).map(a => chip('amen', a, sl('am_' + a))).join('')}${chip('photos', '1', sl('withPhotos'))}${deal === 'sale' ? '' : chip('by', 'agent', t('by_agent'))}</div>
+    ${(() => { // FILTERS IN GROUPS (owner, 2026-12-09: "összevissza van, legyen rendezettebb") – titled sections, fixed order
+      const am = a => chip('amen', a, sl('am_' + a));
+      const grp = (key, html) => `<div class="mp-grp"><div class="mp-gt">${t(key)}</div><div class="chips mp-g">${html}</div></div>`;
+      const feat = (deal === 'sale' ? chip('foreign', '1', t('f_foreign')) : chip('furn', '1', t('furnished'))) + ['aircon', 'kitchen', 'washer', 'balcony', 'elevator', 'pool', 'gym', 'parking', 'pets'].map(am).join('') + (deal === 'room' ? ['private_bath', 'female_only'].map(am).join('') : '');
+      return grp('fg_beds', chip('beds', '1', t('bed1')) + ['2', '3'].map(n => chip('beds', n, t('bedN', { n }))).join(''))
+        + grp('fg_feat', feat)
+        + grp('fg_serv', ['edc', 'generator', 'wifi', 'utilities', 'cleaning', 'security'].map(am).join(''))
+        + grp('fg_who', chip('by', 'owner', sl('f_owner')) + (deal === 'sale' ? '' : chip('by', 'agent', t('by_agent'))) + chip('photos', '1', sl('withPhotos')));
+    })()}
     </div>
     <div class="mp-foot"><button type="button" class="btn sb-reset" data-reset>${t('sbReset')}</button><button type="button" class="btn blue" data-mpdone>${YH.h().startsWith('#/search') ? t('done') : t('search')}</button></div>
   </div></div>`;

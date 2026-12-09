@@ -2044,3 +2044,16 @@ body:has(.more-panel:not([hidden])){overflow:hidden}
   .cat-tiles .ct-c{max-width:none!important}
   .cat-tiles .ct-c img,.cat-tiles .ct-more{height:62px!important}
 }
+/* THINNER CARD LETTERS + CONTACT ROW = 3 CENTRED ICONS (owner, 2026-12-09 06:39: "betűket a kártyán csináld vékonyabbra – elmosódik ha
+   vastag! Vedd ki az ügynökök arcképét, a 3 ikont rendezd középre, a kontakt résznél"): every screen – no agent photo / name in the card's
+   contact row, the Call · WhatsApp · Telegram buttons centred; card texts one step lighter. */
+.card .yagent .yav,.card .yagent .yan{display:none!important}
+.card .yagent{justify-content:center!important}
+.card .yagent .yabs{margin:0 auto!important;justify-content:center;gap:10px!important}
+.card .ct{font-weight:500!important}
+.card .loc,.card .specs-row,.card .ymeta{font-weight:400!important}
+.card .specs-row span{font-weight:500!important}
+.card .tag,.card .pov,.card .pov small,.card .ytype,.card .prj-price,.card .ydate,.card .yprice,.card .yprice small,.card .yb,.card .ycount{font-weight:600!important}
+.card .yname,.card .yname span{font-weight:600!important}
+/* HOVER ZOOM 25% STRONGER (owner, 2026-12-09 06:39: "zoom effekt legyen nagyobb 25%-kal"): the photo zooms 6.25% instead of 5% */
+@media (hover:hover) and (pointer:fine){.card:hover .ph>img,.card:hover .ph .ygal{transform:scale(1.0625)!important}}

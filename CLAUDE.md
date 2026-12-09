@@ -361,7 +361,7 @@ never touch the Study tables. When a new standing rule is agreed with the owner,
   keeps its wider size so every type fits without scrolling.
 
 - CARD HOVER = "B" (owner, 2026-11-26, picked from 4 demos): on mouse screens the card lifts 4px, a soft royal-blue shadow
-  appears, the photo zooms ~5% inside its frame (.ph>img / .ygal), the title turns blue, the "View →" arrow slides 4px right
+  appears, the photo zooms 6.25% inside its frame (.ph>img / .ygal; was 5% – owner 2026-12-09 06:39: "25%-kal nagyobb"), the title turns blue, the "View →" arrow slides 4px right
   (last block of styles.css). Touch screens and "reduce motion" unchanged.
 
 - PHONES = TWO CARDS PER ROW (owner, 2026-12-09: "legyen 2 ingatlanos kártya egy sorba, mobil nézetbe"): under 720px every listing /
@@ -390,6 +390,9 @@ never touch the Study tables. When a new standing rule is agreed with the owner,
   price "/m" for a month): dots at the very bottom, centred; above them ONE line –
   price pill left (13px, tight box) and the type pill right (.ytype: Studio / House / Villa… / "Project" – projectOne, 13 languages);
   the camera count small in the bottom-right corner (hidden on tablets). The icon row never writes "Studio" on any screen (bed icon only).
+  THINNER LETTERS + CENTRED CONTACT ICONS (owner, 2026-12-09 06:39: "vékonyabbra – elmosódik ha vastag… vedd ki az ügynökök arcképét, a 3
+  ikont rendezd középre"): every screen – no agent photo / name in the card's contact row, Call · WhatsApp · Telegram centred; title 500,
+  texts 400, icon numbers 500, photo pills and the phone name 600 (last block of styles.css – replaces the 700 of 06:29).
   (Older one-per-row rules below still describe the card's content.)
 
 - PHONES = STUDY PORTAL MOBILE CARDS (owner, 2026-11-24: "vedd ki a mobilos nézetet a Study and Work portáról… nem lehet

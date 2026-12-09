@@ -273,7 +273,7 @@ never touch the Study tables. When a new standing rule is agreed with the owner,
 - CARD CORNERS = ROUNDED ALL ROUND (owner, 2026-12-09 16:48: "a hírdetés kártya megint éles, a teteje, miért?"; also 12:41 "kerekítsd vissza
   a kártyák tetejét"): the 12:38 sharp-top try is REMOVED – cards keep their normal radius on every corner. The card heart is unchanged (13×11).
   POPUP FRAME + HEART (owner, 2026-12-09 12:41–12:44, about the popup: "kerekítsd vissza… szív ikon legyen kisebb 5% és full középen… 5% megint,
-  túl nagy… legyen 10%"): PC frame SQUARE corners (17:31 "a széle… legyen éles, ennyi" – was 36px); ONLY the save heart is smaller – 16px (tablet column 13.1px) instead of 22px (13:00 "túl nagy, -15%" from 18.8px),
+  túl nagy… legyen 10%"): PC frame SQUARE corners (17:31 "a széle… legyen éles, ennyi" – was 36px) with a very soft whitish glow (17:32); ONLY the save heart is smaller – 16px (tablet column 13.1px) instead of 22px (13:00 "túl nagy, -15%" from 18.8px),
   its drawing centred (popup.js I.heart). The other bar icons keep their size (end of popup.css).
   Colours: red for the pin, section headings, Contact hover and Save; BLUE used sparingly (owner, 2026-11-24: "legyen benne
   kék is ritkán"): type tag, underline under the city, the Bedrooms/Bathrooms/Area icons, share-column hover.

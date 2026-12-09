@@ -284,5 +284,7 @@ html.apm-on{overflow:hidden}
    22px → 20.9 → 18.8px (tablet column 18 → 15.4px), its drawing centred (popup.js I.heart). Every other icon stays as it was. */
 /* owner, 2026-12-09 17:31: "amikor betölt egy hírdetés – a széle ne legyen lekerekítve – legyen éles, ennyi": the popup frame has SQUARE corners on every screen. */
 .apm-box{border-radius:0!important}
+/* 17:32 "adj mögé fehéres nagyon enyhe árnyékot": a very soft whitish glow around the frame instead of the dark shadow. */
+.apm-box{box-shadow:0 0 28px 2px rgba(255,255,255,.16)!important}
 .apm-tools [data-apm=save] svg{width:16px!important;height:16px!important}   /* 13:00 "túl nagy, -15%" */
 @media (min-width:601px) and (max-width:900px){.apm-tools [data-apm=save] svg{width:13.1px!important;height:13.1px!important}}

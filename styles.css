@@ -2327,4 +2327,4 @@ html.tbx-open{overflow:hidden}
    + HEART 5% SMALLER, EXACTLY CENTRED (owner 12:41: "szív ikon legyen kisebb 5% és legyen a szív full középen"): the button's default
    padding pushed the drawing ~1px off – padding 0, the svg a block in the exact middle; 13×11 → 12.35×10.45px. */
 .heart{padding:0!important;line-height:0!important;box-sizing:border-box!important;display:grid!important;place-items:center!important}
-.heart svg{display:block!important;width:12.35px!important;height:10.45px!important;margin:0!important;transform-origin:50% 50%}
+.heart svg{display:block!important;width:11.12px!important;height:9.41px!important;margin:0!important;transform-origin:50% 50%}   /* 12:44 "5% megint, túl nagy" → "legyen 10%" */

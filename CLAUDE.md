@@ -272,7 +272,7 @@ never touch the Study tables. When a new standing rule is agreed with the owner,
   (PC 20px, phones 16px – 12:13 + 12:15 "+2px"), no divider lines (end of styles.css).
 - CARD CORNERS: ROUNDED ALL ROUND (owner, 2026-12-09 12:41: "kerekítsd vissza a kártyák tetejét, így nem az igazi") – the 12:38 sharp-top
   try ("a kártyák teteje legyen éles") was removed; cards keep their normal radius on every corner.
-- CARD HEART (owner, 2026-12-09 12:41: "szív ikon legyen kisebb 5% és legyen a szív full középen"): drawing 12.35×10.45px (5% under 13×11),
+- CARD HEART (owner, 2026-12-09 12:41: "szív ikon legyen kisebb 5% és legyen a szív full középen"): drawing 11.12×9.41px (12:41 −5% from 13×11, then 12:44 "túl nagy… legyen 10%" −10% more),
   button padding 0 + svg block, so it sits in the exact middle of its white circle (measured; end of styles.css).
 - BED ICON BIGGER (owner, 2026-12-09 12:39: "az ágy ikon túl pici… alig látható"): ICON.bed is a fuller drawing (headboard, mattress,
   pillow; svg.ic-bed) shown 19px (≤1100px 17px) with a 2.1 line in the card icon row; 12:39 "nagyobbak 5%": every icon of that row scale(1.05) (end of styles.css).

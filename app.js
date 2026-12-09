@@ -617,7 +617,22 @@ const CAT_PH = { hotel: '1611892440504-42a792e24d32', hostel: '1555854877-bab0e5
 // #dealTabs stays in the DOM (hidden) – it still keeps the current deal for the search code.
 const TILE_EXTRA = [['room', 'room', '1741156386380-0236c72eb6f9'], ['projects', 'projectsShort', '1703224204050-695c5dffc734']];
 const ctImg = id => { const u = 'https://images.unsplash.com/photo-' + id; return `<img src="${esc(imgSrc(u, 260))}" srcset="${esc(imgSrc(u, 260))} 260w, ${esc(imgSrc(u, 520))} 520w" sizes="120px" alt="" width="115" height="60" decoding="async">`; };
-const catTiles = (cat, deal) => `<div class="cat-tiles" id="catTiles" role="group" aria-label="${esc(t('type'))}">${TILE_EXTRA.map(([k, lab, ph]) => k === 'room' ? `<button type="button" class="ct-c${deal === 'room' ? ' on' : ''}" data-deal="room" aria-pressed="${deal === 'room'}">${ctImg(ph)}<span>${t(lab)}</span></button>` : `<button type="button" class="ct-c" data-go="#/projects">${ctImg(ph)}<span>${t(lab)}</span></button>`).join('')}${CATS.map(([k, lab]) => { const u = 'https://images.unsplash.com/photo-' + CAT_PH[k]; return `<button type="button" class="ct-c${k === cat ? ' on' : ''}" data-cat="${k}" aria-pressed="${k === cat}"><img src="${esc(imgSrc(u, 260))}" srcset="${esc(imgSrc(u, 260))} 260w, ${esc(imgSrc(u, 520))} 520w" sizes="120px" alt="" width="115" height="60" decoding="async"><span>${t(lab)}</span></button>`; }).join('')}</div>`;
+// TILE ORDER + MORE (owner, 2026-12-09 06:31: "miért nincs a kategória mezőben az összes ingatlan típus? vagy more gombra előugorjon a
+// többi, land, territory… a sorrend fos! Legyen Apartman - House - Villa - Studio - stb"): Apartment · House · Villa · Studio · Condo ·
+// Rooms · Hotel · Hostel · Office · Shop · Projects · More – "More" opens the full grouped type list (homes, stays, land, business) in
+// our small list (picker.js window.yhPickOpen on the hidden #typeMore); a type picked there works like a tile and lights "More" with its name.
+const TILE_ORDER = ['apartment', 'house', 'villa', 'studio', 'condo', '@room', 'hotel', 'hostel', 'office', 'shophouse', '@projects'];
+const MORE_IC = '<span class="ct-more" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><path d="M16.75 13.5v6.5M13.5 16.75H20"/></svg></span>';
+const catTiles = (cat, deal) => { const shown = TILE_ORDER.filter(k => k[0] !== '@'), other = cat && !shown.includes(cat) ? cat : '';
+  return `<div class="cat-tiles" id="catTiles" role="group" aria-label="${esc(t('type'))}">${TILE_ORDER.map(k => {
+    if (k === '@room') { const [, lab, ph] = TILE_EXTRA[0]; return `<button type="button" class="ct-c${deal === 'room' ? ' on' : ''}" data-deal="room" aria-pressed="${deal === 'room'}">${ctImg(ph)}<span>${t(lab)}</span></button>`; }
+    if (k === '@projects') { const [, lab, ph] = TILE_EXTRA[1]; return `<button type="button" class="ct-c" data-go="#/projects">${ctImg(ph)}<span>${t(lab)}</span></button>`; }
+    const lab = (CATS.find(c => c[0] === k) || [k, 't_' + k])[1];
+    return `<button type="button" class="ct-c${k === cat ? ' on' : ''}" data-cat="${k}" aria-pressed="${k === cat}">${ctImg(CAT_PH[k])}<span>${t(lab)}</span></button>`; }).join('')}<button type="button" class="ct-c ct-mo${other ? ' on' : ''}" data-more="1" aria-haspopup="listbox">${MORE_IC}<span>${esc(other ? typeLab(other) : t('moreTypes'))}</span></button><select id="typeMore" data-all hidden aria-label="${esc(t('type'))}"><option value=""></option>${typeOpts(other, true)}</select></div>`; };
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('#catTiles [data-more]'); if (!b) return; e.preventDefault(); e.stopPropagation();
+  const s = document.getElementById('typeMore'); if (!s || !window.yhPickOpen) return;
+  s.onchange = () => { const v = s.value, tiles = document.getElementById('catTiles'); if (!tiles || !tiles.onclick) return; const fake = document.createElement('button'); fake.dataset.cat = v || (YH.h().match(/[?&]type=([^&]+)/) || [])[1] || ''; if (!fake.dataset.cat) return; tiles.onclick({ target: fake, preventDefault() {}, stopPropagation() {} }); };
+  window.yhPickOpen(s); }, true);
 function searchBox(p = {}, deal = p.deal || 'rent', cat = '') {
   return `${catTiles(cat, deal)}${dealRow(deal, cat, 'dealTabs')}
   <form class="sbox" id="sbox">
@@ -897,7 +912,7 @@ async function viewSearch() {
   if (p.q) { const d = distList(p.city).find(x => YH.slugify(x) === YH.slugify(p.q)); if (d) p.q = d; }
   const view = p.view === 'map' ? 'map' : 'grid';
   const deal = p.deal || '';
-  const cat = p.beds === '0' ? 'studio' : (CATS.some(([k]) => k === p.type) ? p.type : '');
+  const cat = p.beds === '0' ? 'studio' : (p.type || '');   // any type – a non-tile type lights the "More" tile with its name
   app.innerHTML = `<div class="wrap">${hero(p, deal, cat)}
     <div id="res">${p.view === 'map' ? '' : skelRow(false)}</div></div>`;
   // Results tools in the filters' second row (owner, 2026-11-24: "a Telegram alerts oda nem kell kiírni, hanem egy Telegram

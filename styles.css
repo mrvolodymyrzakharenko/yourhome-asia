@@ -2027,3 +2027,9 @@ body:has(.more-panel:not([hidden])){overflow:hidden}
   .card .ytype{font-size:10px!important;font-weight:700!important;padding:2px 7px!important}
   /* 06:29 (owner: "még kisebb a betű és vastagabb"): 10.5 / 10px, weight 700 */
 }
+/* "More" tile of the category strip (owner, 2026-12-09 06:31) – a pale-blue box with a grid + plus icon in the photo's place */
+.cat-tiles .ct-more{width:100%;height:60px;border-radius:10px;display:grid;place-items:center;background:#EEF3FF}
+.cat-tiles .ct-more svg{width:26px;height:26px;fill:none;stroke:#032EA1;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:900px){.cat-tiles .ct-more{height:56px}}
+@media (min-width:901px){.cat-tiles .ct-more{height:54px}}
+.cat-tiles .ct-mo.on .ct-more{background:#FDE4E7}.cat-tiles .ct-mo.on .ct-more svg{stroke:#E00025}

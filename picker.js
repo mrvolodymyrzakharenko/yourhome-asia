@@ -80,6 +80,7 @@
   document.addEventListener('touchstart', function (e) { if (hit(e)) e.preventDefault(); }, { capture: true, passive: false });
   document.addEventListener('touchend', function (e) { var s = hit(e); if (s) { e.preventDefault(); open(s); } }, { capture: true, passive: false });
   document.addEventListener('click', function (e) { var s = hit(e); if (s) { e.preventDefault(); open(s); } }, true);
+  window.yhPickOpen = open;   // app.js opens the full type list from the category strip's "More" tile
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
   window.addEventListener('hashchange', close); window.addEventListener('popstate', close);
 })();

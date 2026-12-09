@@ -507,3 +507,6 @@ for (const k of Object.keys(SB)) T[k] = Object.assign(T[k] || {}, SB[k]); }
 /* PROJECT (one) – type label on the project card photo (owner, 2026-12-09 06:21) */
 { const PO = { en: 'Project', km: 'គម្រោង', zh: '项目', fr: 'Projet', ja: 'プロジェクト', ru: 'Проект', vi: 'Dự án', ko: '프로젝트', th: 'โครงการ', de: 'Projekt', cs: 'Projekt', pl: 'Projekt', hu: 'Projekt' };
   for (const k of Object.keys(PO)) T[k] = Object.assign(T[k] || {}, { projectOne: PO[k] }); }
+/* MORE TYPES – last tile of the category strip (owner, 2026-12-09 06:31) */
+{ const MT = { en: 'More', km: 'ច្រើនទៀត', zh: '更多', fr: 'Plus', ja: 'もっと見る', ru: 'Ещё', vi: 'Thêm', ko: '더보기', th: 'เพิ่มเติม', de: 'Mehr', cs: 'Více', pl: 'Więcej', hu: 'Több' };
+  for (const k of Object.keys(MT)) T[k] = Object.assign(T[k] || {}, { moreTypes: MT[k] }); }

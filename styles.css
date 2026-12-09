@@ -2180,7 +2180,7 @@ html.tbx-open{overflow:hidden}
 /* SAME SPACE BELOW AS ABOVE (owner, 2026-12-09 07:30 screenshot of the results page: "legyen ugyanannyi a hely lent mint fent"): the
    Listing · Map view · Subscribe · Newest row had ~17px above it (search card) but only ~8px below (cards) – the results now start 9px lower. */
 @media (min-width:721px){.wrap > .hero + #res{margin-top:9px}}
-/* MORE BOX = ONLY THE MISSING TYPES (owner, 2026-12-09 07:32): no group strips; centred rows of 5 on PC, 4 on tablets, 3 on phones. */
+/* MORE BOX = ONLY THE MISSING TYPES (owner, 2026-12-09 07:32): group strips stay ("maradjon a kategória kiírás"); centred rows of 5 on PC, 4 on tablets, 3 on phones. */
 .tbx-box{width:min(680px,calc(100vw - 32px))}
 .tbx-grid{display:flex!important;flex-wrap:wrap;justify-content:center;gap:12px;padding-top:2px}
 .tbx-grid > .ct-c{flex:0 0 calc((100% - 48px) / 5)}

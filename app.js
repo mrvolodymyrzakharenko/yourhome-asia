@@ -643,7 +643,8 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
 // box (dim backdrop, "Property type" + drawn ×) with every type of TYPE_GROUPS as the strip's photo tiles, group names as pale-pink
 // strips. PC 8 per row (no scrolling), tablets 6, phones 3 (the box scrolls inside).
 // ONLY THE MISSING ONES (owner, 2026-12-09 07:32: "csak az kell ami hiányzik – nem minden!!! … középre … 4-5 box egy sorban … nem kellenek
-// kategória kiírások"): the box lists only the types that have no tile in the strip, no group strips, 5 per row centred (tablets 4, phones 3). Picking a tile = picking it from the old list.
+// kategória kiírások"; 07:32 "maradjon a kategória kiírás"): only the types that have no tile in the strip, under their group strips,
+// 5 per row centred (tablets 4, phones 3). Picking a tile = picking it from the old list.
 // Photos: free Unsplash (CAT_PH) + Pexels (PX_PH, images.pexels.com, free licence).
 const PX_PH = { land: 4718358, comm_land: 732547, farmland: 1838552, plantation: 6129064, warehouse: 4483610, factory: 7192957, restaurant: 1581554,
   resort: 1134175, guesthouse: 534124, borey: 10625963, twin_villa: '1488267.png', link_house: 9602644, flat_house: 2448764, flat: 4906398,
@@ -657,7 +658,7 @@ function typeBox(sel) {
   document.querySelector('.tbx')?.remove();
   const cur = sel.value || '', box = document.createElement('div');
   box.className = 'tbx'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', t('type'));
-  box.innerHTML = `<div class="tbx-bg" data-tbclose></div><div class="tbx-box"><div class="tbx-head">${esc(t('type'))}<button type="button" class="tbx-x" data-tbclose aria-label="${esc(t('close') || 'Close')}">${XIC}</button></div><div class="tbx-body"><div class="tbx-grid">${TYPE_GROUPS.flatMap(([, ks]) => ks).filter(k => !TILE_ORDER.includes(k) && k !== 'room').map(k => `<button type="button" class="ct-c${k === cur ? ' on' : ''}" data-tbv="${k}">${tbImg(k)}<span>${esc(typeLab(k))}</span></button>`).join('')}</div></div></div>`;
+  box.innerHTML = `<div class="tbx-bg" data-tbclose></div><div class="tbx-box"><div class="tbx-head">${esc(t('type'))}<button type="button" class="tbx-x" data-tbclose aria-label="${esc(t('close') || 'Close')}">${XIC}</button></div><div class="tbx-body">${TYPE_GROUPS.map(([g, ks]) => [g, ks.filter(k => !TILE_ORDER.includes(k) && k !== 'room')]).filter(([, ks]) => ks.length).map(([g, ks]) => `<div class="tbx-g">${esc(t(g))}</div><div class="tbx-grid">${ks.map(k => `<button type="button" class="ct-c${k === cur ? ' on' : ''}" data-tbv="${k}">${tbImg(k)}<span>${esc(typeLab(k))}</span></button>`).join('')}</div>`).join('')}</div></div>`;
   const close = () => { box.remove(); document.removeEventListener('keydown', esc_); document.documentElement.classList.remove('tbx-open'); };
   const esc_ = e => { if (e.key === 'Escape') close(); };
   box.addEventListener('click', e => { if (e.target.closest('[data-tbclose]')) return close(); const b = e.target.closest('[data-tbv]'); if (!b) return;

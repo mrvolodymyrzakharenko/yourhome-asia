@@ -855,9 +855,27 @@ function citiesBlock(counts, all) {
   return `<section class="block cities"><div class="bh"><h2>${t('moreCities')}</h2></div><div class="crow">${list.map(cardC).join('')}</div></section>`;
 }
 
+// NO FLASH ON A CATEGORY CLICK (owner, 2026-12-09 07:16: "amikor a kategóriákra kattintok, villanásszerűen változik az alsó filter box és az
+// alatta lévő 4 menü"): home ↔ results redraws keep the category tile strip's DOM (its photos are not re-created and re-decoded) – only the
+// changed classes / labels are copied over; everything else is drawn new as before.
+function setPageKeepTiles(html) {
+  const old = app.querySelector('#catTiles'); if (old) old.remove();
+  app.innerHTML = html;
+  const nu = app.querySelector('#catTiles'); if (!old || !nu || old.children.length !== nu.children.length) return;
+  const oc = [...old.children];
+  [...nu.children].forEach((n, i) => { const o = oc[i]; if (o.outerHTML === n.outerHTML) return;
+    const oi = o.querySelector('img'), ni = n.querySelector('img');
+    if (o.tagName !== n.tagName || !oi || !ni || oi.getAttribute('src') !== ni.getAttribute('src')) { o.replaceWith(n.cloneNode(true)); return; }
+    [...o.attributes].forEach(a => { if (!n.hasAttribute(a.name)) o.removeAttribute(a.name); });
+    [...n.attributes].forEach(a => { if (o.getAttribute(a.name) !== a.value) o.setAttribute(a.name, a.value); });
+    [...o.childNodes].forEach(c => { if (c !== oi) c.remove(); });
+    [...n.childNodes].forEach(c => { if (c.nodeName !== 'IMG') o.appendChild(c.cloneNode(true)); });
+  });
+  nu.replaceWith(old);
+}
 async function viewHome() {
-  app.innerHTML = `<div class="wrap">${hero()}
-    <div id="blocks">${skelRow()}${skelRow()}</div></div>`;
+  setPageKeepTiles(`<div class="wrap">${hero()}
+    <div id="blocks">${skelRow()}${skelRow()}</div></div>`);
   let st = {};
   const box = document.getElementById('chipBox');
   const homeTools = () => {   // same tools as the results page: Subscribe opens the Telegram alert form, Newest opens the sorted results
@@ -916,8 +934,8 @@ async function viewSearch() {
   const view = p.view === 'map' ? 'map' : 'grid';
   const deal = p.deal || '';
   const cat = p.beds === '0' ? 'studio' : (p.type || '');   // any type – a non-tile type lights the "More" tile with its name
-  app.innerHTML = `<div class="wrap">${hero(p, deal, cat)}
-    <div id="res">${p.view === 'map' ? '' : skelRow(false)}</div></div>`;
+  setPageKeepTiles(`<div class="wrap">${hero(p, deal, cat)}
+    <div id="res">${p.view === 'map' ? '' : skelRow(false)}</div></div>`);
   // Results tools in the filters' second row (owner, 2026-11-24: "a Telegram alerts oda nem kell kiírni, hanem egy Telegram
   // logó… ha rámegy, kiírja… ne legyen kiírva, hogy sort, csak newest… lenyílik… két sorba, nem háromba"):
   // More filters | Listings | Map | Telegram logo (bubble on hover) | Newest ▾

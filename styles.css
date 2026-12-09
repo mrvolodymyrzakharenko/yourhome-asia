@@ -2114,3 +2114,9 @@ body:has(.more-panel:not([hidden])){overflow:hidden}
    no longer shown on any screen – it stays in the page, visually hidden, so Google and screen readers still get the H1.
    The small line under it (heroSub) stays as the top line of the search area. */
 .hero>h1{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}
+/* HOVER ZOOM 25% STRONGER + VISIBLY RAISED (owner, 2026-12-09 07:17: "legyen a zoom is effekt még 25% nagyobb, emelkedjen ki láthatóan"):
+   the card grows 3.75% (was 3%) in place and gets a deeper shadow, so it clearly stands out above its neighbours. */
+@media (hover:hover) and (pointer:fine){
+  .card{transition:transform .22s ease,box-shadow .22s ease!important}
+  .card:hover{transform:scale(1.0375)!important;z-index:3;box-shadow:0 22px 48px -14px rgba(3,46,161,.32),0 8px 18px rgba(15,23,42,.10)!important}
+}

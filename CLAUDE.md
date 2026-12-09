@@ -236,6 +236,9 @@ never touch the Study tables. When a new standing rule is agreed with the owner,
 - PHOTO COUNT = 4th ICON AT THE BOTTOM (owner, 2026-12-09 07:00: "a photo ikont tedd a legaljára – és akkor 4 ikon lesz ott – középre";
   replaces the 06:54 "under the heart" version): every card's contact row = Call · WhatsApp · Telegram · 📷 N, centred (agentBar() .ypc –
   a pill as tall as the round buttons; not a .yab, so a click opens the listing). No camera pill on the photo on any screen.
+- NO FLASH ON A CATEGORY CLICK (owner, 2026-12-09 07:16: "amikor a kategóriákra kattintok, villanásszerűen változik az alsó filter box és
+  az alatta lévő 4 menü"): viewHome / viewSearch draw through setPageKeepTiles() in app.js – the category strip's DOM (photos) is kept and
+  only its changed classes / labels are copied, so the photos are not re-created; the rest of the page is drawn as before.
 - PHONE SEARCH CARD (owner, 2026-11-24 20:08): City · District · Type · Budget in ONE row (City a little wider, short labels),
   then Post listing + Search in the row below.
 - POST LISTING RIPPLE (owner, 2026-11-27: "mint a study portálon vibráljon, hullámozzon, de ne nagyon, kellemesen"): the header and
@@ -377,7 +380,7 @@ never touch the Study tables. When a new standing rule is agreed with the owner,
   keeps its wider size so every type fits without scrolling.
 
 - CARD HOVER = "B" (owner, 2026-11-26, picked from 4 demos; 2026-12-09 07:01: "ne felfelé mozgó effekt – hanem zoom in!" → the card no longer
-  lifts, it grows 3% in place – last block of styles.css): on mouse screens the card lifts 4px, a soft royal-blue shadow
+  lifts, it grows 3% in place – last block of styles.css; 07:17 "még 25% nagyobb, emelkedjen ki láthatóan" → 3.75% + a deeper blue shadow): on mouse screens the card lifts 4px, a soft royal-blue shadow
   appears, the photo zooms 6.25% inside its frame (.ph>img / .ygal; was 5% – owner 2026-12-09 06:39: "25%-kal nagyobb"), the title turns blue, the "View →" arrow slides 4px right
   (last block of styles.css). Touch screens and "reduce motion" unchanged.
 

@@ -373,7 +373,8 @@ never touch the Study tables. When a new standing rule is agreed with the owner,
   .ypk lists – end of styles.css). Contents get smaller or go two per row to fit. Exception: the two-column Type list (.ypk-all)
   keeps its wider size so every type fits without scrolling.
 
-- CARD HOVER = "B" (owner, 2026-11-26, picked from 4 demos): on mouse screens the card lifts 4px, a soft royal-blue shadow
+- CARD HOVER = "B" (owner, 2026-11-26, picked from 4 demos; 2026-12-09 07:01: "ne felfelé mozgó effekt – hanem zoom in!" → the card no longer
+  lifts, it grows 3% in place – last block of styles.css): on mouse screens the card lifts 4px, a soft royal-blue shadow
   appears, the photo zooms 6.25% inside its frame (.ph>img / .ygal; was 5% – owner 2026-12-09 06:39: "25%-kal nagyobb"), the title turns blue, the "View →" arrow slides 4px right
   (last block of styles.css). Touch screens and "reduce motion" unchanged.
 

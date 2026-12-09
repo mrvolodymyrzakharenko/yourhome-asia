@@ -2103,3 +2103,9 @@ body:has(.more-panel:not([hidden])){overflow:hidden}
 @media (max-width:1100px){.ypc{height:30px;padding:0 8px;border-width:1.2px;font-size:11px}.ypc svg{width:14px;height:14px}}
 @media (min-width:721px){.row4 .ypc,.grid .ypc,.row-scroll .ypc{height:29px;padding:0 8px;font-size:11px}}
 @media (max-width:359px){.ypc{height:27px;padding:0 6px}}
+/* HOVER = ZOOM IN, NOT LIFT (owner, 2026-12-09 07:01: "a kártyáknál ne felfelé mozgó effekt – hanem zoom in!"): on mouse screens the
+   whole card grows 3% in place (no upward move); the blue shadow and the photo zoom inside stay. */
+@media (hover:hover) and (pointer:fine){
+  .card{transform-origin:center center}
+  .card:hover{transform:scale(1.03)!important;z-index:2}
+}

@@ -223,6 +223,8 @@ never touch the Study tables. When a new standing rule is agreed with the owner,
 - SEARCH CARD 5% LOWER (owner, 2026-12-09 06:41 Chisinau): the card is ~5% lower on every screen (last block of styles.css). Its PC
   width STAYS 972px – a full content-width (1200px) card was tried and reverted (owner 06:44: "állítsd vissza a szélességét, így nem
   néz ki jól"); don't widen it again without the owner's OK.
+- FIRST BLOCK CLOSE UNDER THE SEARCH AREA (owner, 2026-12-09 06:46 Chisinau: "hatalmas a hely a kártyák és a felette lévő tartalom
+  közt"): PC/tablets – .hero padding-bottom 6px + the first #blocks block margin-top 16px (~22px gap under Listing · Map instead of ~56px).
 - PHONE SEARCH CARD (owner, 2026-11-24 20:08): City · District · Type · Budget in ONE row (City a little wider, short labels),
   then Post listing + Search in the row below.
 - POST LISTING RIPPLE (owner, 2026-11-27: "mint a study portálon vibráljon, hullámozzon, de ne nagyon, kellemesen"): the header and

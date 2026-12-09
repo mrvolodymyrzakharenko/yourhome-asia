@@ -2067,3 +2067,10 @@ body:has(.more-panel:not([hidden])){overflow:hidden}
   .sbox{padding-top:calc(var(--sbpt,10px)*.8)!important}
   .sbox .f{padding-top:5px!important;padding-bottom:5px!important}
 }
+/* PC + TABLETS: FIRST BLOCK CLOSER (owner, 2026-12-09 06:46 Chisinau, screenshot: "hatalmas a hely a kártyák és a felette lévő tartalom
+   közt… kisebbre"): the gap between the Listing · Map row and the first listing block heading goes from ~56px to ~22px (phones were
+   already tightened at 10:38). */
+@media (min-width:721px){
+  .hero{padding-bottom:6px!important}
+  #blocks>section.block:first-child,#blocks>.block:first-of-type{margin-top:16px!important}
+}

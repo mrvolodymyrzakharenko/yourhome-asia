@@ -311,6 +311,12 @@ never touch the Study tables. When a new standing rule is agreed with the owner,
   each text (hdr-tag margin-left 0, padding-left 10px = the header gap). The slogan (heroSub, every language) has NO full stop at the end.
   PHONES (owner, 2026-12-09 07:52: "két soros de nagyobb betű… középre"): two lines, 15px / 600 red, centred both ways (max 96px;
   ≤379px 13.5px; ru / km 13px – their long words), end of fonts.css.
+- CHOOSE COUNTRY (owner, 2026-12-09 08:04: "vedd ki a become a partner gombot… lenyíló Cambodia gomb… alatta Laos, Indonesia, Vietnam…
+  az usd és a telegram között… a többi gomb ne legyen kattintható"): the header "Become a partner" pill is GONE (it stays in the Menu list
+  and the footer); in its place a "Cambodia" pill with a drawn flag + chevron (#ctyBtn, .cty) sits between the currency select and the
+  Telegram icon and drops down "Choose country": Cambodia (link, pink patch) · Laos · Indonesia · Vietnam (greyed, "Soon", not clickable).
+  Shown on screens >980px (like the old partner pill). Keys cty_* / ctyChoose / ctySoon (end of i18n.js); flags + toggle after openLangs in
+  app.js; styles end of header.css.
 - HEADER TAGLINE (owner, 2026-12-09: "írd ki ezt a logó mellé és vedd ki a tartalomból pc és tab nézetben"): on PC + tablet (>720px)
   the heroSub line ("Rent, buy and sell property in Cambodia.", 8 languages) sits right after the logo (span.hdr-tag data-i18n,
   thin divider left, 13px / 500 grey, one line on wide screens, wraps to two on tablets) and the hero line under the title is

@@ -233,6 +233,9 @@ never touch the Study tables. When a new standing rule is agreed with the owner,
   Listing · Map view · Subscribe · Newest row sits centred in the first block's heading row, between "Recommended for you" and
   "See all" (#chipBox absolute under .hero, no transform, only its buttons catch clicks). Phones and the results page keep the row
   under the card. End of styles.css.
+- FADE OUT, THEN IN (owner, 2026-12-09 07:38: "fade out… letűnik, nincs áttetsző effekt… kijön a no listing"): on a category / filter
+  change the old cards fade out completely (.2s, never a dimmed see-through state), then the new cards or "No listings" fade in (.3s)
+  (viewSearch res-wait / res-in; replaces the .55 dimming of the no-flicker rule; end of styles.css).
 - CARD CONTACT TOOLTIPS (owner, 2026-12-09 07:34): on mouse screens hovering a card's Call · WhatsApp · Telegram button shows a small dark
   bubble above the button row: "Call the owner / agent", "Contact the owner / agent on WhatsApp / Telegram" (agent = the listing's agent or
   agency profile, or posted by an agent; else owner). Keys ct_* in i18n.js (8 languages), agentBar() data-tip, styles at the end of styles.css.

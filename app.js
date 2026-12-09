@@ -981,7 +981,7 @@ async function viewSearch() {
   const res = document.getElementById('res');
   let skelT = 0;
   if (view === 'grid') {
-    if (oldGrid) { res.classList.add('res-wait'); oldGrid.forEach(n => res.appendChild(n)); }
+    if (oldGrid) { oldGrid.forEach(n => res.appendChild(n)); res.style.minHeight = Math.max(oldH, 320) + 'px'; void res.offsetWidth; res.classList.add('res-wait'); }
     else { res.style.minHeight = Math.max(oldH, 320) + 'px'; skelT = setTimeout(() => { if (res.isConnected && seq === searchSeq) res.innerHTML = skelRow(false); }, 300); }
   }
   // Results tools in the filters' second row (owner, 2026-11-24: "a Telegram alerts oda nem kell kiírni, hanem egy Telegram
@@ -1010,8 +1010,11 @@ async function viewSearch() {
   document.getElementById('sortSel').onchange = e => upd({ sort: e.target.value === 'new' ? '' : e.target.value });
   document.getElementById('chipBox').addEventListener('click', e => { const b = e.target.closest('.vsw a'); if (!b) return; e.preventDefault(); e.stopPropagation(); upd({ view: b.dataset.v === 'map' ? 'map' : '' }); }, true);
   document.getElementById('notifyBtn').onclick = () => alertModal(p);
-  const list = await fetchListings(p);
+  const t0 = Date.now(), list = await fetchListings(p);
   clearTimeout(skelT);
+  // FADE OUT, THEN IN (owner, 2026-12-09 07:38: "a kártya… fadeout és letűnik, nincs áttetsző effekt"): the old cards fade out fully
+  // (no dimmed see-through state) – wait for that, then the new cards or "No listings" fade in.
+  if (oldGrid && Date.now() - t0 < 220) await new Promise(r => setTimeout(r, 220 - (Date.now() - t0)));
   if (seq !== searchSeq || !res.isConnected) return;   // a newer click is already drawing
   res.classList.remove('res-wait'); res.style.minHeight = '';
   setTimeout(() => res.removeAttribute('data-nofade'), 0);   // after fade.js has seen this swap – later additions fade as usual

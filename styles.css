@@ -2195,3 +2195,9 @@ html.tbx-open{overflow:hidden}
   .yab[data-tip]::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 8px);transform:translate(-50%,4px);max-width:180px;width:max-content;padding:6px 10px;border-radius:9px;background:#0F172A;color:#fff;font-size:11.5px;font-weight:500;line-height:1.3;letter-spacing:0;text-align:center;white-space:normal;box-shadow:0 6px 16px rgba(15,23,42,.22);opacity:0;pointer-events:none;transition:opacity .15s ease,transform .15s ease;z-index:5}
   .yab[data-tip]:hover::after,.yab[data-tip]:focus-visible::after{opacity:1;transform:translate(-50%,0)}
 }
+/* FADE OUT, THEN IN (owner, 2026-12-09 07:38: "fade out… és letűnik… nincs áttetsző effekt… kijön a no listing"): on a category / filter
+   change the old cards fade out completely (.2s) instead of staying dimmed; the new cards or the "No listings" box then fade in (.3s). */
+#res.res-wait{opacity:0!important;transition:opacity .2s ease!important;pointer-events:none}
+#res.res-in{animation:yhResIn2 .3s ease both!important}
+@keyframes yhResIn2{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){#res.res-in{animation:none!important}#res.res-wait{transition:none!important}}

@@ -494,7 +494,7 @@ function card(l) {
     </div></a>`;
 }
 // 10 categories, 5 + 5 (owner, 2026-11-24): the 5th top item "Projects" opens New projects
-document.addEventListener('click', e => { const b = e.target.closest('#dealTabs [data-go]'); if (!b) return; e.preventDefault(); e.stopPropagation(); go(b.dataset.go); }, true);
+document.addEventListener('click', e => { const b = e.target.closest('#dealTabs [data-go], #catTiles [data-go]'); if (!b) return; e.preventDefault(); e.stopPropagation(); go(b.dataset.go); }, true);
 // Phone card photo slider like vietrent (owner, 2026-11-24: "pöttyök… ha rákattint a pöttyre, a képek mozognak a kártyán belül"):
 // swipe the photos sideways or tap a dot; the dots follow. A tap on the photo itself still opens the listing.
 document.addEventListener('click', e => {
@@ -611,14 +611,19 @@ const dealRow = (deal, cat, id) => `<div class="deal-tabs" id="${id}">${['rent',
 // (Study .hxd-c look), above the Rent · Sell · Buy · Rooms · Projects row. PC one centred row, phones/tablets one sideways row.
 // No zoom yet. Photos: free Unsplash (images.unsplash.com, sized by imgSrc). Clicks = the old category words (same handler).
 const CAT_PH = { hotel: '1611892440504-42a792e24d32', hostel: '1555854877-bab0e564b8d5', office: '1497366754035-f200968a6e72', shophouse: '1528698827591-e19ccd7bc23d', apartment: '1602082550187-3f954840a0f7', condo: '1652882860902-7c6b0f88ef23', studio: '1630699375019-c334927264df', villa: '1582610116397-edb318620f90', house: '1629078691977-dc51747c0263' };
-const catTiles = cat => `<div class="cat-tiles" id="catTiles" role="group" aria-label="${esc(t('type'))}">${CATS.map(([k, lab]) => { const u = 'https://images.unsplash.com/photo-' + CAT_PH[k]; return `<button type="button" class="ct-c${k === cat ? ' on' : ''}" data-cat="${k}" aria-pressed="${k === cat}"><img src="${esc(imgSrc(u, 260))}" srcset="${esc(imgSrc(u, 260))} 260w, ${esc(imgSrc(u, 520))} 520w" sizes="120px" alt="" width="115" height="60" decoding="async"><span>${t(lab)}</span></button>`; }).join('')}</div>`;
+// + ROOMS · PROJECTS (owner, 2026-12-09 10:24: "tedd ki az összes kategóriát abba a sorba… egyszer… vedd ki azt az egy sort"): the
+// Rent · Sell · Buy · Rooms · Projects row is hidden (Rent / Sell / Buy = the "I want" field); Rooms and Projects are tiles here.
+// #dealTabs stays in the DOM (hidden) – it still keeps the current deal for the search code.
+const TILE_EXTRA = [['room', 'room', '1741156386380-0236c72eb6f9'], ['projects', 'projectsShort', '1703224204050-695c5dffc734']];
+const ctImg = id => { const u = 'https://images.unsplash.com/photo-' + id; return `<img src="${esc(imgSrc(u, 260))}" srcset="${esc(imgSrc(u, 260))} 260w, ${esc(imgSrc(u, 520))} 520w" sizes="120px" alt="" width="115" height="60" decoding="async">`; };
+const catTiles = (cat, deal) => `<div class="cat-tiles" id="catTiles" role="group" aria-label="${esc(t('type'))}">${TILE_EXTRA.map(([k, lab, ph]) => k === 'room' ? `<button type="button" class="ct-c${deal === 'room' ? ' on' : ''}" data-deal="room" aria-pressed="${deal === 'room'}">${ctImg(ph)}<span>${t(lab)}</span></button>` : `<button type="button" class="ct-c" data-go="#/projects">${ctImg(ph)}<span>${t(lab)}</span></button>`).join('')}${CATS.map(([k, lab]) => { const u = 'https://images.unsplash.com/photo-' + CAT_PH[k]; return `<button type="button" class="ct-c${k === cat ? ' on' : ''}" data-cat="${k}" aria-pressed="${k === cat}"><img src="${esc(imgSrc(u, 260))}" srcset="${esc(imgSrc(u, 260))} 260w, ${esc(imgSrc(u, 520))} 520w" sizes="120px" alt="" width="115" height="60" decoding="async"><span>${t(lab)}</span></button>`; }).join('')}</div>`;
 function searchBox(p = {}, deal = p.deal || 'rent', cat = '') {
-  return `${catTiles(cat)}${dealRow(deal, cat, 'dealTabs')}
+  return `${catTiles(cat, deal)}${dealRow(deal, cat, 'dealTabs')}
   <form class="sbox" id="sbox">
     <div class="f f-want"><label><span class="mf-l">${t('wantTo')}</span><span class="mf-s">${t('wantShort')}</span></label><select name="want" id="wantSel" aria-label="${esc(t('wantTo'))}">${[['rent', t('rent')], ['sell', t('sell')], ['buy', t('buy')]].map(([v, lab]) => `<option value="${v}"${v === (deal === 'sale' ? 'buy' : 'rent') ? ' selected' : ''}>${esc(lab)}</option>`).join('')}</select></div>
-    <div class="f"><label>${t('city')}</label><select name="city" id="citySel" aria-label="${esc(t('city'))}">${CITY_NAMES.map(c => `<option value="${esc(c)}"${c === (p.city || 'Phnom Penh') ? ' selected' : ''}>${esc(cityLabel(c))}</option>`).join('')}</select></div>
+    <div class="f"><label>${t('city')}</label><select name="city" id="citySel" aria-label="${esc(t('city'))}"><option value="">${t('any')}</option>${CITY_NAMES.map(c => `<option value="${esc(c)}"${c === p.city ? ' selected' : ''}>${esc(cityLabel(c))}</option>`).join('')}</select></div>
     <div class="f addr"><label><span class="mf-l">📍 </span>${t('district')}</label><select name="q" id="distSel" aria-label="${esc(t('district'))}">${districtOpts(p.city || 'Phnom Penh', p.q)}</select></div>
-    <div class="f"><label><span class="mf-l">${t('type')}</span><span class="mf-s">${t('typeShort')}</span></label><select name="type" data-all><option value="">${t('any')}</option>${typeOpts(p.type, true)}</select></div>
+    <input type="hidden" name="type" value="${esc(p.type || '')}"><!-- no Type field (owner, 2026-12-09 10:26: "a type az már meg van adva fönt képekkel") – the photo tiles set it; kept hidden so Search keeps the picked type -->
     <div class="f"><label>${t('budget')}</label><select name="max" id="maxSel">${budgetOpts(deal || 'rent', p.max)}</select></div>
     <div class="sbtns">${sbMoreBtn(p, deal)}<button type="button" class="btn sb-reset" data-sbreset>${t('sbReset')}</button><button class="btn blue">${t('search')} →</button></div>
   </form>
@@ -643,12 +648,12 @@ const budgetOpts = (deal, cur) => `<option value="">${t('any')}</option>` + BUDG
 const goSell = form => { const f = new FormData(form), p = new URLSearchParams({ deal: 'sale' }); if (TYPES.includes(f.get('type'))) p.set('type', f.get('type')); go('#/post?' + p); };
 function wireSearchBox(onSubmit) {
   let deal = document.querySelector('#dealTabs .on').dataset.deal;
-  document.getElementById('dealTabs').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.cat) { const p = new URLSearchParams({ deal: STAY_CATS.includes(b.dataset.cat) ? (deal === 'sale' ? 'sale' : 'daily') : deal === 'room' || (BIZ_CATS.includes(b.dataset.cat) && deal === 'daily') ? 'rent' : deal }); b.dataset.cat === 'studio' ? p.set('beds', '0') : p.set('type', b.dataset.cat); return go('#/search?' + p); } deal = b.dataset.deal; document.querySelectorAll('#dealTabs button').forEach(x => x.classList.toggle('on', x === b)); document.getElementById('maxSel').innerHTML = budgetOpts(deal); onSubmit && onSubmit(deal, true); };
-  document.getElementById('catTiles').onclick = document.getElementById('dealTabs').onclick;
+  document.getElementById('dealTabs').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.cat) { const p = new URLSearchParams({ deal: STAY_CATS.includes(b.dataset.cat) ? (deal === 'sale' ? 'sale' : 'daily') : deal === 'room' || (BIZ_CATS.includes(b.dataset.cat) && deal === 'daily') ? 'rent' : deal }); b.dataset.cat === 'studio' ? p.set('beds', '0') : p.set('type', b.dataset.cat); return go('#/search?' + p); } deal = b.dataset.deal; document.querySelectorAll('#dealTabs button').forEach(x => x.classList.toggle('on', x === b || (!!x.dataset.deal && x.dataset.deal === b.dataset.deal))); document.getElementById('maxSel').innerHTML = budgetOpts(deal); onSubmit && onSubmit(deal, true); };
+  document.getElementById('catTiles').onclick = e => { const b = e.target.closest('[data-deal]'); if (b) { document.querySelectorAll('#catTiles [data-deal]').forEach(x => x.classList.toggle('on', x === b)); const w = document.getElementById('wantSel'); if (w) w.value = 'rent'; } return document.getElementById('dealTabs').onclick(e); };
   // Rent · Sell · Buy field in the search card (owner, 2026-11-26 07:08: "plusz mező, rent - sell - buy, alapból a renten"):
   // Buy = sale search, Rent = the rent tab picked (Daily / Rooms stay), Sell = the post form preset to a sale listing
   const want = document.getElementById('wantSel');
-  want.onchange = () => { const v = want.value; if (v === 'sell') return; const d = v === 'buy' ? 'sale' : (deal === 'sale' ? 'rent' : deal); if (d === deal) return; deal = d; document.querySelectorAll('#dealTabs [data-deal]').forEach(x => x.classList.toggle('on', x.dataset.deal === d)); document.getElementById('maxSel').innerHTML = budgetOpts(deal); onSubmit && onSubmit(deal, true); };
+  want.onchange = () => { const v = want.value; if (v === 'sell') return; const d = v === 'buy' ? 'sale' : (deal === 'sale' ? 'rent' : deal); if (d === deal) return; deal = d; document.querySelectorAll('#dealTabs [data-deal], #catTiles [data-deal]').forEach(x => x.classList.toggle('on', x.dataset.deal === d)); document.getElementById('maxSel').innerHTML = budgetOpts(deal); onSubmit && onSubmit(deal, true); };
   document.getElementById('dealTabs').addEventListener('click', e => { const b = e.target.closest('[data-deal]'); if (b) want.value = b.dataset.deal === 'sale' ? 'buy' : 'rent'; });
   document.getElementById('sbox').onsubmit = e => { e.preventDefault(); if (want.value === 'sell') return goSell(e.target); onSubmit(deal); };
   const cs = document.getElementById('citySel'), ds = document.getElementById('distSel');

@@ -190,6 +190,15 @@ never touch the Study tables. When a new standing rule is agreed with the owner,
   sideways-scrolling row (snap, no scrollbar) – the owner's request overrides the old "never sideways scrolling" rule for this strip.
   Picked = red name. Photos: free Unsplash (CAT_PH, sized by imgSrc 260/520w). NO zoom yet – the Study zoom (middle tile 1.10, others
   0.88) is the planned next step. The old per-language CSS order rules for .dt-cat stay in styles.css but no longer match anything.
+- ALL CATEGORIES AS TILES + NO TYPE FIELD + CITY "ANY" (owner, 2026-12-09 10:24–10:26: "tedd ki az összes kategóriát abba a sorba…
+  egyszer… vedd ki azt az egy sort" / "nem more, hanem… filters… a type-ot… vedd ki, mivel… fönt képekkel" / "a city-re… any-nel,
+  Phnom Penhnel kezdődjön"): the tile strip = Rooms · Projects · Hotel · Hostel · Office · Shop · Apartment · Condo · Studio · Villa ·
+  House (TILE_EXTRA + CATS in app.js; Rooms = deal room, Projects → #/projects). The Rent · Sell · Buy · Rooms · Projects word row is
+  HIDDEN (#dealTabs stays in the DOM, display:none – it keeps the current deal; Rent / Sell / Buy = the "I want" field). The search
+  card has four fields – I want · City · District · Budget – and Filters · Reset · Search (sbMore now reads "Filters", 8 languages);
+  the Type field is gone (a hidden input name=type keeps the type picked by a tile). City list starts with "Any" (= all Cambodia,
+  the default), then Phnom Penh and the other cities – replaces "Phnom Penh is the default" in CITIES below for the search card
+  (the post form still defaults to Phnom Penh).
 - PHONE SEARCH CARD (owner, 2026-11-24 20:08): City · District · Type · Budget in ONE row (City a little wider, short labels),
   then Post listing + Search in the row below.
 - POST LISTING RIPPLE (owner, 2026-11-27: "mint a study portálon vibráljon, hullámozzon, de ne nagyon, kellemesen"): the header and

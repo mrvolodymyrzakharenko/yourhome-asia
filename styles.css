@@ -1789,3 +1789,13 @@ html:lang(km) .fadm .fadm-h,html:lang(zh) .fadm .fadm-h,html:lang(th) .fadm .fad
   #dealTabs.deal-tabs{justify-content:center!important}
   #dealTabs.deal-tabs .dt-deal{flex:0 0 auto!important;padding-left:26px!important;padding-right:26px!important}
 }
+/* ALL CATEGORIES IN THE TILE STRIP (owner, 2026-12-09 10:24): Rooms + Projects are tiles too, the Rent · Sell · Buy · Rooms ·
+   Projects word row is hidden (Rent / Sell / Buy = the "I want" field). PC: 11 tiles in one row, as wide as the search card. */
+#dealTabs.deal-tabs{display:none!important}
+.cat-tiles{gap:6px}
+@media (min-width:901px){.cat-tiles .ct-c img{height:54px}}
+/* NO TYPE FIELD IN THE SEARCH CARD (owner, 2026-12-09 10:26): the category photo tiles above set the type, so the card has four
+   fields – I want · City · District · Budget – then Filters · Reset · Search. Tablets: two fields per row. */
+@media (min-width:901px){.sbox{grid-template-columns:repeat(4,minmax(0,1fr)) auto!important}}
+@media (min-width:721px) and (max-width:900px){.sbox .f-want{grid-column:auto!important}}
+@media (max-width:720px){.sbox{grid-template-columns:.9fr 1.3fr 1.1fr 1fr!important}}

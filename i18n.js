@@ -487,16 +487,16 @@ th: {"moreOpt": "ตัวเลือกเพิ่มเติม", "descShor
 };
 for (const k of Object.keys(SF)) T[k] = Object.assign(T[k] || {}, SF[k]); }
 
-/* MORE · RESET · SEARCH buttons of the search card (owner, 2026-11-30): sbMore / sbReset */
+/* MORE · RESET · SEARCH buttons of the search card (owner, 2026-11-30): sbMore / sbReset – sbMore reads "Filters" since 2026-12-09 */
 { const SB = {
-en: {"sbMore": "More", "sbReset": "Reset"},
-km: {"sbMore": "បន្ថែម", "sbReset": "សម្អាត"},
-zh: {"sbMore": "更多", "sbReset": "重置"},
-fr: {"sbMore": "Plus", "sbReset": "Effacer"},
-ja: {"sbMore": "詳細", "sbReset": "リセット"},
-ru: {"sbMore": "Ещё", "sbReset": "Сброс"},
-vi: {"sbMore": "Thêm", "sbReset": "Đặt lại"},
-ko: {"sbMore": "더보기", "sbReset": "초기화"},
-th: {"sbMore": "เพิ่มเติม", "sbReset": "ล้าง"}
+en: {"sbMore": "Filters", "sbReset": "Reset"},
+km: {"sbMore": "តម្រង", "sbReset": "សម្អាត"},
+zh: {"sbMore": "筛选", "sbReset": "重置"},
+fr: {"sbMore": "Filtres", "sbReset": "Effacer"},
+ja: {"sbMore": "絞り込み", "sbReset": "リセット"},
+ru: {"sbMore": "Фильтры", "sbReset": "Сброс"},
+vi: {"sbMore": "Bộ lọc", "sbReset": "Đặt lại"},
+ko: {"sbMore": "필터", "sbReset": "초기화"},
+th: {"sbMore": "ตัวกรอง", "sbReset": "ล้าง"}
 };
 for (const k of Object.keys(SB)) T[k] = Object.assign(T[k] || {}, SB[k]); }

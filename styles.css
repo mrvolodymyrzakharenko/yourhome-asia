@@ -2222,7 +2222,10 @@ html.tbx-open{overflow:hidden}
 .more-panel .mp-box .mp-grid+.mp-grp{margin-top:4px}
 .more-panel .mp-box .mp-gt{font-size:11px!important;font-weight:600!important;letter-spacing:.06em;text-transform:uppercase;color:#7A8499;margin:0 0 8px 2px;text-align:left}
 .more-panel .mp-box .chips.mp-g{display:flex;flex-wrap:wrap;justify-content:flex-start!important;gap:6px!important;row-gap:7px!important;padding:0!important;margin:0!important;border-top:0!important}
-/* CATEGORY TILE PHOTOS 5% BIGGER (owner, 2026-12-09 11:30: "legyen a kategória boxokon a kép nagyobb, mert túl nagy a hely a szövegnek –
-   kezdjünk 5% nagyobb képpel"; 11:32 "még 10% nagyobb"): PC 62 → 65 → 72 → 79px (11:33 "még 10%"), phones / tablets 56 → 59 → 65 → 72px (the More tile's icon box follows). */
-@media (max-width:900px){.cat-tiles .ct-c img,.cat-tiles .ct-more{height:72px!important}}
-@media (min-width:901px){.cat-tiles .ct-c img,.cat-tiles .ct-more{height:79px!important}}
+/* CATEGORY TILE PHOTOS BIGGER, BOX UNCHANGED (owner, 2026-12-09 11:30–11:34: "a kép nagyobb, mert túl nagy a hely a szövegnek" … "nem kell
+   növelni a box méretét, az marad amilyen eredetileg volt, csak a kép nagyobb!"): the tile keeps its original height (PC 108px, phones /
+   tablets 102px); the photo fills everything above the name (flex) and the name keeps only its own line(s) – no reserved second line. */
+.cat-tiles .ct-c{height:108px;gap:4px!important;padding:4px 4px 6px!important}
+.cat-tiles .ct-c img,.cat-tiles .ct-more{flex:1 1 auto!important;height:auto!important;min-height:0}
+.cat-tiles .ct-c span{min-height:0!important;flex:none}
+@media (max-width:900px){.cat-tiles .ct-c{height:102px}}

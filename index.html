@@ -19,6 +19,8 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://yourhome.asia/#org","name":"YourHome Cambodia","url":"https://yourhome.asia/","logo":"https://yourhome.asia/logo.png","telephone":"+855 96 306 8590","email":"info@yourhome.asia","address":{"@type":"PostalAddress","addressLocality":"Phnom Penh","addressCountry":"KH"}},{"@type":"WebSite","@id":"https://yourhome.asia/#web","name":"YourHome.asia","url":"https://yourhome.asia/","publisher":{"@id":"https://yourhome.asia/#org"},"potentialAction":{"@type":"SearchAction","target":"https://yourhome.asia/search?q={search_term_string}","query-input":"required name=search_term_string"}}]}</script>
 <!--/seo-->
 <style>#app>.ssr{opacity:0!important;visibility:hidden!important;animation:none!important;min-height:60vh}</style>
+<style>html.yh-i-h .hdr-in,html.yh-i-a #app,html.yh-i-a .yft,html.yh-i-a .bnav{opacity:0}</style>
+<script>(function(){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||/^\/(cambodia\/)?admin/.test(location.pathname))return;var d=document.documentElement;d.className+=' yh-i-h yh-i-a';setTimeout(function(){d.classList.remove('yh-i-h','yh-i-a')},4500)}catch(e){}})()</script><!-- page-load fade, once (fade.js first block) -->
 <script src="/router.js?v=2"></script>
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm">
 <link rel="modulepreload" href="/app.js?v=20261209cc1"><link rel="modulepreload" href="/i18n.js"><link rel="modulepreload" href="/agents.js"><link rel="modulepreload" href="/popup.js"><link rel="modulepreload" href="/partners.js"><link rel="modulepreload" href="/blog.js">
@@ -150,7 +152,7 @@ window.addEventListener('hashchange',function(){d.hidden=true;});
 document.getElementById('drClose').addEventListener('click',function(e){e.stopPropagation();d.hidden=true;});})();
 </script>
 <script src="/picker.js?v=8" defer></script>
-<script src="/fade.js?v=5" defer></script>
+<script src="/fade.js?v=6" defer></script>
 <script type="module" src="/app.js?v=20261209cc1"></script>
 </body>
 </html>

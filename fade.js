@@ -1,3 +1,66 @@
+/* PAGE LOAD = EVERYTHING FADES IN ONE AFTER ANOTHER, ONCE (owner, 2026-12-09 08:35: "oldal betöltés – legyen fade in minden
+   egymás után, egyszer"): on the first load of a visit the header items, then every piece of the page that is on the screen
+   (tiles, search card, tools, headings, cards one by one…) and finally the bottom menu fade in in reading order, 55 ms apart.
+   index.html hides header / page / footer / bottom menu from the first paint (html.yh-i-h / yh-i-a) so nothing flashes first.
+   Content below the screen is left to the scroll reveal. Only once per page load – later pages and clicks use the normal fade.
+   Off for "reduce motion" and /admin. */
+(() => {
+  const H = document.documentElement;
+  const off = () => H.classList.remove('yh-i-h', 'yh-i-a');
+  if (!H.classList.contains('yh-i-a')) return;
+  const STEP = 55, MAXD = 2200;
+  const T0 = performance.now();
+  let next = 0, done = false;
+  window.__yhIntro = true;
+  const SPLIT = '#app>*, .wrap, #blocks, #res, .hero, .block, .svc, .svc-g, .svc-row, .tgb, .cat-tiles, .row4, .grid, .row-scroll, .crow, ' +
+    '#chipBox, .chipbox, .page, .ab, .ab-grid, .hdr-r';
+  const play = el => {
+    const now = performance.now() - T0;
+    next = Math.max(next, now);
+    const d = Math.min(next - now, MAXD);
+    next += STEP;
+    el.style.setProperty('--yh-d', Math.round(d) + 'ms');
+    el.classList.remove('yh-in'); void el.offsetWidth; el.classList.add('yh-in');
+    el.addEventListener('animationend', () => el.classList.remove('yh-in'), { once: true });
+  };
+  const collect = (el, out) => {
+    if (el.nodeType !== 1 || /^(SCRIPT|STYLE|LINK|META|TEMPLATE|BR|OPTION|SELECT)$/.test(el.tagName) || el.hidden) return;
+    if (el.classList.contains('ssr') || el.classList.contains('yh-sr') || (el.closest && el.closest('.leaflet-container'))) return;
+    const r = el.getBoundingClientRect();
+    if (r.height < 2 && r.width < 2 && getComputedStyle(el).display !== 'contents') return;
+    if (r.top >= innerHeight * .92 || r.left >= innerWidth || r.bottom < 0) return;      // off screen – scroll reveal / nothing
+    if (el.matches(SPLIT) && el.children.length) { for (const c of el.children) collect(c, out); return; }
+    out.push(el);
+  };
+  const run = list => { const out = []; list.forEach(el => collect(el, out)); out.forEach(play); };
+
+  const start = () => {
+    if (document.body.classList.contains('adm-mode')) { off(); window.__yhIntro = false; return; }
+    run([...document.querySelectorAll('.hdr-in>*')]);
+    H.classList.remove('yh-i-h');
+    const app = document.getElementById('app');
+    let first = true, endT = 0;
+    const finish = () => { if (done) return; done = true; window.__yhIntro = false; mo.disconnect(); off(); };
+    const mo = new MutationObserver(ms => {
+      if (document.body.classList.contains('adm-mode')) return finish();
+      const added = [];
+      for (const m of ms) for (const n of m.addedNodes) if (n.nodeType === 1 && !n.classList.contains('ssr')) added.push(n);
+      if (!added.length) return;
+      // pieces still waiting for their turn: only the outermost new nodes count
+      run(added.filter(n => !added.some(o => o !== n && o.contains(n))));
+      if (first) {
+        first = false;
+        H.classList.remove('yh-i-a');
+        const bn = document.querySelector('.bnav'); if (bn) play(bn);
+        clearTimeout(endT); endT = setTimeout(finish, Math.min(next - (performance.now() - T0), MAXD) + 500);
+      }
+    });
+    if (app) mo.observe(app, { childList: true, subtree: true });
+    setTimeout(() => { if (first) { first = false; finish(); } }, 3000);   // the app never drew – show everything
+  };
+  document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', start) : start();
+})();
+
 /* Fade-in for all new content (owner, 2026-11-24: "minden új tartalom fade in effekttel töltődjön – mobilon is, tabon is").
    Watches #app (every page / route change, cards, results, dashboard tabs) and the listing popup's details pane.
    Every element that gets added fades in; siblings added together come one after another (small stagger);
@@ -45,7 +108,7 @@
   const watch = root => new MutationObserver(ms => {
     const added = [];
     for (const m of ms) for (const n of m.addedNodes) added.push(n);
-    if (added.length) fade(added);
+    if (added.length && !window.__yhIntro) fade(added);
   }).observe(root, { childList: true, subtree: true });
 
   const start = () => {

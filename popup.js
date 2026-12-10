@@ -167,10 +167,10 @@ export async function open(id, push) {
   // Telegram: the advertiser's @username, else their number (t.me/+855… opens the chat by phone number)
   const tgName = C.tgHandle(l.contact_telegram), tgNum = (wa || ph || '').replace('+', '');
   const tg = tgName || (tgNum ? '+' + tgNum : null);
-  dlg.querySelector('.apm-date').textContent = day(l.created_at);
+  { const d = new Date(l.created_at), p2 = n => String(n).padStart(2, '0'); dlg.querySelector('.apm-date').textContent = isNaN(d) ? '' : p2(d.getDate()) + '.' + p2(d.getMonth() + 1) + '.' + d.getFullYear(); }  // owner 2026-12-10: numbers with dots
   dlg.querySelector('.apm-cw').textContent = t('close');
   dlg.querySelector('.apm-cw2').textContent = t('close');
-  dlg.querySelector('.apm-lid').textContent = 'ID ' + String(l.id).slice(0, 8).toUpperCase();
+  dlg.querySelector('.apm-lid').textContent = 'ID ' + String(l.id).slice(0, 7).toUpperCase();  // owner 2026-12-10: one character shorter
   const oi = order.indexOf(l.id);
   dlg.querySelector('.apm-scroll').innerHTML = `
     ${order.length > 1 && oi >= 0 ? `<div class="apm-lnav"><button type="button" data-apm="lprev"${oi ? '' : ' disabled'}>${I.prev}<span>${esc(t('pa_prevS'))}</span></button><small>${oi + 1} / ${order.length}</small><button type="button" data-apm="lnext"${oi < order.length - 1 ? '' : ' disabled'}><span>${esc(t('pa_nextS'))}</span>${I.next}</button></div>` : ''}

@@ -132,12 +132,12 @@ function fitBar() {
   const g = gal.getBoundingClientRect(), r = img.getBoundingClientRect();
   const k = Math.min(r.width / img.naturalWidth, r.height / img.naturalHeight), w = img.naturalWidth * k;
   const x0 = r.left + (r.width - w) / 2 - g.left, x1 = g.right - (r.left + (r.width + w) / 2);
-  bar.style.setProperty('left', Math.max(0, Math.round(x0)) + 'px', 'important');
-  bar.style.setProperty('right', Math.max(0, Math.round(x1)) + 'px', 'important');
+  bar.style.setProperty('left', Math.max(14, Math.round(x0) + 4) + 'px', 'important');  // 10:35: never edge to edge
+  bar.style.setProperty('right', Math.max(14, Math.round(x1) + 4) + 'px', 'important');
   // owner 2026-12-10 10:34 "a lapozó nyilak kilógnak, legyenek beljebb": the arrows sit INSIDE the photo, 8px from its edges
   const pv = dlg.querySelector('.apm-prev'), nx = dlg.querySelector('.apm-next');
-  if (pv) pv.style.setProperty('left', Math.max(0, Math.round(x0)) + 8 + 'px', 'important');
-  if (nx) nx.style.setProperty('right', Math.max(0, Math.round(x1)) + 8 + 'px', 'important');
+  if (pv) pv.style.setProperty('left', Math.max(14, Math.round(x0)) + 14 + 'px', 'important');  // 10:35: further inside
+  if (nx) nx.style.setProperty('right', Math.max(14, Math.round(x1)) + 14 + 'px', 'important');
   let f = 11.5; bar.style.setProperty('--ibf', f + 'px');
   while (bar.scrollWidth > bar.clientWidth + 1 && f > 9) { f -= .5; bar.style.setProperty('--ibf', f + 'px'); }
   const cnt = dlg.querySelector('.apm-cnt'), n = (cur?.photos || []).length;

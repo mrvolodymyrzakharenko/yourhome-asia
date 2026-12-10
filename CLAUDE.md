@@ -288,7 +288,7 @@ never touch the Study tables. When a new standing rule is agreed with the owner,
   popup.js fitBar() puts the info row's left/right on the visible photo's edges (object-fit contain measured) and shrinks the pill letters
   (--ibf, min 9px) until it fits – measured ONCE per listing (10:25 "a 4 box legyen fix helyen"; counter min-width = "n / n", tabular digits); phones: pills 8px corners, 4px gaps, each pill grows to share the row (10:25 "túl sok a hely a gombok között").
   PHOTO + ARROWS (owner, 2026-12-10 10:34: "a lapozó nyilak kilógnak, legyenek beljebb, 2px legyen a kép kerekítés mobil nézetben"): fitBar()
-  also puts the prev / next arrows INSIDE the photo, 8px from its edges (every screen); phones: the photo element is the photo itself
+  also puts the prev / next arrows INSIDE the photo, 14px from its edges (and ≥28px from the screen edge; 10:35 "még beljebb"); the info row is inset 4px from the photo and ≥14px from the screen edge (10:35 "ne a teljes képernyőre"); phones: the photo element is the photo itself
   (width/height auto) with 2px corners, arrows 38px (end of popup.css).
   Colours: red for the pin, section headings, Contact hover and Save; BLUE used sparingly (owner, 2026-11-24: "legyen benne
   kék is ritkán"): type tag, underline under the city, the Bedrooms/Bathrooms/Area icons, share-column hover.

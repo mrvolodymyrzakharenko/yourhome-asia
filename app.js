@@ -1,7 +1,7 @@
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 import { T } from './i18n.js';
 import * as AG from './agents.js';
-import * as POP from './popup.js?v=13';
+import * as POP from './popup.js?v=14';
 import * as PT from './partners.js';
 import * as BL from './blog.js';
 

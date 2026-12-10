@@ -343,3 +343,11 @@ html.apm-on{overflow:hidden}
   .apm-iclose:active{background:#FFE3E8}
 }
 @media (max-width:379px){.apm-lid{display:none!important}}
+/* 10:20 "kilóg… a kerekítést lejjebb… egy-egy pixellel közelebb… a bal gomb a kép bal szélével kezdődik, az utolsó a jobb szélével végződik":
+   popup.js fitBar() sets the row's left/right to the visible photo's edges; pills on phones: 8px corners, 4px gaps, letters from --ibf. */
+@media (max-width:900px){
+  .apm-ibar{gap:4px!important;justify-content:space-between}
+  .apm-ibar .apm-cnt{margin-left:auto}
+  .apm-ibar>span,.apm-iclose{border-radius:8px!important;font-size:var(--ibf,11.5px)!important;padding-left:9px!important;padding-right:9px!important}
+  .apm-iclose{gap:5px;padding-left:10px!important;padding-right:10px!important}
+}

@@ -118,13 +118,30 @@ function build() {
   });
 }
 
+// INFO ROW = EXACTLY AS WIDE AS THE VISIBLE PHOTO (owner, 2026-12-10 10:20: "a baloldali gomb pont a kép baloldali szélével kezdődik, az
+// utolsó… a jobb oldali szélével végződik… ne lógjon ki"): measure the photo as drawn (object-fit: contain), put the row's edges there and,
+// if the pills do not fit, make their letters smaller (min 9px).
+function fitBar() {
+  if (!dlg) return;
+  const gal = dlg.querySelector('.apm-gal'), img = dlg.querySelector('.apm-img'), bar = dlg.querySelector('.apm-ibar');
+  if (!gal || !img || !bar || img.hidden || !img.naturalWidth) { if (bar) { bar.style.left = bar.style.right = ''; } return; }
+  const g = gal.getBoundingClientRect(), r = img.getBoundingClientRect();
+  const k = Math.min(r.width / img.naturalWidth, r.height / img.naturalHeight), w = img.naturalWidth * k;
+  const x0 = r.left + (r.width - w) / 2 - g.left, x1 = g.right - (r.left + (r.width + w) / 2);
+  bar.style.setProperty('left', Math.max(0, Math.round(x0)) + 'px', 'important');
+  bar.style.setProperty('right', Math.max(0, Math.round(x1)) + 'px', 'important');
+  let f = 11.5; bar.style.setProperty('--ibf', f + 'px');
+  while (bar.scrollWidth > bar.clientWidth + 1 && f > 9) { f -= .5; bar.style.setProperty('--ibf', f + 'px'); }
+}
+addEventListener('resize', () => requestAnimationFrame(fitBar));
+
 function showPhoto() {
   const l = cur, ph = l.photos || [], n = ph.length, src = n ? ph[photo] : '';
   const img = dlg.querySelector('.apm-img'), bl = dlg.querySelector('.apm-blur');
   img.classList.remove('in'); bl.classList.remove('in'); void img.offsetWidth;
   if (src) {
     img.hidden = false; img.alt = l.title + ' – ' + (photo + 1) + '/' + n;
-    const shown = () => { if (img.getAttribute('src') === src) { img.classList.add('in'); bl.classList.add('in'); } };
+    const shown = () => { if (img.getAttribute('src') === src) { img.classList.add('in'); bl.classList.add('in'); fitBar(); } };
     img.onload = shown; img.onerror = shown; img.src = src; if (img.complete && img.naturalWidth) requestAnimationFrame(shown);
   } else { img.hidden = true; img.removeAttribute('src'); }
   bl.style.backgroundImage = src ? 'url("' + src.replace(/"/g, '%22') + '")' : 'none';

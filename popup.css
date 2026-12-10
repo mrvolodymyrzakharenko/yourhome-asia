@@ -331,3 +331,15 @@ html.apm-on{overflow:hidden}
   .apm-close svg{flex:none;color:#fff;stroke:#fff}
   .apm-ibar{right:108px!important}
 }
+/* 10:18 "legyen a gomb ugyanolyan, mint a többi… bőségesen hely… close + X… fehér vagy enyhén piros-fehér, fekete szöveg": on phones the close
+   button is now INSIDE the info row (.apm-iclose) – same height and line as date / ID / count; the floating round X is hidden there. */
+.apm-iclose{display:none}
+@media (max-width:900px){
+  .apm-close{display:none!important}
+  .apm-ibar{right:12px!important}
+  .apm-iclose{display:inline-flex;align-items:center;justify-content:center;gap:7px;flex:none;height:28px;padding:0 15px;margin:0 0 0 2px;border:0;border-radius:999px;
+    background:#FFF3F5;color:#111;font-size:11.5px;font-weight:600;letter-spacing:.02em;white-space:nowrap;line-height:1;pointer-events:auto;cursor:pointer;box-shadow:none}
+  .apm-iclose svg{width:12px;height:12px;flex:none;color:#111}
+  .apm-iclose:active{background:#FFE3E8}
+}
+@media (max-width:379px){.apm-lid{display:none!important}}

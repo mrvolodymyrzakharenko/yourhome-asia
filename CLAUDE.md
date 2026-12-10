@@ -289,7 +289,7 @@ never touch the Study tables. When a new standing rule is agreed with the owner,
   (--ibf, min 9px) until it fits – measured ONCE per listing (10:25 "a 4 box legyen fix helyen"; counter min-width = "n / n", tabular digits); phones: pills 8px corners, 4px gaps, each pill grows to share the row (10:25 "túl sok a hely a gombok között").
   PHOTO + ARROWS (owner, 2026-12-10 10:34: "a lapozó nyilak kilógnak, legyenek beljebb, 2px legyen a kép kerekítés mobil nézetben"): fitBar()
   also puts the prev / next arrows INSIDE the photo, 14px from its edges (and ≥28px from the screen edge; 10:35 "még beljebb"); the info row is inset 4px from the photo and ≥14px from the screen edge (10:35 "ne a teljes képernyőre"); phones: the photo element is the photo itself
-  (width/height auto) with 2px corners, arrows 38px (end of popup.css).
+  (width/height auto) with 4px corners (10:37 "még 2px"), arrows 38px (end of popup.css).
   SAME ON EVERY LISTING (owner, 2026-12-10 10:36: "vannak hirdetések, ahol széthúzza a boxokat… legyen egységes mindenhol"): REPLACES the
   photo-edge parts of ROW = PHOTO WIDTH and PHOTO + ARROWS – the info row sits at fixed insets (PC 24px, phones 14px from the gallery edges)
   and the arrows at 22px on phones, identical on every listing; fitBar() only sets the letter size and the counter width.

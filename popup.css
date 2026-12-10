@@ -373,3 +373,5 @@ html.apm-on{overflow:hidden}
   .apm-ibar{left:14px!important;right:14px!important}
   .apm-prev{left:22px!important}.apm-next{right:22px!important}
 }
+/* 10:37 "képeket kerekítsd le még 2px": phone photo corners 4px. */
+@media (max-width:900px){.apm-img{border-radius:4px!important}}

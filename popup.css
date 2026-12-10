@@ -321,3 +321,13 @@ html.apm-on{overflow:hidden}
   .apm-cw{display:inline}
   .apm-ibar{right:96px!important}
 }
+/* 10:16 "nincs egy sorba a close meg az X… szélesebbre… piros a gomb, a szöveg fehér": word and X always on ONE line, red pill, white text. */
+@media (max-width:900px){
+  .apm-close{display:inline-flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:center!important;
+    white-space:nowrap!important;min-width:max-content!important;max-width:none!important;padding:0 14px!important;gap:6px!important;
+    background:#E00025!important;color:#fff!important;line-height:1!important}
+  .apm-close:hover,.apm-close:active{background:#C8001F!important}
+  .apm-close .apm-cw{display:inline-block!important;white-space:nowrap!important;color:#fff;font-size:12px;font-weight:600}
+  .apm-close svg{flex:none;color:#fff;stroke:#fff}
+  .apm-ibar{right:108px!important}
+}

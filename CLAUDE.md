@@ -281,7 +281,7 @@ never touch the Study tables. When a new standing rule is agreed with the owner,
   band (PC 64px, ≤900px 46px) with date · "ID XXXXXXXX" · 📷 n / N and a bottom band for the dots – nothing covers the photo (popup.js .apm-ibar – ONE line, same height, the ID pill is .apm-lid; owner 2026-12-10 "egy sorba",
   end of popup.css).
   PHONE CLOSE = "Close ✕" PILL (owner, 2026-12-10 10:14: "az X gomb… körkörös és belelóg a képbe… legyen kiírva close, mellette az X… ugyanolyan
-  magas… egy sorban a többivel"): ≤900px the close button is a white pill (word t('close') + drawn X, .apm-cw) as tall as the info pills, on the
+  magas… egy sorban a többivel"): ≤900px the close button is a RED pill with white text (10:16; word t('close') + drawn X, .apm-cw) as tall as the info pills, on the
   same line at the right; PC/tablet >900px keep the round X (end of popup.css).
   Colours: red for the pin, section headings, Contact hover and Save; BLUE used sparingly (owner, 2026-11-24: "legyen benne
   kék is ritkán"): type tag, underline under the city, the Bedrooms/Bathrooms/Area icons, share-column hover.

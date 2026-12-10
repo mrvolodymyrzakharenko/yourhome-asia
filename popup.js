@@ -65,7 +65,7 @@ function build() {
   dlg.className = 'apm'; dlg.hidden = true;
   dlg.innerHTML = `<div class="apm-back" data-apm="close"></div>
   <div class="apm-box" role="dialog" aria-modal="true" aria-labelledby="apm-title">
-    <div class="apm-gal"><div class="apm-blur"></div><img class="apm-img" alt=""><div class="apm-ibar"><span class="apm-date"></span><span class="apm-id"></span><span class="apm-cnt"></span></div>
+    <div class="apm-gal"><div class="apm-blur"></div><img class="apm-img" alt=""><div class="apm-ibar"><span class="apm-date"></span><span class="apm-lid"></span><span class="apm-cnt"></span></div>
       <button type="button" class="apm-nav apm-prev" data-apm="prev" aria-label="${C.esc ? C.esc(C.t('ph_prev')) : 'Previous photo'}">${I.prev}</button>
       <button type="button" class="apm-nav apm-next" data-apm="next" aria-label="${C.esc ? C.esc(C.t('ph_next')) : 'Next photo'}">${I.next}</button>
       <div class="apm-dots"></div></div>
@@ -151,7 +151,7 @@ export async function open(id, push) {
   const tgName = C.tgHandle(l.contact_telegram), tgNum = (wa || ph || '').replace('+', '');
   const tg = tgName || (tgNum ? '+' + tgNum : null);
   dlg.querySelector('.apm-date').textContent = day(l.created_at);
-  dlg.querySelector('.apm-id').textContent = 'ID ' + String(l.id).slice(0, 8).toUpperCase();
+  dlg.querySelector('.apm-lid').textContent = 'ID ' + String(l.id).slice(0, 8).toUpperCase();
   const oi = order.indexOf(l.id);
   dlg.querySelector('.apm-scroll').innerHTML = `
     ${order.length > 1 && oi >= 0 ? `<div class="apm-lnav"><button type="button" data-apm="lprev"${oi ? '' : ' disabled'}>${I.prev}<span>${esc(t('pa_prevS'))}</span></button><small>${oi + 1} / ${order.length}</small><button type="button" data-apm="lnext"${oi < order.length - 1 ? '' : ' disabled'}><span>${esc(t('pa_nextS'))}</span>${I.next}</button></div>` : ''}

@@ -121,8 +121,12 @@ function build() {
 // INFO ROW = EXACTLY AS WIDE AS THE VISIBLE PHOTO (owner, 2026-12-10 10:20: "a baloldali gomb pont a kép baloldali szélével kezdődik, az
 // utolsó… a jobb oldali szélével végződik… ne lógjon ki"): measure the photo as drawn (object-fit: contain), put the row's edges there and,
 // if the pills do not fit, make their letters smaller (min 9px).
+let barDone = false;
+// owner 2026-12-10 10:25 "lapozáskor az a 4 box ugrál – legyen fix helyen": the row is measured ONCE per listing (first photo) and on resize;
+// the photo counter keeps the width of its longest value ("12 / 12"), so nothing moves while paging.
 function fitBar() {
   if (!dlg) return;
+  barDone = true;
   const gal = dlg.querySelector('.apm-gal'), img = dlg.querySelector('.apm-img'), bar = dlg.querySelector('.apm-ibar');
   if (!gal || !img || !bar || img.hidden || !img.naturalWidth) { if (bar) { bar.style.left = bar.style.right = ''; } return; }
   const g = gal.getBoundingClientRect(), r = img.getBoundingClientRect();
@@ -132,8 +136,10 @@ function fitBar() {
   bar.style.setProperty('right', Math.max(0, Math.round(x1)) + 'px', 'important');
   let f = 11.5; bar.style.setProperty('--ibf', f + 'px');
   while (bar.scrollWidth > bar.clientWidth + 1 && f > 9) { f -= .5; bar.style.setProperty('--ibf', f + 'px'); }
+  const cnt = dlg.querySelector('.apm-cnt'), n = (cur?.photos || []).length;
+  if (cnt && n) { const keep = cnt.innerHTML; cnt.style.minWidth = ''; cnt.style.setProperty('flex', 'none', 'important'); cnt.innerHTML = keep.replace(/\d+ \/ \d+$/, n + ' / ' + n); cnt.style.minWidth = Math.ceil(cnt.getBoundingClientRect().width) + 'px'; cnt.innerHTML = keep; cnt.style.removeProperty('flex'); }
 }
-addEventListener('resize', () => requestAnimationFrame(fitBar));
+addEventListener('resize', () => requestAnimationFrame(() => { barDone = false; fitBar(); }));
 
 function showPhoto() {
   const l = cur, ph = l.photos || [], n = ph.length, src = n ? ph[photo] : '';
@@ -141,7 +147,7 @@ function showPhoto() {
   img.classList.remove('in'); bl.classList.remove('in'); void img.offsetWidth;
   if (src) {
     img.hidden = false; img.alt = l.title + ' – ' + (photo + 1) + '/' + n;
-    const shown = () => { if (img.getAttribute('src') === src) { img.classList.add('in'); bl.classList.add('in'); fitBar(); } };
+    const shown = () => { if (img.getAttribute('src') === src) { img.classList.add('in'); bl.classList.add('in'); if (!barDone) fitBar(); } };
     img.onload = shown; img.onerror = shown; img.src = src; if (img.complete && img.naturalWidth) requestAnimationFrame(shown);
   } else { img.hidden = true; img.removeAttribute('src'); }
   bl.style.backgroundImage = src ? 'url("' + src.replace(/"/g, '%22') + '")' : 'none';
@@ -161,7 +167,7 @@ export async function open(id, push) {
   if (error || !l) { C.toast('404'); return; }
   const swap = push === 'swap'; if (swap) push = false;
   if (!swap || order.indexOf(l.id) < 0) order = listOrder();
-  cur = l; photo = 0; if (!swap) lastFocus = document.activeElement;
+  cur = l; photo = 0; barDone = false; if (!swap) lastFocus = document.activeElement;
   C.track(l, 'view');
   const wa = C.digits(l.contact_whatsapp), ph = C.digits(l.contact_phone);
   // Telegram: the advertiser's @username, else their number (t.me/+855… opens the chat by phone number)

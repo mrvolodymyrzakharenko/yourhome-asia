@@ -358,3 +358,5 @@ html.apm-on{overflow:hidden}
   .apm-ibar>span,.apm-ibar .apm-iclose{flex:1 1 auto!important;justify-content:center!important;min-width:0}
   .apm-ibar .apm-cnt{margin-left:0!important}
 }
+/* 10:25 "az a 4 box legyen fix helyen": digits of the photo counter all the same width (with popup.js fitBar's min-width = "n / n"). */
+.apm-cnt,.apm-date,.apm-lid{font-variant-numeric:tabular-nums}

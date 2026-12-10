@@ -286,7 +286,7 @@ never touch the Study tables. When a new standing rule is agreed with the owner,
   .apm-close is hidden there; ≤379px the ID pill hides so the row fits. PC/tablet >900px keep the round X (end of popup.css).
   ROW = PHOTO WIDTH (owner, 2026-12-10 10:20: "a bal gomb a kép bal szélével kezdődik, az utolsó a jobb szélével végződik… ne lógjon ki"):
   popup.js fitBar() puts the info row's left/right on the visible photo's edges (object-fit contain measured) and shrinks the pill letters
-  (--ibf, min 9px) until it fits; phones: pills 8px corners, 4px gaps, each pill grows to share the row (10:25 "túl sok a hely a gombok között").
+  (--ibf, min 9px) until it fits – measured ONCE per listing (10:25 "a 4 box legyen fix helyen"; counter min-width = "n / n", tabular digits); phones: pills 8px corners, 4px gaps, each pill grows to share the row (10:25 "túl sok a hely a gombok között").
   Colours: red for the pin, section headings, Contact hover and Save; BLUE used sparingly (owner, 2026-11-24: "legyen benne
   kék is ritkán"): type tag, underline under the city, the Bedrooms/Bathrooms/Area icons, share-column hover.
   CAMBODIAN DESIGN (owner, 2026-11-24, vietrent screenshots: "hasonló, de legyen szebb"): light tags like the cards, the three

@@ -129,15 +129,10 @@ function fitBar() {
   barDone = true;
   const gal = dlg.querySelector('.apm-gal'), img = dlg.querySelector('.apm-img'), bar = dlg.querySelector('.apm-ibar');
   if (!gal || !img || !bar || img.hidden || !img.naturalWidth) { if (bar) { bar.style.left = bar.style.right = ''; } return; }
-  const g = gal.getBoundingClientRect(), r = img.getBoundingClientRect();
-  const k = Math.min(r.width / img.naturalWidth, r.height / img.naturalHeight), w = img.naturalWidth * k;
-  const x0 = r.left + (r.width - w) / 2 - g.left, x1 = g.right - (r.left + (r.width + w) / 2);
-  bar.style.setProperty('left', Math.max(14, Math.round(x0) + 4) + 'px', 'important');  // 10:35: never edge to edge
-  bar.style.setProperty('right', Math.max(14, Math.round(x1) + 4) + 'px', 'important');
-  // owner 2026-12-10 10:34 "a lapozó nyilak kilógnak, legyenek beljebb": the arrows sit INSIDE the photo, 8px from its edges
-  const pv = dlg.querySelector('.apm-prev'), nx = dlg.querySelector('.apm-next');
-  if (pv) pv.style.setProperty('left', Math.max(14, Math.round(x0)) + 14 + 'px', 'important');  // 10:35: further inside
-  if (nx) nx.style.setProperty('right', Math.max(14, Math.round(x1)) + 14 + 'px', 'important');
+  // owner 2026-12-10 10:36 "legyen egységes mindenhol… egységesen jelenjen meg": the row and the arrows no longer follow each photo's size –
+  // fixed insets from the gallery edges (CSS), the same on every listing; here only the letter size and the counter width are set.
+  bar.style.removeProperty('left'); bar.style.removeProperty('right');
+  dlg.querySelectorAll('.apm-nav').forEach(b => { b.style.removeProperty('left'); b.style.removeProperty('right'); });
   let f = 11.5; bar.style.setProperty('--ibf', f + 'px');
   while (bar.scrollWidth > bar.clientWidth + 1 && f > 9) { f -= .5; bar.style.setProperty('--ibf', f + 'px'); }
   const cnt = dlg.querySelector('.apm-cnt'), n = (cur?.photos || []).length;

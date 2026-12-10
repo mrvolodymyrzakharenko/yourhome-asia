@@ -367,3 +367,9 @@ html.apm-on{overflow:hidden}
   .apm-nav{width:38px!important;height:38px!important;margin-top:-19px!important}
   .apm-nav svg{width:18px!important;height:18px!important}
 }
+/* 10:36 "legyen egységes mindenhol": the info row and the arrows sit at FIXED insets on every listing (they no longer follow the photo's size). */
+.apm-ibar{left:24px!important;right:24px!important}
+@media (max-width:900px){
+  .apm-ibar{left:14px!important;right:14px!important}
+  .apm-prev{left:22px!important}.apm-next{right:22px!important}
+}

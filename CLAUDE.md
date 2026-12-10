@@ -290,6 +290,9 @@ never touch the Study tables. When a new standing rule is agreed with the owner,
   PHOTO + ARROWS (owner, 2026-12-10 10:34: "a lapozó nyilak kilógnak, legyenek beljebb, 2px legyen a kép kerekítés mobil nézetben"): fitBar()
   also puts the prev / next arrows INSIDE the photo, 14px from its edges (and ≥28px from the screen edge; 10:35 "még beljebb"); the info row is inset 4px from the photo and ≥14px from the screen edge (10:35 "ne a teljes képernyőre"); phones: the photo element is the photo itself
   (width/height auto) with 2px corners, arrows 38px (end of popup.css).
+  SAME ON EVERY LISTING (owner, 2026-12-10 10:36: "vannak hirdetések, ahol széthúzza a boxokat… legyen egységes mindenhol"): REPLACES the
+  photo-edge parts of ROW = PHOTO WIDTH and PHOTO + ARROWS – the info row sits at fixed insets (PC 24px, phones 14px from the gallery edges)
+  and the arrows at 22px on phones, identical on every listing; fitBar() only sets the letter size and the counter width.
   Colours: red for the pin, section headings, Contact hover and Save; BLUE used sparingly (owner, 2026-11-24: "legyen benne
   kék is ritkán"): type tag, underline under the city, the Bedrooms/Bathrooms/Area icons, share-column hover.
   CAMBODIAN DESIGN (owner, 2026-11-24, vietrent screenshots: "hasonló, de legyen szebb"): light tags like the cards, the three

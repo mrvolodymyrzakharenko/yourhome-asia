@@ -72,7 +72,7 @@ function build() {
     <div class="apm-side">
       <div class="apm-scroll"></div>
       <div class="apm-bar"><div><small class="apm-pl"></small><b class="apm-price"></b></div><div class="apm-acts"><a class="apm-tgo" hidden target="_blank" rel="noopener noreferrer">${I.tg}<span>Telegram</span></a><button type="button" class="apm-contact" data-apm="contact"></button></div></div>
-      <button type="button" class="apm-close" data-apm="close" aria-label="Close">${I.close}</button>
+      <button type="button" class="apm-close" data-apm="close" aria-label="Close"><span class="apm-cw"></span>${I.close}</button>
       <div class="apm-tools" role="group" aria-label="Share">
         <button type="button" data-apm="share" aria-label="Share" title="Share">${I.share}</button>
         <button type="button" data-apm="tg" aria-label="Telegram" title="Telegram">${I.tg}</button>
@@ -151,6 +151,7 @@ export async function open(id, push) {
   const tgName = C.tgHandle(l.contact_telegram), tgNum = (wa || ph || '').replace('+', '');
   const tg = tgName || (tgNum ? '+' + tgNum : null);
   dlg.querySelector('.apm-date').textContent = day(l.created_at);
+  dlg.querySelector('.apm-cw').textContent = t('close');
   dlg.querySelector('.apm-lid').textContent = 'ID ' + String(l.id).slice(0, 8).toUpperCase();
   const oi = order.indexOf(l.id);
   dlg.querySelector('.apm-scroll').innerHTML = `

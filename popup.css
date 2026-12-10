@@ -310,3 +310,14 @@ html.apm-on{overflow:hidden}
 .apm-ibar{flex-wrap:nowrap}
 .apm-ibar>span{position:static!important;margin:0!important;height:34px;box-sizing:border-box;display:inline-flex!important;align-items:center;line-height:1;padding-top:0!important;padding-bottom:0!important;flex:none}
 @media (max-width:900px){.apm-ibar>span{height:28px}}
+/* PHONE CLOSE BUTTON = "Close ✕" PILL IN THE INFO ROW (owner, 2026-12-10 10:14: "az X gomb… körkörös és belelóg a képbe… legyen kiírva close,
+   mellette az X, a magasság ugyanolyan, mint a többi gomb, és egy sorban legyen a többivel"): ≤900px the close button is a white pill
+   (word + drawn X) as tall as the date / ID / count pills, on the same line at the right; the info row ends before it. PC keeps the round X. */
+.apm-cw{display:none}
+@media (max-width:900px){
+  .apm-close{position:fixed!important;top:8px!important;right:12px!important;left:auto!important;width:auto!important;height:28px!important;padding:0 11px!important;
+    border-radius:999px!important;gap:5px;font-size:11.5px;font-weight:600;letter-spacing:.02em;color:#111;background:rgba(255,255,255,.92)!important;box-shadow:none!important;z-index:5}
+  .apm-close svg{width:13px!important;height:13px!important}
+  .apm-cw{display:inline}
+  .apm-ibar{right:96px!important}
+}

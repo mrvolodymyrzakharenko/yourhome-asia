@@ -278,7 +278,7 @@ never touch the Study tables. When a new standing rule is agreed with the owner,
   túl nagy… legyen 10%"): PC frame SQUARE corners (17:31 "a széle… legyen éles, ennyi" – was 36px) with a very soft whitish glow (17:32); ONLY the save heart is smaller – 16px (tablet column 13.1px) instead of 22px (13:00 "túl nagy, -15%" from 18.8px),
   its drawing centred (popup.js I.heart). The other bar icons keep their size (end of popup.css).
   INFO BAR ABOVE THE PHOTO (owner, 2026-12-09 17:32: "rálóg a dátum, oda még írhatsz infót és ne lógjon rá a képre"): the gallery keeps a top
-  band (PC 64px, ≤900px 46px) with date "24.11.2026" (numbers + dots, 2026-12-10) · "ID XXXXXXX" (7 chars) · 📷 n / N and a bottom band for the dots – nothing covers the photo (popup.js .apm-ibar – ONE line, same height, the ID pill is .apm-lid; owner 2026-12-10 "egy sorba",
+  band (PC 64px, ≤900px 46px) with date "24.11.2026" (numbers + dots, 2026-12-10) · "ID XXXXXXXXX" (9 chars, 10:25) · 📷 n / N and a bottom band for the dots – nothing covers the photo (popup.js .apm-ibar – ONE line, same height, the ID pill is .apm-lid; owner 2026-12-10 "egy sorba",
   end of popup.css).
   PHONE CLOSE = "Close ✕" PILL IN THE INFO ROW (owner, 2026-12-10 10:14–10:18: "legyen kiírva close, mellette az X… ugyanolyan, mint a többi…
   bőségesen hely… fehér vagy enyhén piros-fehér, fekete szöveg"): ≤900px the close button is INSIDE the info row (.apm-iclose, last item, after
@@ -286,7 +286,7 @@ never touch the Study tables. When a new standing rule is agreed with the owner,
   .apm-close is hidden there; ≤379px the ID pill hides so the row fits. PC/tablet >900px keep the round X (end of popup.css).
   ROW = PHOTO WIDTH (owner, 2026-12-10 10:20: "a bal gomb a kép bal szélével kezdődik, az utolsó a jobb szélével végződik… ne lógjon ki"):
   popup.js fitBar() puts the info row's left/right on the visible photo's edges (object-fit contain measured) and shrinks the pill letters
-  (--ibf, min 9px) until it fits; phones: pills 8px corners, 4px gaps.
+  (--ibf, min 9px) until it fits; phones: pills 8px corners, 4px gaps, each pill grows to share the row (10:25 "túl sok a hely a gombok között").
   Colours: red for the pin, section headings, Contact hover and Save; BLUE used sparingly (owner, 2026-11-24: "legyen benne
   kék is ritkán"): type tag, underline under the city, the Bedrooms/Bathrooms/Area icons, share-column hover.
   CAMBODIAN DESIGN (owner, 2026-11-24, vietrent screenshots: "hasonló, de legyen szebb"): light tags like the cards, the three

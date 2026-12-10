@@ -351,3 +351,10 @@ html.apm-on{overflow:hidden}
   .apm-ibar>span,.apm-iclose{border-radius:8px!important;font-size:var(--ibf,11.5px)!important;padding-left:9px!important;padding-right:9px!important}
   .apm-iclose{gap:5px;padding-left:10px!important;padding-right:10px!important}
 }
+/* 10:25 "túl sok a hely a gombok között… legyen egy picit kevesebb": on phones the pills share the row – each grows a little, text centred,
+   so the gaps between them are only 4px and the row still starts / ends at the photo's edges. */
+@media (max-width:900px){
+  .apm-ibar{justify-content:flex-start!important}
+  .apm-ibar>span,.apm-ibar .apm-iclose{flex:1 1 auto!important;justify-content:center!important;min-width:0}
+  .apm-ibar .apm-cnt{margin-left:0!important}
+}

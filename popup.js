@@ -170,7 +170,7 @@ export async function open(id, push) {
   { const d = new Date(l.created_at), p2 = n => String(n).padStart(2, '0'); dlg.querySelector('.apm-date').textContent = isNaN(d) ? '' : p2(d.getDate()) + '.' + p2(d.getMonth() + 1) + '.' + d.getFullYear(); }  // owner 2026-12-10: numbers with dots
   dlg.querySelector('.apm-cw').textContent = t('close');
   dlg.querySelector('.apm-cw2').textContent = t('close');
-  dlg.querySelector('.apm-lid').textContent = 'ID ' + String(l.id).slice(0, 7).toUpperCase();  // owner 2026-12-10: one character shorter
+  dlg.querySelector('.apm-lid').textContent = 'ID ' + String(l.id).replace(/-/g, '').slice(0, 9).toUpperCase();  // owner 2026-12-10 10:25: two characters longer (9)
   const oi = order.indexOf(l.id);
   dlg.querySelector('.apm-scroll').innerHTML = `
     ${order.length > 1 && oi >= 0 ? `<div class="apm-lnav"><button type="button" data-apm="lprev"${oi ? '' : ' disabled'}>${I.prev}<span>${esc(t('pa_prevS'))}</span></button><small>${oi + 1} / ${order.length}</small><button type="button" data-apm="lnext"${oi < order.length - 1 ? '' : ' disabled'}><span>${esc(t('pa_nextS'))}</span>${I.next}</button></div>` : ''}

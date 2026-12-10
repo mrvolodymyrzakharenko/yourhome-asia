@@ -360,3 +360,10 @@ html.apm-on{overflow:hidden}
 }
 /* 10:25 "az a 4 box legyen fix helyen": digits of the photo counter all the same width (with popup.js fitBar's min-width = "n / n"). */
 .apm-cnt,.apm-date,.apm-lid{font-variant-numeric:tabular-nums}
+/* 10:34 "2px legyen a kép kerekítés mobil nézetben": on phones the photo element is exactly the photo (no letterbox box), so its corners can be
+   rounded 2px; popup.js fitBar() puts the info row and the arrows on / inside its edges. */
+@media (max-width:900px){
+  .apm-img{width:auto!important;height:auto!important;max-width:100%!important;max-height:100%!important;border-radius:2px;object-fit:contain}
+  .apm-nav{width:38px!important;height:38px!important;margin-top:-19px!important}
+  .apm-nav svg{width:18px!important;height:18px!important}
+}

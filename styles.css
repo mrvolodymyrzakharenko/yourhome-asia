@@ -2337,3 +2337,9 @@ html.tbx-open{overflow:hidden}
 /* BOTTOM MENU 25% WIDER ON PC + TABLETS (owner, 2026-12-12 05:01: "szélesítsd a menüt 25%-kal pc és tab nézetben"):
    screens over 720px – the bar is 500px instead of 400px; phones keep 400px. Columns, icons, labels and the red Search tab unchanged. */
 @media (min-width:721px){.bnav{width:min(500px,calc(100% - 16px))}}
+
+/* BOTTOM MENU NEVER JUMPS ON LOAD (owner, 2026-12-12 05:02: "betöltésnél alsó menü jobbraigazodik, utána visszaugrik"): the page-load
+   drop-in (fade.js yhDrop) animated transform to translateY / none, which wiped the bar's translateX(-50%) centring for half a second –
+   the bar sat half its width to the right, then jumped back. Its own keyframes keep the centring during the animation. */
+@keyframes yhDropB{from{opacity:0;transform:translate(-50%,-12px)}to{opacity:1;transform:translateX(-50%)}}
+.bnav.yh-dn{animation-name:yhDropB}

@@ -2333,3 +2333,7 @@ html.tbx-open{overflow:hidden}
 .bnav .bs b{font-size:14px;font-weight:600;letter-spacing:-.01em;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bnav .bs svg{width:18px;height:18px;stroke-width:2.4;flex:none}
 .bnav-search:hover .bs{transform:translateY(-2px)}.bnav-search:active .bs{transform:translateY(1px)}
+
+/* BOTTOM MENU 25% WIDER ON PC + TABLETS (owner, 2026-12-12 05:01: "szélesítsd a menüt 25%-kal pc és tab nézetben"):
+   screens over 720px – the bar is 500px instead of 400px; phones keep 400px. Columns, icons, labels and the red Search tab unchanged. */
+@media (min-width:721px){.bnav{width:min(500px,calc(100% - 16px))}}

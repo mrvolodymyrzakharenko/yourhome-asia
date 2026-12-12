@@ -103,7 +103,8 @@ never touch the Study tables. When a new standing rule is agreed with the owner,
   listing ikonra – így egyértelmű"; route() in app.js); the round
   blue Search button floats above the middle with no label (→ #/search).
   → RED SEARCH TAB (owner, 2026-12-09 17:34, screenshot: "a gomb színe legyen piros… lehet szélesebb 20%"): the floating Search is now a RED tab
-  (156px × 40px, rounded top, flat bottom sitting on the bar) with the word "Search" (key search) + magnifier; rest of the bar unchanged (end of styles.css). ALWAYS VISIBLE (owner, 2026-11-24: "az alsó menü mindig
+  (156px × 40px, rounded top, flat bottom sitting on the bar) with the word "Search" (key search) + magnifier; rest of the bar unchanged (end of styles.css).
+  → 25% WIDER ON PC + TABLETS (owner, 2026-12-12: "szélesítsd a menüt 25%-kal pc és tab nézetben"): over 720px the bar is 500px (phones stay 400px). ALWAYS VISIBLE (owner, 2026-11-24: "az alsó menü mindig
   látható legyen") – from the first second, never hidden at the top of a page or on scroll (unlike the Study portal's fade-in). index.html .bnav, styles.css "Bottom menu" block.
 - Homepage category blocks are UNIFORM (owner, 2026-11-24: "minden kategória legyen egységes – nincs két nagy kép, sem egy"):
   every block shows at most 4 equal cards in one row on PC/tablet, never stretched or scrolling, then a

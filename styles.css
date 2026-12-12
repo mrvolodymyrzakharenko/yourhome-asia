@@ -2343,3 +2343,9 @@ html.tbx-open{overflow:hidden}
    the bar sat half its width to the right, then jumped back. Its own keyframes keep the centring during the animation. */
 @keyframes yhDropB{from{opacity:0;transform:translate(-50%,-12px)}to{opacity:1;transform:translateX(-50%)}}
 .bnav.yh-dn{animation-name:yhDropB}
+/* SEARCH CARD FIELDS EQUAL (owner, 2026-12-12 05:02: "aránytalanul van az elválasztás! javítsd"): on PC the four fields (I want to · City ·
+   District · Budget) share the space before the buttons in four EQUAL columns, so the thin dividers stand at equal distances. */
+@media (min-width:901px){
+  #sbox>.f{flex:1 1 0!important;width:auto!important;min-width:0!important;max-width:none!important;margin:0!important}
+  #sbox>.sb-d{flex:0 0 1px!important;margin:0!important}
+}

@@ -170,6 +170,8 @@ never touch the Study tables. When a new standing rule is agreed with the owner,
   filters under it are exactly as WIDE AS THE CARD, on PC the quick filters (owner 17:28: EQUAL GAPS between the words, space-between – not equal columns) and More filters |
   Listing | Map | Subscribe | Newest share ONE full-width line (styles.css "PC: the rows around the search card").
   The card is ~5% taller again (owner: "túl szűk"). The four fields are EQUAL, label + value centred, the small filled triangle right after the value (owner: "lélegezzen, de ne ennyire").
+- SEARCH CARD FIELDS EQUAL (owner, 2026-12-12 05:02: "aránytalanul van az elválasztás! javítsd"): on PC (≥901px) I want to · City · District ·
+  Budget are four EQUAL columns before the Filters · Reset · Search buttons, the dividers at equal distances (end of styles.css).
 - SHOP INSTEAD OF COMMERCIAL (owner, 2026-11-26 07:41: "Commercial helyett legyen Shop"): the category row's Commercial item is now
   "Shop" (t_shop_s; FR Boutique, KM ហាង) = property_type 'shophouse', same place in the 2 × 7 order (CSS data-cat=shophouse); opens as
   Rent like Office (BIZ_CATS). The search-only type 'commercial' (office + shophouse) stays for the footer, landings and the Type list.

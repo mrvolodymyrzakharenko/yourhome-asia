@@ -276,13 +276,10 @@ export async function fetchProjects(limit = 60) {
   if (error) { console.error(error); return []; }
   return data || [];
 }
-// HOMEPAGE NEW PROJECTS = FULL ROW (owner, 2026-12-20: "egészítsd ki post listing kártyával"): fewer than 6 projects → the
-// empty places get the same red-plus Post listing card as the listing blocks (app.js postCard via window.yhPostCard)
-const fill6 = list => { const items = list.slice(0, 6).map(pcard); while (window.yhPostCard && items.length < 6) items.push(window.yhPostCard()); return items.join(''); };
 export async function homeBlock() {
   const list = await fetchProjects(6);
   if (!list.length) return '';
-  return `<section class="block"><div class="bh"><h2>${C.esc(C.t('newProjects'))}</h2><a class="more" href="#/projects">${C.esc(C.t('seeAll'))}</a></div><div class="row4">${fill6(list)}</div><div class="block-more"><a class="btn ghost" href="#/projects">${C.esc(C.t('pj_seeAll'))}</a></div></section>`;
+  return `<section class="block"><div class="bh"><h2>${C.esc(C.t('newProjects'))}</h2><a class="more" href="#/projects">${C.esc(C.t('seeAll'))}</a></div><div class="row4">${list.map(pcard).join('')}</div><div class="block-more"><a class="btn ghost" href="#/projects">${C.esc(C.t('pj_seeAll'))}</a></div></section>`;
 }
 export async function viewProjects() {
   const { app } = C;

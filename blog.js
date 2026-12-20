@@ -28,7 +28,7 @@ function bcard(a, i) {
     <div class="cb"><small class="bdate">${esc(day(a.date))}</small><h3 class="ct">${esc(a.title)}</h3><p class="bdesc">${esc(a.desc)}</p><span class="prj-link">${esc(tt('bl_more'))} <svg viewBox="0 0 24 24" class="pi" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>`;
 }
 export async function homeBlock() {
-  const list = (await load()).slice(0, 4);
+  const list = (await load()).slice(0, 6);   // homepage Blog block: 6 cards (owner, 2026-12-20)
   if (!list.length) return '';
   return `<section class="block"><div class="bh"><h2>${C.esc(tt('blog'))}</h2><a class="more" href="#/blog">${C.esc(tt('seeAll'))}</a></div><div class="row4">${list.map(bcard).join('')}</div><div class="block-more"><a class="btn ghost" href="#/blog">${C.esc(tt('bl_seeAll'))}</a></div></section>`;
 }

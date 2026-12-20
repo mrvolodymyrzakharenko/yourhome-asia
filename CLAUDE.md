@@ -337,7 +337,7 @@ never touch the Study tables. When a new standing rule is agreed with the owner,
   list (owner, 2026-11-26 09:47: the tile row with counts was "fos… csináld meg előzőre, csak rakj be plusz menüket" – no tiles, no counts). Blog link in the Menu and the footer Company column.
 - PRICE PER m² on sale listings with an area: card price small text + popup price label (perM2 in app.js, window.yhPerM2).
 - BLOG: blog.json = the articles (English, our own text, no invented figures); blog.js draws #/blog, #/blog/<slug> and the
-  homepage "Blog" block (last, 4 cards); api/page.js gives /blog + /blog/<slug> their own head (BlogPosting) and text,
+  homepage "Blog" block (last, 6 cards – owner 2026-12-20: "legyen 6 ne 4"; PC one row of 6, phones 2 per row); api/page.js gives /blog + /blog/<slug> their own head (BlogPosting) and text,
   api/sitemap.js lists them (both read blog.json – vercel.json includeFiles). New article = new entry in blog.json.
   ARTICLES = REAL NEWS + GUIDES WITH PHOTO AND SOURCES (owner, 2026-11-26: "normális cikkek… képet hozzájuk… legalább 12 cikk, fél évre
   visszamenőleg… forrást add meg"): 17 articles (13 Cambodia property/economy news Jun–Nov 2026 + 4 guides). Every entry has img (Unsplash

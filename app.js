@@ -2,7 +2,7 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 import { T } from './i18n.js';
 import * as AG from './agents.js';
 import * as POP from './popup.js?v=15';
-import * as PT from './partners.js';
+import * as PT from './partners.js?v=2';
 import * as BL from './blog.js';
 
 const SB_URL = 'https://uuzevmbfcxtvjuguiygy.supabase.co';
@@ -793,6 +793,7 @@ function wireChips(root, st, onChange) {
 }
 const postCard = () => `<a class="card" href="#/post" style="border:2px dashed #c7d2fe;box-shadow:none;background:#fbfcff"><div class="ph" style="background:#e8edfb"><span style="position:relative;z-index:2;width:64px;height:64px;border-radius:50%;background:#E00025;color:#fff;font-size:38px;display:grid;place-items:center;box-shadow:0 8px 20px rgba(224,0,37,.3);line-height:1">+</span></div><div class="cb"><h3 class="ct" style="color:#E00025">${t('post')}</h3><div class="loc">${t('postSub')}</div></div></a>`;
 // SIX CARDS PER ROW on PC and tablets (owner, 2026-12-09 06:17: "legyen 6 kártya egy sorban pc és tab nézetben"); phones show the first 4 (2 × 2, CSS)
+window.yhPostCard = postCard; // the New projects block (partners.js) fills its row with it too (owner, 2026-12-20)
 const fill4 = list => { const items = list.slice(0, 6).map(card); while (items.length < 6) items.push(postCard()); return items.join(''); };
 // REAL LISTINGS FIRST (owner, 2026-11-27: "balról jobbra kéne megjelenjenek"): in every block and list a real listing comes
 // before every demo (even a TOP demo), so a new listing is always the first card on the left; order kept otherwise

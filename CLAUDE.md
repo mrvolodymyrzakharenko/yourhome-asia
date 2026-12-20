@@ -333,6 +333,9 @@ never touch the Study tables. When a new standing rule is agreed with the owner,
 - PROJECT CARDS: developer logo (yh_projects.developer_logo, https only; else initial), payment option pills (yh_projects.payment
   ⊂ installment · full · bank · developer) and "Prices by unit type" rows (yh_projects.unit_prices [{type,size,price}], max 4) –
   on the card and on the project page (+ "Payment options"). partners.js PAY / payTags / uprices, partners.css last block.
+- HOMEPAGE NEW PROJECTS = FULL ROW (owner, 2026-12-20: "egészítsd ki post listing kártyával"): with fewer than 6 projects the empty
+  places in the homepage New projects row get the same red-plus Post listing card as the listing blocks (partners.js fill6 →
+  window.yhPostCard = app.js postCard). partners.js is imported as ./partners.js?v=… – raise it (app.js + index.html preload) when it changes.
 - MENU: Pre-sale · Under construction · Ready to move in are PLAIN menu links after "New projects" in the normal two-column
   list (owner, 2026-11-26 09:47: the tile row with counts was "fos… csináld meg előzőre, csak rakj be plusz menüket" – no tiles, no counts). Blog link in the Menu and the footer Company column.
 - PRICE PER m² on sale listings with an area: card price small text + popup price label (perM2 in app.js, window.yhPerM2).

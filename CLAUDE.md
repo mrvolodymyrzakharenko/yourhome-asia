@@ -344,6 +344,9 @@ never touch the Study tables. When a new standing rule is agreed with the owner,
   base URL, free licence – blog.js adds ?w=), imgAlt, credit {name, url, page} shown under the article photo, and sources [{name, title,
   url, date}] listed as "Sources" at the end (new tab, rel=noopener). Article date never earlier than its newest source. Our own words,
   no links to competing portals; server head = NewsArticle + og:image = the article photo. Lists are sorted newest first.
+  NEWS TWICE A WEEK (owner, 2026-12-25: "Frissítsd a híreket heti 2x – tedd meg a kiesett időre is"): a scheduled task adds one new news
+  article every Tuesday and Friday; the gap 24 Nov – 25 Dec 2026 was filled with 10 articles dated by their news. Every article has its
+  OWN photo (never one already in blog.json); kicker = one of the bk_ keys in i18n.js. Raise /blog.json?v= in blog.js with each new article.
 - SHARE PICTURE (owner, 2026-11-26: "kambodzsai kép, valami igazi"): default og:image = real Phnom Penh houses (Unsplash photo-1593510649240,
   Vanna Phon) – OG_DEFAULT in api/_seo.js + index.html; listings/projects keep their own first photo.
 - NOT TAKEN for Cambodia: auction, mortgage, ₾/$ switch (the Georgian portal will need mortgage + currency).
